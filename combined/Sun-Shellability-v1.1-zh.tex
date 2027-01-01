@@ -345,7 +345,7 @@ Python 程序先检查第一式，再用第二式免除分数运算。从单位�
 
 作为独立核验，C++ 程序从下端点正向统计上升链数，并将上升链的标签序列与所有链的最小序列比较。选用逐链选项时，再把每条链实际走一遍。两种核验都没有假设只看长度为二的区间就足够。
 
-Zaccaria \cite[注 5.19，第 110 页]{Z} 提到已在部分情形找到替代的 EL 标号，但未列出具体类号，重合范围尚不明确。本文给出下列代表元的具体标号表和核验方法，不主张首发。
+Zaccaria \cite[注 5.19，第 110 页]{Z} 提到已在部分情形找到替代的 EL 标号，但未列出具体类号，重合范围尚不明确。本文给出下列代表元的具体标号表和核验方法。
 
 \clearpage
 \section{代表元和证书规模}
@@ -1094,15 +1094,15 @@ $k$ & 顶点数 & $\rank C_k$ & 对角主元 & 额外主元 & 下界 $b_k$\\
 \noindent\phantomsection\label{topology-check}\ir{第 24 至 31 节的复核}在有 Python 3.9 或更高版本以及 C++17 编译器的环境中运行 \code{python run.py --topology-only}，保留全部断言。余链的两个输入文件只列出模二系数下的初始支撑。复核无需群表示表、随机选择或浮点秩判定。这一部分不在第 23 节的 Lean 形式化范围之内。
 
 \clearpage
-\pdfbookmark[1]{研究范围与稿件状态}{rcscope}
-\section*{研究范围与稿件状态}
+\pdfbookmark[1]{研究范围与复核材料}{rcscope}
+\section*{研究范围与复核材料}
 本文分类闭区间，未要求整个绝对序有最大元。Ferudun \cite{F} 研究过删去单位元后的 $H_3$ 绝对序。第 19 节的五个六边形在 $H_4$ 中也会作为链环出现。
 
 \smallskip
-\noindent\ir{复核材料}\href{https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/e88979ffdc223821cb1efcc0dc5900b957b2cc7a}{公开基线}（\href{https://doi.org/10.5281/zenodo.25864467}{Zenodo v1.0}）收录标号表、程序、立方体反证（附证 A）和奇阶群核验（附证 B）。\href{https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/v1.1}{1.1 版}补充证明细节并加强输入检查。
+\noindent\ir{复核材料}\href{https://doi.org/10.5281/zenodo.25867390}{Zenodo 归档}收录中英文论文、标号表、程序和证书。各项核验的运行说明见\href{https://github.com/Ptolemy270/quasi-coxeter-el-classification}{源码仓库}。
 
 \smallskip
-\noindent\ir{作者贡献与人工智能使用说明}Mingze Sun 选定课题、给出问题陈述并撰写了部分稿件。OpenAI Codex 参与了部分证明的构造、部分命题的形式化、证书的搜索与核验、核验程序的编写和部分文稿的起草。Lean 仅核验部分有限命题。Codex 也参与了本次修订和输入检查。本版待作者本人审读。本文未经同行评审，不主张首发。
+\noindent\ir{作者贡献与 AI 使用说明}Mingze Sun 选定课题、给出问题陈述并撰写部分论文。OpenAI Codex 协助构造部分证明、形式化部分命题、搜索与核验证书、编写程序及起草和修改文稿。Lean 仅核验部分有限命题。
 \pdfbookmark[1]{参考文献}{rcbib}
 \begin{thebibliography}{BGRW}
 \footnotesize\setlength{\itemsep}{2.5pt plus 1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}

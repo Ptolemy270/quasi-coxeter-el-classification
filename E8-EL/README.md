@@ -66,7 +66,7 @@ python run.py --walk --order-cpp --search --topology --lean
 
 合并定理 `Extended.all_checks` 覆盖二十八张正例图、E₈ 例外图的秩零至四上的两项排除，以及给定两张相邻边界矩阵中的整数证书。它使用十七次本地编译判定。群到图、面轨道到矩阵、同调转移、F₄ 和 H 型的共轭类穷尽、一般分类和同伦型证明均在该形式化范围之外。
 
-**作者贡献与人工智能使用说明**　Mingze Sun 选定课题、给出问题陈述并撰写了部分稿件。OpenAI Codex 参与了部分证明的构造、部分命题的形式化、证书的搜索与核验、核验程序的编写和部分文稿的起草。本次复核、修订及读取器测试也有 Codex 参与。Lean 仅核验部分有限命题。本版待作者本人审读，未经同行评审，不主张首发。
+**作者贡献与 AI 使用说明**　Mingze Sun 选定课题、给出问题陈述并撰写部分论文。OpenAI Codex 协助构造部分证明、形式化部分命题、搜索与核验证书、编写程序及起草和修改文稿。
 
 ## English
 
@@ -104,4 +104,4 @@ Use `--lean-bin` for a toolchain bin directory, `--cxx` for a compiler executabl
 
 The theorem `Extended.all_checks` covers 28 positive graphs, two exclusions on ranks zero through four of the exceptional graph, and the integer witness for the specified pair of boundary matrices. Its seventeen native decisions rely on compiled evaluation. The group-to-graph and orbit-to-matrix correspondences, homology transfer, exhaustion of conjugacy classes, the general classification and the homotopy proofs lie outside that formalization.
 
-**Author contributions and use of AI.** Mingze Sun selected the problem, provided its statement and wrote parts of the manuscript. OpenAI Codex helped develop parts of the proofs, formalize selected statements, search for and check certificates, write verification code and draft parts of the text. Codex also assisted with the review, revisions and tests of the input readers. Lean covers selected finite statements only. This version awaits the author’s review. It has not been peer reviewed. No priority claim is made.
+**Author contributions and use of AI.** Mingze Sun selected and stated the problem and wrote parts of the paper. OpenAI Codex assisted with proofs, formalization of selected statements, certificate search and verification, programming, and drafting and revising the text.

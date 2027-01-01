@@ -7,9 +7,9 @@
 School of Biological Engineering, Henan University of Technology, Zhengzhou, China  
 河南工业大学生物工程学院，中国郑州
 
-Supplement A · Preprint v1.1 · 1 January 2027 · Not peer reviewed. This proof can be checked independently of the classification paper. OpenAI Codex assisted with the mathematical arguments, program design and implementation, computational checks and writing. The author’s review of v1.1 is pending.
+Supplement A · Preprint v1.1 · 1 January 2027 · Not peer reviewed. This proof can be checked independently of the classification paper. OpenAI Codex assisted with the mathematical arguments, program design and implementation, computational checks and writing.
 
-附证 A 为预印本 v1.1，可独立核验。OpenAI Codex 参与数学论证、程序设计和实现、计算核验及写作。v1.1 待作者本人审读。本预印本未经同行评审。
+附证 A 为预印本 v1.1，可独立核验。OpenAI Codex 参与数学论证、程序设计和实现、计算核验及写作。本预印本未经同行评审。
 
 ## 中文
 
@@ -54,4 +54,4 @@ The 19 positions are a witness. They can be verified without repeating their dis
 - `Cube.injection` proves determination by the 19 positions. `Cube.dependent` proves a nontrivial integral dependence for **any** twenty integer cycles, via elementary elimination proved for arbitrary lists. `Cube.Possible` expresses the simultaneous existence of the lower exactness ranks and an independent family of the necessary size in top degree. `Cube.obstruction` rules out this conjunction.
 - `Cube.sound` uses only propext, Classical.choice and Quot.sound. The concrete results `Cube.result` and `Cube.obstruction` additionally trust one compiled decision via `native_decide`. A fresh replay retains that dependency. The mathematical identification with the Coxeter interval, the consequences of Cohen–Macaulayness, averaging over the group and clearing denominators are justified in ordinary mathematics. The Lean code covers the finite argument.
 
-This short note concerns the counterexample only. The full classification and the calculation of the homotopy type use separate proofs. The note and code were developed with Codex. No claim of priority is made.
+This short note concerns the counterexample only. The full classification and the calculation of the homotopy type use separate proofs.

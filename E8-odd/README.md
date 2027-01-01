@@ -8,11 +8,11 @@ School of Biological Engineering, Henan University of Technology, Zhengzhou, Chi
 
 **Supplement B · Preprint v1.1 · 1 January 2027 · Not peer reviewed**
 
-OpenAI Codex assisted with the mathematical argument, implementation, verification, writing and revision. The author’s review of v1.1 is pending.
+OpenAI Codex assisted with the mathematical argument, implementation, verification, writing and revision.
 
 Supplement B verifies directly that a nonzero degree-four class over the field of two elements has zero second Steenrod square. Its certificate was constructed from the same cochains f and g as in the main proof. The two calculations can be run separately. To pass from this class to all of H⁴, use the dimension calculation in §28. The attaching argument in §31 also uses simple connectivity and integral homology.
 
-附证 B，2027 年 1 月 1 日。预印本 v1.1。OpenAI Codex 参与数学论证、程序实现、核验、写作和修订。本文未经同行评审，待作者本人审读。
+附证 B，2027 年 1 月 1 日。预印本 v1.1。OpenAI Codex 参与数学论证、程序实现、核验、写作和修订。本文未经同行评审。
 
 附证 B 可单独验出一个非零四次模二上同调类的第二 Steenrod 平方为零。证书从主文的同一对余链 f、g 构造，两套计算可分开运行。要得到整个 H⁴ 上的结论，还需第 28 节的一维性。第 31 节的粘贴论证另用单连通性和整数同调。
 

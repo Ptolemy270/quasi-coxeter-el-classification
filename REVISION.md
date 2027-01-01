@@ -2,7 +2,7 @@
 
 Mingze Sun · 1 January 2027 · Preprint · Not peer reviewed · 未经同行评审
 
-[Earlier preprint](https://doi.org/10.5281/zenodo.25864467) · [Base commit](https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/e88979ffdc223821cb1efcc0dc5900b957b2cc7a) · [Earlier E₇ paper](https://github.com/Ptolemy270/e7-quasi-coxeter-el/tree/0a3b77cd9136b5f813c4016e91075e00ec87c305) · [Original cube note](https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/2656a4a60080c47e029d50f4292e9e6eb5c4595b)
+[Zenodo v1.1](https://doi.org/10.5281/zenodo.25867390) · [Earlier E₇ paper](https://github.com/Ptolemy270/e7-quasi-coxeter-el/tree/0a3b77cd9136b5f813c4016e91075e00ec87c305) · [Original cube note](https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/2656a4a60080c47e029d50f4292e9e6eb5c4595b)
 
 The original E₇ release and the cube note retain their own scope. The combined classification appeared separately. The early date of the cube note applies only to the obstruction. v1.1 is a single revision of the combined preprint, with two supplements.
 
@@ -30,7 +30,3 @@ The [input notes](E8-EL/lean/INPUTS.md) and [reader controls](E8-EL/lean/ReaderT
 Use the [English](combined/Sun-Shellability-v1.1-en.pdf) or [Chinese](combined/Sun-Shellability-v1.1-zh.pdf) combined PDF for continuous pagination. The two combined TeX files contain the full text and both supplements. Each standalone TeX source also builds separately. Run XeLaTeX on the desired file until references stabilize, or use Tectonic with its required packages available. The Chinese sources use xeCJK, SimSun, SimHei, KaiTi and FangSong. Substituting fonts can change line breaks. No font files are distributed.
 
 合订本连续编页，分册独立编页。两种合订本的 TeX 均已内含两份附证。每份 TeX 可以单独用 XeLaTeX 编译到引用稳定，也可以用具备所需宏包的 Tectonic。中文依赖上述字体，换字体后需另查分页。包内没有字体文件。
-
-**Author contributions and use of AI.** Mingze Sun selected the problem, provided its statement and wrote parts of the manuscript. OpenAI Codex helped develop parts of the proofs, formalize selected statements, search for and check certificates, write verification code and draft parts of the text. Codex also assisted with the review, revisions and tests of the input readers. Lean covers selected finite statements only. This version awaits the author’s review. It has not been peer reviewed. No priority claim is made.
-
-**作者贡献与人工智能使用说明**　Mingze Sun 选定课题、给出问题陈述并撰写了部分稿件。OpenAI Codex 参与了部分证明的构造、部分命题的形式化、证书的搜索与核验、核验程序的编写和部分文稿的起草。本次复核、修订及读取器测试也有 Codex 参与。Lean 仅核验部分有限命题。本版待作者本人审读，未经同行评审，不主张首发。

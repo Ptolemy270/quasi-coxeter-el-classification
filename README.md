@@ -9,9 +9,7 @@ School of Biological Engineering, Henan University of Technology, Zhengzhou, Chi
 **v1.1 · Preprint · 1 January 2027 · Not peer reviewed**  
 **v1.1 · 预印本 · 2027 年 1 月 1 日 · 未经同行评审**
 
-This package revises [Zenodo v1.0](https://doi.org/10.5281/zenodo.25864467) and the [archived source](https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/e88979ffdc223821cb1efcc0dc5900b957b2cc7a). See the [version history on Zenodo](https://doi.org/10.5281/zenodo.25864466) for the archived editions. The mathematical conclusions and the certificate data are unchanged.
-
-本包修订自 [Zenodo 旧版](https://doi.org/10.5281/zenodo.25864467)及其[固定源码](https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/e88979ffdc223821cb1efcc0dc5900b957b2cc7a)。各版记录见 [Zenodo](https://doi.org/10.5281/zenodo.25864466)。本次修订不改变数学结论和证书数据。
+[English PDF](combined/Sun-Shellability-v1.1-en.pdf) · [中文 PDF](combined/Sun-Shellability-v1.1-zh.pdf) · [Zenodo DOI 10.5281/zenodo.25867390](https://doi.org/10.5281/zenodo.25867390)
 
 | Paper / 论文 | English | 中文 | Verification / 核验 |
 |---|---|---|---|
@@ -66,6 +64,11 @@ The optional Lean checks use Lean 4.34.0 and native evaluation. They cover speci
 
 可选的 Lean 4.34.0 核验使用本地编译求值，覆盖特定有限命题，包括编码图和两张指定的边界矩阵。群与图的对应、拓扑论证和一般分类仍须审读论文。C++ 及 Lean 的调用方式和核验边界见[详细说明](E8-EL/README.md)。
 
-**Author contributions and use of AI.** Mingze Sun selected the problem, provided its statement and wrote parts of the manuscript. OpenAI Codex helped develop parts of the proofs, formalize selected statements, search for and check certificates, write verification code and draft parts of the text. Codex also assisted with the review, revisions and tests of the input readers. Lean covers selected finite statements only. This version awaits the author’s review. It has not been peer reviewed. No priority claim is made.
+**Author contributions and use of AI.** Mingze Sun selected and stated the problem and wrote parts of the paper. OpenAI Codex assisted with proofs, formalization of selected statements, certificate search and verification, programming, and drafting and revising the text.
 
-**作者贡献与人工智能使用说明**　Mingze Sun 选定课题、给出问题陈述并撰写了部分稿件。OpenAI Codex 参与了部分证明的构造、部分命题的形式化、证书的搜索与核验、核验程序的编写和部分文稿的起草。本次复核、修订及读取器测试也有 Codex 参与。Lean 仅核验部分有限命题。本版待作者本人审读，未经同行评审，不主张首发。
+<details>
+<summary>中文说明</summary>
+
+Mingze Sun 选定课题、给出问题陈述并撰写部分论文。OpenAI Codex 协助构造部分证明、形式化部分命题、搜索与核验证书、编写程序及起草和修改文稿。
+
+</details>
