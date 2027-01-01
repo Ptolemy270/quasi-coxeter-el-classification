@@ -8,7 +8,7 @@
 \definecolor{muted}{RGB}{63,83,99}
 \definecolor{oxide}{RGB}{164,62,34}
 \usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
-   pdftitle={Odd-order symmetries and a Steenrod square in type E8},pdfsubject={Supplement B. A Steenrod square in type E8},pdfauthor={Mingze Sun}]{hyperref}
+   pdftitle={Odd-order symmetries and a Steenrod square in type E8},pdfsubject={Supplement B. Preprint v1.1. Not peer reviewed.},pdfauthor={Mingze Sun}]{hyperref}
 \setlength{\parindent}{1.4em}
 \linespread{1.03}
 \newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
@@ -21,7 +21,7 @@
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \makeatletter
 \def\ps@cx{%
- \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}Odd-order symmetries in type E8\hfil Supplement B \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}Odd-order symmetries in type E8\hfil Supplement B \quad v1.1 \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
  \let\@evenhead\@oddhead
  \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
@@ -32,17 +32,17 @@
 \begin{document}
 \thispagestyle{plain}\pdfbookmark[1]{The odd-order group and the facets}{start}
 \begin{center}
-\tinytitle{SUPPLEMENT B \quad / \quad PREPRINT \quad / \quad NOT PEER REVIEWED}
+\tinytitle{SUPPLEMENT B \quad / \quad PREPRINT v1.1 \quad / \quad NOT PEER REVIEWED}
 \vspace{3pt}
 {\LARGE\bfseries Odd-order symmetries and a Steenrod square in type $E_8$\par}
 \vspace{4pt}
 {\normalsize\bfseries Mingze Sun}\quad {\small 1 January 2027}\par
 {\small School of Biological Engineering, Henan University of Technology, Zhengzhou, China\par}
-{\footnotesize OpenAI Codex assisted with the proof, code, checks and writing. Review is ongoing.\par}
+{\footnotesize OpenAI Codex assisted with the proof, code, checks and writing. Author review is pending.\par}
 \end{center}
 \noindent\ir{Proposition}Let $c=s_1\cdots s_8$ in type $E_8$, put $w=c^5$, and write $X=\Delta(1,w)$ for the order complex of the open interval in absolute order. There exists a nonzero class in $H^4(X;\mathbb F_2)$ with vanishing second Steenrod square. The certificate uses $1\,335\,060$ bytes.
 
-Section 28 of the classification manuscript gives $\dim_{\mathbb F_2} H^4(X;\mathbb F_2)=1$. Thus this proposition determines $\mathrm{Sq}^2$ on the entire group and supplies the input for the attaching argument in Section 31. The proof below establishes nonvanishing independently of the dimension calculation.
+We prove this proposition by a cycle pairing and a cochain identity. To conclude that $\mathrm{Sq}^2$ vanishes on \emph{all} of $H^4(X;\mathbb F_2)$, use also the dimension one calculation in Section 28 of the classification paper. Its Section 31 gives the attaching argument.
 
 \section{An odd-order group}
 The simple roots have squared length two and the Dynkin edges are $13,24,34,45,56,67,78$. The rightmost factor acts first. Let $P$ be the permutation group on root lines induced by the following elements.
@@ -99,13 +99,13 @@ Here $U=\{u_1<u_2<u_3<u_4\}$ with $u_j$ in $U_0$ or $U_1$ according to the parit
    \mathrm{Sq}^2[f]=[f\smile_2 f]=[\delta g]=0.
 \]
 \medskip
-\noindent\ir{How we found the certificate}Start with the pair in Section 30. At each step of a subnormal series of index-three inclusions, let $(a_i,b_i)$ be the translates by coset representatives in cyclic order. With subscripts modulo three set
+\noindent\ir{Origin of the cochains}We obtain $f,g$ from the pair in Section 30 of the classification paper. Along a subnormal series from $1$ to $P$, each inclusion has index three. Let $(a_i,b_i)$ be the three translates of the current pair in cyclic coset order. With indices modulo three put
 \[
       F=\sum_{i=0}^2 a_i,\qquad
       G=\sum_{i=0}^2\bigl(b_i+a_i\smile_3 a_{i+1}\bigr).
 \]
-The pair is invariant under the larger group. For cocycles the relation $\delta(a\smile_3 b)=a\smile_2 b+b\smile_2 a$ from \href{https://arxiv.org/pdf/2105.08025v3\#page=6}{equation (5) of the same paper} gives all six cross terms, so $\delta G=F\smile_2 F$. Iterate five times. The direct check above is independent of this construction.
+The new pair is invariant under the larger group. For cocycles, $\delta(a\smile_3 b)=a\smile_2 b+b\smile_2 a$ by \href{https://arxiv.org/pdf/2105.08025v3\#page=6}{equation (5) of the same paper}. This supplies all six cross terms, giving $\delta G=F\smile_2 F$. Five steps yield the tabulated $f,g$. The two checks share this starting pair but can run separately.
 
 \medskip
-\noindent\ir{Verification}Compile \texttt{odd.cpp} with assertions enabled using a C++17 compiler and run \texttt{odd odd.bin}. The input gives only coefficients. The code reconstructs the roots, group, all $12\,700\,800$ moves and the face incidences without any intermediate files.
+\noindent\ir{Verification}Compile \texttt{odd.cpp} as C++17 with assertions enabled and run \texttt{odd odd.bin}. From the coefficients alone the verifier checks $f,g,z$, rebuilding the roots, group, $12\,700\,800$ moves and face incidences. It needs no files from the full flag computation.
 \end{document}

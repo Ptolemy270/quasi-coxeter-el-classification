@@ -3,3 +3,5 @@
 *.el -text
 *.cert -text
 *.graph -text
+lean/INPUTS.md -text !eol
+lean/ReadDAG.lean -text !eol

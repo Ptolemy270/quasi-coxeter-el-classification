@@ -11,7 +11,7 @@
 \definecolor{muted}{RGB}{63,83,99}
 \definecolor{oxide}{RGB}{164,62,34}
 \usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
-   pdftitle={从立方体得到 E8 型绝对序区间的反例},pdfsubject={附证 A，E8 型反例},pdfauthor={Mingze Sun}]{hyperref}
+   pdftitle={从立方体得到 E8 型绝对序区间的反例},pdfsubject={附证 A，预印本 v1.1，未经同行评审},pdfauthor={Mingze Sun}]{hyperref}
 \setlength{\parindent}{2em}
 \linespread{1.11}
 \newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
@@ -24,7 +24,7 @@
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \makeatletter
 \def\ps@cx{%
- \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}立方体与壳性障碍\hfil 附证 A \quad 2027 年 1 月 1 日}\vskip5pt\hrule height.32pt}}%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}立方体与壳性障碍\hfil 附证 A \quad v1.1 \quad 2027 年 1 月 1 日}\vskip5pt\hrule height.32pt}}%
  \let\@evenhead\@oddhead
  \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
@@ -35,13 +35,13 @@
 \begin{document}
 \thispagestyle{plain}\pdfbookmark[1]{反例与八条根}{root}
 \begin{center}
-\tinytitle{附证 A \quad / \quad 预印本 \quad / \quad 未经同行评审}
+\tinytitle{附证 A \quad / \quad 预印本 v1.1 \quad / \quad 未经同行评审}
 \vspace{3pt}
 {\LARGE\bfseries 从立方体得到 $E_8$ 型绝对序区间的反例\par}
 \vspace{3pt}
 {\normalsize\bfseries Mingze Sun}\quad {\small 2027 年 1 月 1 日}\par
 {\small 河南工业大学生物工程学院，中国郑州\par}
-{\footnotesize OpenAI Codex 参与证明、代码、核验和写作。复核仍在进行。\par}
+{\footnotesize OpenAI Codex 参与证明、代码、核验和写作。待作者本人审读。\par}
 \end{center}
 \noindent\ir{定理}设 $c$ 是 $E_8$ 型考克斯特元。则 $w=c^5$ 是拟考克斯特元，
 但绝对序开区间 $(1,w)$ 的序复形 $X$ 在任何域上都不满足
@@ -51,7 +51,7 @@ Cohen--Macaulay 条件。因此 $[1,w]$ 没有 EL 标号。
 \smallskip
 \noindent 证明的关键是两个数。若 $X$ 满足上述条件，
 把对称的面认作同一个面后，所得增广有理链复形的最高维同调维数必须为 $20$。
-但只要指定 $19$ 个系数，就能确定整个最高维循环。第 3 页给出完整枚举程序。
+但只要指定 $19$ 个系数，就能确定整个最高维循环。第~\pageref{cube-source}~页给出完整枚举程序。
 
 \section*{生成全群的八条根}
 令 $e_i$ 为 $\mathbb R^8$ 的标准基。取通常的 $E_8$ 根系，包括
@@ -169,12 +169,12 @@ $(u,v)$ 换成 $(v,u+\langle u,v\rangle v)$ 来更新邻接矩阵。
 
 \medskip
 \noindent\ir{数系数}每次只省略一个秩。最高维循环在每个相应变换轨道上的系数之和为零，
-因为删除符号相同。这里用商空间的轨道基，每个极大面轨道只贡献一次，无须乘以稳定子的大小。从第 3 页的 $19$ 个图编号出发，一旦等式中只剩一个未知系数就能确定它。
+因为删除符号相同。这里用商空间的轨道基，每个极大面轨道只贡献一次，无须乘以稳定子的大小。从第~\pageref{cube-source}~页的 $19$ 个图编号出发，一旦等式中只剩一个未知系数就能确定它。
 $31$ 轮后全部 $5\,670$ 个系数都被确定。故循环空间至多 $19$ 维，矛盾。
 EL 标号会给出纯可壳复形，进而满足 Cohen--Macaulay 条件，
 见 \href{https://www.math.miami.edu/~wachs/papers/toolnotes.pdf#page=67}{Wachs 第 3、4 节}。\hfill$\square$
 \clearpage
-\pdfbookmark[1]{完整核验程序}{code}\section*{完整核验程序}
+\pdfbookmark[1]{完整核验程序}{code}\section*{完整核验程序}\label{cube-source}
 \noindent 使用 Python 3.9 或更高版本，运行 \texttt{python cube.py}，保留断言。编号从零开始。\texttt{mask} 的每个置位表示一个省略的秩。
 \par\smallskip
 \begingroup

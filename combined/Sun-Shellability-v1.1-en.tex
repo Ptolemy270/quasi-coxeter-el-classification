@@ -1,0 +1,2360 @@
+% Bilingual preprint. Compile with XeLaTeX or Tectonic.
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+
+\usepackage[a4paper,textwidth=156mm,textheight=242mm,headheight=17pt,
+            headsep=16pt,footskip=28pt,centering]{geometry}
+\definecolor{ink}{RGB}{17,71,92}
+\definecolor{muted}{RGB}{63,83,99}
+\definecolor{oxide}{RGB}{164,62,34}
+\usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+   pdftitle={Shellability of intervals in the absolute order of finite Coxeter groups},pdfsubject={Preprint v1.1. Not peer reviewed.},pdfauthor={Mingze Sun}]{hyperref}
+\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\normalfont}{}%
+   {\bfseries\color{ink}}{.}{.6em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parindent}{1.4em}
+\linespread{1.03}
+\newcommand{\cov}{\lessdot}
+\newcommand{\EL}{\mathrm{EL}}
+\newcommand{\Ex}{E_8(a_8)}
+\newcommand{\PW}{P_w}
+\newcommand{\Bad}{\mathcal B}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\e}[1]{E_8(a_{#1})}
+\newcommand{\f}[1]{E_7(a_{#1})}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Mov}{\operatorname{Mov}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\tinytitle}[1]{{\small\sffamily\bfseries\color{muted}#1\par}}
+\newcommand{\capline}[1]{\par\vspace{2pt}\noindent{\small\color{muted}#1\par}\vspace{5pt}}
+\newcommand{\divline}{\par\smallskip\noindent{\color{ink}\rule{\textwidth}{.45pt}}\par\smallskip}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{1.55em}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\makeatletter
+\def\ps@cx{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}Shellability in the absolute order\hfil v1.1 \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-2.2ex \@plus -.6ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+ {\normalfont\Large\bfseries\color{ink}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+ {-1.9ex \@plus -.6ex \@minus -.2ex}{.8ex \@plus .15ex}%
+ {\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{cx}
+\newcommand{\squarediagram}{%
+\setlength{\unitlength}{1pt}%
+\begin{picture}(135,114)(-14,-16)
+\color{ink}\linethickness{1.1pt}
+\put(9,1){\line(1,0){78}}\put(9,79){\line(1,0){78}}
+\put(9,1){\line(0,1){78}}\put(87,1){\line(0,1){78}}
+\color{oxide}\linethickness{.95pt}
+\put(9,1){\line(1,1){78}}\put(9,79){\line(1,-1){78}}
+\put(6,52){\makebox(30,12){$a$}}\put(61,52){\makebox(30,12){$b$}}
+\color{ink}
+\put(9,1){\circle*{4}}\put(87,1){\circle*{4}}\put(9,79){\circle*{4}}\put(87,79){\circle*{4}}
+\put(-6,78){\makebox(14,12){$1$}}\put(88,78){\makebox(14,12){$3$}}
+\put(-6,-10){\makebox(14,12){$4$}}\put(88,-10){\makebox(14,12){$2$}}
+\put(19,83){\makebox(58,12){\small$a+d$}}
+\put(19,-15){\makebox(58,12){\small$b+d$}}
+\put(89,34){\makebox(14,12){\small$d$}}
+\end{picture}}
+\begin{document}
+\thispagestyle{plain}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\begin{center}
+\tinytitle{PREPRINT v1.1 \quad / \quad NOT PEER REVIEWED}
+\vspace{3pt}
+{\LARGE\bfseries Shellability of intervals in the absolute\\[4pt] order of finite Coxeter groups\par}
+\vspace{3pt}
+{\large\color{ink} Eleven forbidden intervals and a quasi-Coxeter counterexample\par}
+\vspace{4pt}
+{\normalsize\bfseries Mingze Sun}\quad {\small 1 January 2027}\par
+{\small School of Biological Engineering, Henan University of Technology, Zhengzhou, China\par}
+\end{center}
+\medskip
+\noindent\ir{Abstract.}A closed interval in the absolute order of a finite
+Coxeter group admits an EL-labeling exactly when it avoids eleven
+closed subintervals up to isomorphism. In every rank the same criterion
+characterizes CL-shellability and, for the order complex of the proper
+part, shellability and Cohen--Macaulayness over any field. The sharp
+length bound for this test is eight. We determine the homotopy types
+of all eleven minimal obstructions. For a Coxeter element $c$ of type
+$E_8$, the order complex of $(1,c^5)$ is homotopy equivalent to a wedge
+of one four-sphere and $591\,250$ six-spheres. This disproves
+Conjecture~1.2 of Cainelli, Paolini and Zaccaria.
+
+\section{The quasi-Coxeter case}
+Let $W$ be a finite Coxeter group with reflections $T$. The absolute
+length $\ell(g)$ is the least number of reflections with product $g$. Write
+\[
+ x\le y \quad\Longleftrightarrow\quad
+ \ell(x)+\ell(x^{-1}y)=\ell(y),\qquad P_y=[1,y].
+\]
+A quasi-Coxeter element has a reduced reflection factorization of
+length $\rank W$ whose factors generate $W$. A labeling assigns an element
+of a totally ordered set to each cover. It is an \emph{EL-labeling} if
+every nonsingleton interval has a unique maximal chain with strictly
+increasing labels and this chain has the lexicographically least word
+\cite[Def.~2.8]{CPZ}. Equal labels are allowed.
+
+\begin{theorem}\label{thm:main}
+For $W$ finite irreducible and $w$ quasi-Coxeter, the interval $P_w$
+is EL-shellable except in the single class $\Ex$ of $E_8$. There the order
+complex of $(1,w)$ is Cohen--Macaulay over no field.
+Every proper subinterval of $P_w$ admits an EL-labeling in all cases.
+\end{theorem}
+
+In type $E_8$ put $\Bad=P_{c^5}$ for a Coxeter element $c$. Its 240 maximal proper subintervals
+are all isomorphic to $P_v$ for $v$ of class $\f4$. Thus length seven
+cannot suffice in Theorem~\ref{thm:all}. The reduced Euler characteristic
+$591\,251$ \cite[Table~3, p.~26]{CPZ} alone cannot detect the four-sphere.
+
+In all nine cases marked open for EL in \cite[Table~2, p.~24]{CPZ},
+no order on $T$ makes the natural labeling $x\cov y\mapsto x^{-1}y$
+an EL-labeling. The case of arbitrary edge labels was left open
+\cite[Cor.~5.4 and following discussion, p.~25]{CPZ}.
+We recheck the $\f3,\f4$ tables of \cite{E7}. Sections 2--9 give six
+further labelings, for $\e2$ through $\e7$, and exclude every EL-labeling
+for $\Ex$. Sections 10--17 prove the general criterion. Sections 18--19
+and 24--31 give the homotopy types. Sections 20--22 exclude CL for $\Bad$ directly.
+
+\clearpage
+\section{One configuration of four roots}
+We use the standard orthonormal basis of $\RR^8$. The roots of $E_8$ are
+$\pm e_i\pm e_j$ for $i<j$ and $\frac12(\pm1,\ldots,\pm1)$ with an even
+number of minus signs. All have squared norm two. Write
+$s_x(v)=v-\ip{x}{v}x$ and $[x]=\{x,-x\}$. Our simple roots are
+\[
+ \alpha_1=\tfrac12(1,-1,-1,-1,-1,-1,-1,1),\quad
+ \alpha_2=e_1+e_2,\quad
+ \alpha_j=e_{j-1}-e_{j-2}\quad(3\le j\le8).
+\]
+Set $s_i=s_{\alpha_i}$, $c=s_1\cdots s_8$ and $w=c^5$.
+Products act on columns, with the rightmost factor acting first.
+Direct multiplication gives $w^2=w-I$. Thus $w$ has order six and
+fixes only zero. It cannot be a product of fewer than eight reflections,
+since their common fixed space would be nonzero.
+
+\subsection{A generating prefix}
+Use the four roots
+\[
+ a=e_7-e_8,\qquad b=-e_1-e_6,\qquad d=e_6-e_7,\qquad r=e_1-e_8 .
+\]
+Put $t=s_r$ and
+\[
+ h=s_a s_{a+d}s_{b+d}=s_b s_{a+b+d}s_d .
+\]
+The simple system $(a,d,b)$ is of type $A_3$. Identifying its three
+reflections with $(12),(23),(34)$ gives $(1324)$ for both expressions.
+With
+\[
+ u=\tfrac12(1,-1,-1,-1,-1,1,-1,-1),\quad
+ v=\tfrac12(1,1,-1,-1,-1,-1,1,1)
+\]
+we have the explicit factorization
+\begin{equation}\label{eq:fact}
+ w=t\,h\,s_{e_4+e_5}s_{e_1+e_4}s_u s_v .
+\end{equation}
+These eight factors generate $W(E_8)$. Here are finite checks for the
+last two assertions. Apply both sides to the eight $\alpha_i$ using the
+displayed reflection formula. Start with the eight roots on the right
+using the first expression for $h$, and adjoin their images under each of
+the eight reflections until the set stops growing. This gives all 240
+roots, so conjugation gives every reflection. The file \code{gram.py}
+runs these checks in doubled coordinates. The length bound above proves
+that \eqref{eq:fact} is reduced. This certifies the quasi-Coxeter hypothesis
+independently of the class name.
+
+\subsection{Two intervals in the same prefix}
+Both $h$ and $th$ lie below $w$ since $th=h(h^{-1}th)$ and $h^{-1}th$
+is a reflection. In general, left multiplication by $x^{-1}$ identifies
+$[x,y]$ in absolute order with $[1,x^{-1}y]$. This follows by removing
+a reduced prefix for $x$ or by appending the remaining factors.
+Thus $[1,h]$ and $[t,th]$ are isomorphic length-three intervals.
+Section 21 exploits their interaction inside $[1,th]$.
+
+\clearpage
+\section{Facets up to symmetry}
+Let $X$ be the order complex of $(1,w)$, with $w=c^5$. Its faces are
+chains, with vertices ordered by rank. A facet has seven vertices. The
+partial products identify it with an ordered reduced factorization of
+$w$ into eight reflections. Let $K$ be the finite group of orthogonal
+maps preserving the root system and commuting with $w$. It acts by
+conjugation and preserves ranks.
+
+\subsection{Moving between factorizations}
+For $1\le i\le7$, a Hurwitz move $T_i$ at positions $i,i+1$ replaces
+two roots as follows, where signs are immaterial.
+\[
+ (x,y)\longmapsto (y,s_yx)=(y,x-\ip{x}{y}y).
+\]
+It preserves $s_xs_y$ and the generated subgroup. It changes just
+the vertex of rank $i$. By Baumeister, Gobet, Roberts and Wegener
+\cite[Thm.~1.1]{BG}, the moves act transitively on all reduced
+factorizations of $w$, since \eqref{eq:fact} is reduced and generating.
+In particular every such factorization generates the group.
+
+The same transitivity holds within any consecutive block, with the
+product of the block prescribed. Indeed a block with product $b$ can be
+moved to the front without changing its own entries, by replacing
+$ab$ by $b(b^{-1}ab)$ for the preceding product $a$. Thus $b\le w$.
+For a shorter block, \cite[Cor.~6.11]{BG} makes $b$ a parabolic
+quasi-Coxeter element. Apply \cite[Thm.~1.1]{BG} to $b$.
+
+\begin{lemma}\label{lem:gram}
+Two facets lie in the same $K$-orbit exactly when their ordered Gram
+matrices agree up to simultaneous sign changes of corresponding rows
+and columns.
+\end{lemma}
+\begin{proof}
+The forward implication follows from orthogonality. Conversely, the
+eight roots form a basis since $w$ fixes only zero. Match signs to
+obtain an isometry carrying one ordered basis to the other. This
+isometry conjugates every factor, hence commutes with $w$. The roots
+of each tuple generate the entire root system under their reflections.
+This holds for \eqref{eq:fact} by Section 2 and is preserved by each
+Hurwitz move and its inverse. The isometry therefore preserves the
+root system and belongs to $K$.
+\end{proof}
+
+\noindent To normalize signs, join indices with nonzero inner product.
+This graph is connected by irreducibility and generation. Traverse a
+breadth-first tree from index 1, visiting neighbors in increasing order.
+Make every tree inner product positive. The remaining global sign has
+no effect. Starting at \eqref{eq:fact}, close the normalized matrix under
+the seven moves. This gives $5\,670$ matrices. All moves are permutations
+on this finite set, so forward moves suffice.
+
+\clearpage
+\section{The chain complex on face orbits}
+For a subset $S\subseteq\{1,\ldots,7\}$, retain the vertices of ranks
+in $S$ in a facet. Let $\mathcal M$ be the set of normalized Gram
+matrices in Section 3. Write $\sim_S$ for the equivalence relation on
+$\mathcal M$ generated by
+\[
+ A\sim_S T_i A\qquad(i\notin S),
+\]
+with normalization understood. The empty set gives the empty face.
+
+\begin{lemma}\label{lem:orbits}
+The classes in $\mathcal M/{\sim_S}$ are in bijection with the
+$K$-orbits of faces whose ranks form $S$. Deleting a retained rank
+$i$ sends the class of $A$ to its class for $S\setminus\{i\}$.
+\end{lemma}
+\begin{proof}
+Every face extends to a facet. Each allowed move preserves the retained
+vertices and normalization preserves the orbit. Conversely, if two
+retained faces are in the same orbit, act by an element of $K$ so that
+they coincide. Their refinements now have fixed products in each block
+between successive retained ranks, using ranks 0 and 8 as endpoints.
+The block transitivity in Section 3 connects these refinements using
+only omitted ranks. Deletion follows by using the same refinement.
+\end{proof}
+
+Let $C$ be the augmented simplicial chain complex of $X$ over
+$\mathbb Q$. In its coinvariants $C_K$, impose $g\sigma=\sigma$ for
+$g\in K$. Since ranks are preserved, face orbits are a basis without
+orientation twists. For $S=\{i_0<\cdots<i_j\}$ the boundary is
+\[
+ \partial_j[S,A]=\sum_{k=0}^j(-1)^k
+ [S\setminus\{i_k\},A].
+\]
+It is important to retain the orbit of the \emph{whole face}. A list of
+individual vertex orbits need not determine it. There are no stabilizer
+weights in this formula.
+
+Averaging over $K$ identifies coinvariants with invariants. Indeed
+$c\mapsto |K|^{-1}\sum_{g\in K}gc$ descends to an inverse of the natural
+map from invariant chains to coinvariants. It also produces an invariant
+representative of each invariant homology class and an invariant filling
+of any invariant boundary. Thus
+\[
+ H_j(C_K)\ \simeq\ \widetilde H_j(X;\mathbb Q)^K.
+\]
+
+To form the matrices, start with singleton classes for all seven ranks.
+For each smaller $S$, take one missing rank $i$, copy the partition for
+$S\cup\{i\}$ and merge the classes of $A$ and $T_i A$ for all $A$.
+Use the least index of each class to carry out the deletion maps.
+This uses 128 partitions of a set of size $5\,670$.
+
+\clearpage
+\section{Homology below the top dimension}
+\begin{proposition}\label{prop:top}
+The invariant part of $\widetilde H_j(X;\mathbb Q)$ under $K$ has
+dimension one for $j=4$, dimension nineteen for $j=6$, and is zero in
+all other degrees. In particular $X$ is not Cohen--Macaulay over any
+field, is not shellable, and is not homotopy equivalent to a wedge of
+six-dimensional spheres.
+\end{proposition}
+\begin{proof}
+Here is the calculation of \code{gram.py}. Put
+$c_j=\dim(C_K)_j$ and $b_j=\rank\partial_j$. Use $b_{-1}=b_7=0$.
+The same symbols for the boundary matrices will also denote their
+integer representatives in the orbit bases.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$j$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\
+\midrule
+$c_j$ & 1 & 18 & 219 & 1\,950 & 8\,370 & 17\,037 & 16\,065 & 5\,670\\
+$b_j$ & 0 & 1 & 17 & 202 & 1\,748 & 6\,622 & 10\,414 & 5\,651\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There is a short test for the obstruction alone. The reduced Euler
+characteristic of $C_K$ is $20$. Reduce just $\partial_6$ modulo two.
+For each column, represented by its seven set bits, repeatedly add the
+stored column of the same highest set bit. Store a nonzero remainder
+at a vacant bit. This gives $5\,651$ pivots, hence $b_6\ge5\,651$
+over $\mathbb Q$. Top homology has dimension at most
+$5\,670-5\,651=19$. Some lower homology must survive.
+
+For the exact degrees, elimination modulo seven gives the second row
+as lower bounds over $\mathbb Q$. The program processes boundaries in
+increasing degree. It can omit the rows corresponding to pivot columns
+of the preceding matrix. Indeed these coordinates span a subspace
+meeting the preceding kernel only in zero, and the current image lies
+in that kernel. Every bound is exact, since $b_j+b_{j+1}\le c_j$
+and the bounds attain equality at $j=-1,0,1,2,3,5$.
+Subtracting adjacent ranks gives the assertion by Section 4.
+Both modular calculations concern integer matrices. Averaging is used
+only in characteristic zero.
+
+Thus $\widetilde H_4(X;\mathbb Q)\ne0$. Boundary ranks in the full
+integer complex cannot increase over any field, so the same nonvanishing
+holds over every field. Since $X$ is pure of dimension six,
+\cite[Def.~4.1.1, pp.~67--68]{W} rules out Cohen--Macaulayness and
+hence shellability. A wedge of six-spheres has zero fourth homology.
+\end{proof}
+
+\noindent The dimensions $1$ and $19$ concern invariant classes. For the
+full Betti numbers see Section 28.
+
+\smallskip
+\noindent\ir{An integer witness.}One can check nonvanishing without
+elimination. In the orbit bases, \code{pair.txt} gives a 4-chain $z$
+with 42 coefficients $\pm1$ and a 4-cochain $u$ with $4\,658$ nonzero
+coefficients of absolute value at most nine. Direct addition gives
+$\partial_4 z=0$, $u\partial_5=0$ and $u(z)=12$. Hence $z$ cannot
+be a rational boundary. Section 4 transfers this conclusion to $X$.
+
+\clearpage
+\section{All proper subintervals}
+The geometry of the maximal proper subintervals makes the obstruction
+more striking. We use Carter's length formula \cite[Lem.~2]{C},
+\[
+ \ell(g)=\dim\Mov(g),\qquad \Mov(g)=\Fix(g)^\perp=\operatorname{im}(I-g).
+\]
+The roots of a reduced reflection factorization span $\Mov(g)$.
+Their common perpendicular space is fixed by $g$, and the length formula
+forces equality of dimensions. In particular $x\le y$ implies
+$\Mov(x)\subseteq\Mov(y)$.
+
+\begin{proposition}\label{prop:proper}
+All maximal proper subintervals of $\Bad$ are isomorphic to the type
+$\f{4}$ interval. Hence every proper subinterval admits an EL-labeling.
+\end{proposition}
+\begin{proof}
+The group $G$ constructed in Section 22 is transitive on the 120 lines. This can be
+checked by closing a single line under the four displayed permutations.
+One reflection divides $w$ by \eqref{eq:fact}, so all do. The coatoms
+are $wt$ for the same 120 reflections $t$. The maximal proper intervals
+are $[t,w]$ and $[1,wt]$. The former is isomorphic to $[1,tw]$ by removing
+a prefix. The latter is isomorphic to $[1,tw]$ by conjugation by $t$.
+Transitivity reduces all cases to one.
+
+Use simple-root coefficients and choose
+\[
+ \beta=(2,3,4,5,4,3,2,1),\quad t=s_\beta,\quad
+ w\beta=(2,3,4,6,5,4,3,2).
+\]
+Writing a string of indices for a product of simple reflections, put
+$g=4567561324132$. Multiplication on the simple roots gives
+\begin{equation}\label{eq:conj}
+ g(tw)g^{-1}=(s_7s_6s_5s_4s_3s_2s_1)^3=:v .
+\end{equation}
+The first seven simple roots span the space perpendicular to $w\beta$.
+The element $v$ lies in their standard subgroup of type $E_7$, and has
+length seven. Every factor of a reduced factorization of $v$ lies in
+this subsystem, since every root in this span is an $E_7$ root. This
+last assertion can also be checked by counting the 63 lines whose eighth
+simple coefficient is zero. Lengths in the subgroup agree with ambient
+lengths by Carter's formula. Thus passing to $E_8$ adds no elements or
+covers to $[1,v]$.
+
+The element in \eqref{eq:conj} is exactly the representative used for
+$\f{4}$ in \cite{E7}. Transport its labeling and restrict to smaller
+intervals.
+\end{proof}
+
+The file \code{sections.py} checks \eqref{eq:conj} on all roots.
+It also compares all $8\,192$ vertices and $59\,904$ covers of one
+section with \cite{E7}, including the right reflection on each edge.
+The transported labels pass all $344\,755$ nonsingleton intervals.
+The choices of labels on different sections need not agree.
+
+In particular the failure of shellability is minimal under passage
+to subintervals. It also explains why no calculation confined to
+labeling a single proper interval, even one of length seven, could
+detect the obstruction.
+
+\clearpage
+\section{Reconstructing the positive intervals}
+For the positive certificates we need both a complete list of covers
+and the label on each cover. We give two ways to obtain the list.
+Only exact integer arithmetic is needed in either implementation.
+
+\subsection{The directed pairing}
+Let $w$ be elliptic in a Weyl group of rank $n$, so $I-w$ is invertible.
+Normalize each root to squared norm two for the following calculation.
+Put $A=(I-w)^{-1}$ and $F(x,y)=\ip{Ax}{y}$. Orthogonality of $w$
+gives $A^*=(I-w^{-1})^{-1}=I-A$. In particular $F(x,x)=1$
+for a root $x$. The order of the arguments matters, even for orthogonal
+roots. In the exceptional example $A=w$ and
+$F(a,b)=1$ whereas $F(b,a)=-1$.
+
+\begin{lemma}\label{lem:form}
+A sequence $x_1,\ldots,x_k$ of roots gives a reduced reflection prefix
+$s_{x_1}\cdots s_{x_k}$ of $w$ exactly when $F(x_i,x_j)=0$ for $i<j$.
+\end{lemma}
+\begin{proof}
+Suppose these entries vanish. The matrix of $F$ on this sequence is unit
+lower triangular, so the roots are independent. Set $v_i=Ax_i$. Since
+$wv_i=v_i-x_i$ and
+\[
+ \ip{v_i-x_i}{x_j}=-F(x_j,x_i),
+\]
+the first $i-1$ reflections applied after $w$ in
+$u=s_{x_k}\cdots s_{x_1}w$ fix $v_i-x_i$. The next sends it to $v_i$
+and the rest fix $v_i$. Thus $\ell(u)\le n-k$ by Carter's formula.
+The equality $\ell(w)=n$ forces equality throughout.
+
+Conversely, assume the assertion already holds for the prefix of length
+$k-1$. The calculation just made shows that the residual element
+$s_{x_{k-1}}\cdots s_{x_1}w$ fixes each $v_i$ for $i<k$.
+Its next reflection has normal $x_k$ in its moved space. This proves the
+needed orthogonality and completes the induction.
+\end{proof}
+
+For $m$ the order of $w$, ellipticity gives $\sum_{j=0}^{m-1}w^j=0$
+and $mA=-\sum_{j=0}^{m-1}j w^j$. The Python program verifies the first
+identity and uses the second to compute zero tests without fractions.
+It starts at $1$ with every reflection allowed. Appending $s_x$
+intersects the allowable set with $\{[y]:F(x,y)=0\}$. Equal products
+are merged and their allowable sets are compared.
+
+The C++ program uses doubled Euclidean coordinates. At $p$ it computes
+$\Mov(p^{-1}w)$ by integer row reduction. A candidate $s_x$ is allowed
+exactly when $x$ lies in that space. Necessity follows from the span
+property. For sufficiency, left multiplication of $p^{-1}w$ by $s_x$
+preserves its fixed vectors. The length changes by one, by the triangle
+inequality and determinant parity, so it must decrease.
+
+\clearpage
+\section{Finding and checking an edge labeling}
+We describe the construction so that the positive cases can be found
+again. The final proof uses only the integer labels.
+
+\subsection{Choosing the rising path}
+Following \cite{E7}, in each length-two interval choose a winning path
+$(e,f)$, with letters denoting edges. For each losing path $(g,h)$
+require
+\[
+ L(e)<L(f),\qquad L(e)<L(g),\qquad L(h)\le L(g).
+\]
+Draw arcs from smaller to larger, of weight one for strict inequalities
+and zero otherwise. If the graph is acyclic, initialize every value
+at one and propagate longest path lengths in topological order.
+A directed cycle is impossible in a feasible selection. Every zero-weight
+arc strictly lowers the rank of the source of the labeled edge, so any
+cycle has positive total weight.
+
+We start with an order on the 120 right reflections, recording the first
+available choice in each interval. A change of winner affects only a few
+comparisons. For instance, at a vertex let $u,v$ be outgoing edges. If an
+incoming edge followed by $u$ wins and followed by $v$ loses, then
+$L(v)<L(u)$. We penalize incompatible requirements of this kind and
+two winning diagonals in a length-three interval. A cycle in the graph
+contributes a new forbidden combination of choices. The search changes
+winners to reduce these penalties. A timeout has no mathematical meaning.
+
+\subsection{An all-interval check}
+Fix an upper endpoint $z$ and sweep its lower ideal in decreasing rank.
+Set $b(z)=+\infty$. For $x<z$ let
+\[
+ b(x)=\min_{x\cov y\le z}L(x,y).
+\]
+Require that the minimum is attained once and that the set
+\[
+ \{y:x\cov y\le z,\ L(x,y)<b(y)\}
+\]
+consists precisely of that minimizer. Indeed, inductively each $y$ has
+one rising suffix to $z$, starting with $b(y)$ if $y\ne z$.
+The set displayed above lists exactly the possible starts of a rising
+path. Its unique member gives the least first label, and induction gives
+lexicographic minimality of the suffix. Thus the check suffices for EL.
+
+Independently, the forward sweep in C++ counts rising paths from each
+source and compares their words to the least words of all paths.
+The exhaustive option visits each individual path again.
+Neither check assumes that length two alone suffices.
+
+Zaccaria \cite[Rem.~5.19, p.~110]{Z} reports alternative EL-labelings
+in some cases without naming the classes. The extent of any overlap
+is unknown. We give explicit tables and checks for the representatives
+below, without claiming priority.
+
+\clearpage
+\section{Representatives and certificate totals}
+Write $c=12345678$ in the simple generators. The first table gives the
+word, group element order, number of vertices, covers and absolute
+M\"obius number of each interval. The words follow the CHEVIE table
+\cite{CH}. The two order-twelve classes have different interval sizes.
+\begin{center}\small\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Class & Word & Order & Vertices & Covers & $|\mu|$\\
+\midrule
+$E_8$ & $c$ &30&25\,080&188\,100&17\,342\\
+$\e1$ & $3412345678$ &24&33\,592&266\,304&37\,145\\
+$\e2$ & $435412345678$ &20&38\,896&315\,520&50\,388\\
+$\e3$ & $2345c^2$ &12&46\,305&385\,560&71\,874\\
+$\e4$ & $234354c$ &18&46\,475&390\,390&83\,300\\
+$\e5$ & $c^2$ &15&52\,003&444\,360&105\,105\\
+$\e6$ & $c^3$ &10&64\,827&576\,240&186\,624\\
+$\e7$ & $12314254234654c$ &12&67\,200&601\,200&202\,125\\
+$\e8$ & $c^5$ &6&102\,014&983\,040&591\,251\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first eight rows \code{verify.py} (lines 117--131) follows first
+edges, checks the product of eight reflections and obtains all 120 root
+lines by closure. The optional \code{verify.cpp} (lines 178--191) uses
+last edges for the same test. For $c^5$, Section 2 and \code{gram.py}
+check the product and recover all 240 roots. The pairs (order, size)
+distinguish all nine classes, which exhaust the list by \cite[Table~2, Cor.~3.7]{DLM}.
+The classes $\e3,\e5$ are also called $E_8(b_3), E_8(b_5)$.
+The proper-class data agree with \cite[Table~2]{CPZ}.
+
+The ordinary class and $\e1$ admit natural labelings \cite{CPZ}.
+For each of the other positive cases the second table gives the number
+of length-two intervals, the number of changed winners relative to its
+initial order, the largest label, the number of nonsingleton intervals
+and the number of saturated paths including singletons.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$i$ & Length two & Changes & Max & Intervals & Paths\\
+\midrule
+$2$ & 828\,240&1\,640&85&2\,625\,194&516\,268\,816\\
+$3$ & 1\,029\,120&14\,766&90&3\,249\,195&671\,888\,457\\
+$4$ & 1\,055\,145&15\,403&96&3\,333\,055&715\,016\,111\\
+$5$ & 1\,214\,860&34\,483&100&3\,827\,873&849\,277\,288\\
+$6$ & 1\,627\,640&98\,748&94&5\,110\,101&1\,248\,467\,667\\
+$7$ & 1\,706\,236&76\,406&92&5\,350\,485&1\,324\,281\,636\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In total the six labelings specify $2\,713\,270$ edge values. They pass
+all $23\,495\,903$ nonsingleton intervals. These results, the two known
+positive cases and Section 5 decide all of $E_8$. The five classes of
+$E_7$ are covered in \cite{E7} and rechecked in the accompanying files.
+All other irreducible types follow from \cite[Thm.~1.1]{CPZ}. Restriction
+of EL-labelings to intervals and Proposition~\ref{prop:proper} finish
+the proof of Theorem~\ref{thm:main}.\hfill$\square$
+
+\clearpage
+\section{Eleven forbidden intervals}
+We drop the quasi-Coxeter hypothesis. Write $\Delta^\circ J$ for the
+order complex of $J=[u,v]$ with both endpoints removed. In lengths
+zero and one it is $\{\varnothing\}$, the $(-1)$-simplex, shellable and
+Cohen--Macaulay over every field. On a singleton we take the empty
+atom order to be recursive and the empty labeling to be EL and CL.
+
+\begin{theorem}\label{thm:all}
+For any closed interval $J$ in the absolute order of a finite Coxeter
+group the following conditions are equivalent.
+\begin{enumerate}
+\item[(i)] $J$ admits an EL-labeling.
+\item[(ii)] $J$ is CL-shellable, equivalently it has a recursive atom ordering.
+\item[(iii)] $\Delta^\circ J$ is shellable.
+\item[(iv)] $\Delta^\circ J$ is Cohen--Macaulay over some field.
+\item[(v)] No closed subinterval of $J$, including $J$ itself, is
+isomorphic to a poset in the table below.
+\end{enumerate}
+In (iv) one may require every field. The list is irredundant.
+\end{theorem}
+
+Each row gives $P_w$ with $w$ elliptic of order $o$. Here $c$ is a
+Coxeter element of the indicated type. Size distinguishes the two
+order-five rows in $H_4$. The last column gives component sizes
+after deletion of the endpoints.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Type & Top & Rank & $|P_w|$ & Open components\\
+\midrule
+$H_3$ & $-I$ & 3 & 32 & $5\times6$\\
+$D_4$ & $-I$ & 4 & 44 & $3\times14$\\
+$F_4$ & $o=3$ & 4 & 94 & $4\times23$\\
+$F_4$ & $-I$ & 4 & 140 & $138$\\
+$H_4$ & $o=3$ & 4 & 232 & $10\times23$\\
+$H_4$ & $o=5$ & 4 & 249 & $5\times40,\ 47$\\
+$H_4$ & $o=4$ & 4 & 262 & $5\times52$\\
+$H_4$ & $o=5$ & 4 & 284 & $6\times47$\\
+$E_6$ & $c^4$ & 6 & 494 & $4\times123$\\
+$E_8$ & $c^6$ & 8 & $10\,574$ & $6\times1\,762$\\
+$E_8$ & $c^5$ & 8 & $102\,014$ & $102\,012$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two connected open intervals, for $-I$ in $F_4$ and $c^5$ in $E_8$,
+have nonzero homology in degrees one and four, respectively. Every
+proper subinterval of each row admits an EL-labeling. For $D_4$ see
+Kallipoliti \cite[Rem.~3.3]{K}, and for $H_3$ see Ferudun
+\cite[Lem.~3]{F} and the earlier descriptions in \cite{S,CG}.
+Sections 11--17 prove the theorem.
+
+\smallskip
+\noindent\ir{Sharp local test.}It suffices to check shellability on
+all closed subintervals of length at most eight. The bound cannot be
+reduced, even for irreducible quasi-Coxeter intervals, by $\Bad$.
+
+\clearpage
+\section{Reduction to an irreducible group}
+The implications (i) through (iv) of Theorem~\ref{thm:all} hold for
+finite bounded graded posets \cite[pp.~67--72]{W}. For $[a,b]\subseteq [u,v]$,
+choose saturated chains from $u$ to $a$ and from $b$ to $v$. Their union
+with $u,v$ removed is a face whose link is $\Delta^\circ[a,b]$.
+This includes the empty face if $[a,b]=[u,v]$. Thus a single forbidden
+interval with nonzero homology below its top dimension rules out (iv).
+
+Call an interval \emph{minimal} in this proof if it has no EL-labeling
+but every proper subinterval does. It suffices to identify these intervals
+and prove their homology obstructions. Indeed every failure of (i)
+contains a minimal one by finiteness. Lengths zero and one are trivial.
+At length two choose one path with labels $(1,2)$ and give every other
+path $(2,1)$.
+
+\subsection{Parabolic closure and products}
+Translate $[u,v]$ to $P_g$ for $g=u^{-1}v$. Its parabolic closure
+$W_g$ is the pointwise stabilizer of $\Fix(g)$ in $W$ and has rank
+$\ell(g)$ \cite[Sec.~4]{BG}. Every reduced reflection factor of $g$
+fixes $\Fix(g)$ pointwise by the moved-space formula in Section 6.
+Thus $P_g$ is unchanged on passage to $W_g$. The element $g$ is elliptic
+in this subgroup.
+
+For clarity, the length argument holds for every finite real reflection
+group. A nonidentity $y$ admits a reflection $t$ fixing $\Fix(y)$
+pointwise by Steinberg's theorem \cite[Thm.~2.10]{DLM}. The rank of
+$I-ty$ cannot exceed that of $I-y$, differs by at most one and changes
+parity, since $\det y=(-1)^{\dim\Mov(y)}$. Hence it drops by one.
+Induction gives a factorization with $\dim\Mov(y)$ reflections, the
+reverse bound following from the common fixed space.
+
+Reflection length is additive across irreducible factors, so $P_g$ is
+a product of the factor intervals. If they have EL-labelings, use
+disjoint alphabets ordered by factor index and give each cover its label
+in the coordinate it changes. On every subinterval the unique rising
+path follows the rising paths in factor order. It is lexicographically
+least since it uses the earliest available alphabet and the least word
+in that factor. Each individual factor is a subinterval
+by fixing the remaining coordinates. Hence minimality forces $W_g$ to
+be irreducible.
+
+\subsection{The graph of maximal chains}
+Join two maximal chains when they differ at one rank. Shellability
+forces this graph to be connected. When all proper subintervals have
+EL-labelings, all facets containing any given vertex are connected by
+such changes, by varying the two parts at that vertex separately.
+Consequently, in length at least three, a disconnected chain graph then
+gives a disconnected open interval with the same component count.
+
+Type $B_n$ has EL-labelings on all intervals by
+\cite[Prop.~3.1]{K}. Rank two was treated above. This leaves the
+simply laced groups and types $H_3,H_4,F_4$.
+
+\clearpage
+\section{Connectivity and a root lattice test}
+Suppose the group is simply laced or of type $H_3,H_4$. Any two
+consecutive reflections of a reduced factorization have a product of
+length two. Its parabolic closure is dihedral with rotation group of
+prime order $m\in\{2,3,5\}$, from the two-vertex subdiagrams.
+The product is a nonidentity rotation $q$. Its two-reflection
+factorizations are $(t,tq)$ with $t$ a reflection in this plane.
+A Hurwitz move advances the first entry from $t$ to $tq$. Since $q$
+generates the rotations, all choices are connected.
+
+Thus chain adjacency generates exactly Hurwitz equivalence, as in
+\cite[Thm.~4.7]{MR}. By \cite[Thm.~1.1]{BG}, chain connectivity is
+equivalent to the top being parabolic quasi-Coxeter. In its parabolic
+closure this means quasi-Coxeter. Theorem~\ref{thm:main} and the product
+argument now settle the connected case. The only minimal possibility
+there is $\Bad$.
+
+\subsection{A restriction on every deletion}
+Let $P_w$ be a minimal obstruction with disconnected chain graph, in
+an irreducible simply laced group of rank $n$ in which $w$ is elliptic.
+Write $L$ for the root lattice, with roots of squared length two.
+For any reduced reflection factorization, let $x_1,\ldots,x_n$ be its
+roots, $L'$ their integer span, and $\Psi$ the root system they generate.
+It has root lattice $L'$ since the reflections preserve this lattice.
+Write $\det L$ for the Gram determinant of a lattice basis. Then
+\[
+ k=[L:L']>1,\qquad k^2\det L=\det L'=\det(I-w).
+\]
+These are \cite[Prop.~2.8, Thm.~3.4]{DLM} in simply laced type.
+Indeed, for the Gram matrix $B$ of the tuple, let $U$ be its upper
+triangle with diagonal replaced by ones. Applying the reflections from
+right to left gives $U(I-w)=B$ in the tuple basis. In detail, if
+$v-wv=\sum d_i x_i$, the amount subtracted in step $i$ is
+\[
+ d_i=\ip{x_i}{v}-\sum_{j>i}\ip{x_i}{x_j}d_j .
+\]
+Since $\det U=1$ this proves the determinant identity.
+
+Delete any one root. Move its reflection to the right end, conjugating
+only the moving reflection. The remaining sequence is a reduced prefix.
+Its interval admits an EL-labeling. By connectivity and transitivity,
+this specific prefix generates its parabolic closure. Its roots span
+the corresponding root lattice, a saturated sublattice of $L$, since
+a parabolic simple system extends to a simple system of the ambient
+group. Thus each coordinate in the tuple basis, taken modulo integers,
+embeds $L/L'$ in $\mathbb Q/\mathbb Z$. Indeed, if the $i$th
+coordinate of a vector in $L$ is integral, subtract that multiple
+of $x_i$. The remainder lies in the saturated span of the other roots.
+In particular $L/L'$ is cyclic.
+
+\clearpage
+\section{Three possible lattice defects}
+Let $p$ be a prime divisor of $k$. Modulo $pL$ the $n$ roots are
+dependent, but any $n-1$ are independent by saturation. Thus the
+relation is unique up to scale and every coefficient is nonzero.
+This applies to \emph{every} reduced tuple, including after Hurwitz
+moves. Under the move $(x,y)\mapsto(y,x-a y)$, with $a=\ip{x}{y}$,
+coefficients $(u,v)$ become $(v+au,u)$.
+
+\subsection{The primes two and three}
+For $p=2$, an adjacent nonorthogonal pair would produce a zero
+coefficient. If any nonorthogonal pair exists, take one of smallest
+separation and commute past the intervening orthogonal roots. Hence all
+roots are orthogonal, $w=-I$ and $2L\subseteq L'$. Cyclicity gives
+$k=2$. The equality $2^n=4\det L$ leaves only $D_4$, using determinants
+$n+1,4,3,2,1$ for $A_n,D_n,E_6,E_7,E_8$.
+
+For $p=3$, choose signs making all coefficients one. Adjacent inner
+products are zero or one since $-1$ is impossible. For a pair with
+inner product one, moving and restoring signs cycles through
+\[
+ (x,y),\qquad (-y,x-y),\qquad(y-x,-x).
+\]
+An immediate right neighbor has nonnegative inner product with all
+three second entries. They sum to zero, so it is orthogonal to both
+roots. The same argument works on the left with the first entries.
+Commuting these neighbors past the pair shows the entire remaining
+tuple is orthogonal to the pair. Repeating this argument splits the
+tuple into pairs. No isolated root can occur, by pairing the relation
+with that root modulo three.
+
+Thus $L'$ is a sum of $A_2$ lattices. Since $L\subseteq (L')^*$,
+the quotient has exponent three, so $k=3$. The determinant equation
+$3^{n/2}=9\det L$ leaves $E_6$ among the exceptional types.
+
+\subsection{Excluding larger primes in the classical types}
+In $A_n$ a full-rank set of roots gives a connected graph of differences
+and generates the full lattice. In $D_n$ draw an edge for each root
+$\pm e_i\pm e_j$. If connected, change coordinate signs to make a
+spanning tree consist of differences. Full rank requires a sum as
+well, so these roots generate the even-sum lattice. If disconnected,
+the coordinate sum on each component is even on $L'$, making $k$
+even. Thus in $D_n$ the prime two has already settled the case.
+
+\clearpage
+\section{The simply laced list is exact}
+If $p\ge5$, only $E_6,E_7,E_8$ remain. The determinant of $\Psi$
+is divisible by $p^2$. Each irreducible component is of type $A,D,E$.
+In rank at most eight the only way to obtain two factors of such a
+prime is $A_4^2$, giving $p=k=5$ in $E_8$.
+
+Thus the only possibilities for a disconnected minimal example are
+\[
+\begin{array}{c|ccc}
+ W&D_4&E_6&E_8\\ \hline
+ \Psi&A_1^4&A_2^3&A_4^2\\
+ k&2&3&5\\
+ w\text{ up to isometry}&-I&c^4&c^6
+\end{array}
+\]
+Indeed the roots in each $A_{p-1}$ factor give a full-rank product of
+$p-1$ transpositions, hence a $p$-cycle. For existence, multiply the
+simple reflections in increasing order along the numbering of Section 2,
+using nodes $2,3,4,5$ for $D_4$ and $1,\ldots,6$ for $E_6$.
+The indicated powers (use $c^3$ for $D_4$) have characteristic
+polynomials $(X+1)^4$, $(X^2+X+1)^3$ and $(X^4+X^3+X^2+X+1)^2$,
+respectively. Their indices are as displayed. Hence they are not quasi-Coxeter and
+have disconnected chain graphs by Section 12.
+
+\subsection{Minimality and uniqueness}
+If a smaller obstruction occurred, choose a minimal one inside it.
+A reduced factorization for that subinterval can be moved intact to
+the front. Its lattice index in its saturation divides $k$, since the
+saturation modulo the prefix lattice injects into $L/L'$ by independence
+of the full tuple. But a smaller simply laced obstruction would have
+a different prime index. Hence all three are minimal.
+
+For uniqueness only the odd primes need discussion. Put $s=n/(p-1)$.
+The lattice $L$ is determined by its image, a line in
+$(L')^*/L'\simeq(\mathbb Z/p)^s$. On each factor the discriminant
+group is generated by $e_1-\frac1p\sum_{i=1}^p e_i$, of squared norm
+$(p-1)/p$. Thus integrality requires $\sum a_i^2=0\bmod p$ on the line.
+For $(p,s)=(3,3)$ all entries of a generator are nonzero. For $(5,2)$
+the slope is $\pm2$. Independent signs identify all possibilities.
+The factor permutations of the $p$ coordinates act trivially on the
+discriminant group and conjugate all $p$-cycles. The resulting lattice
+isometries preserve the roots. To see that all lattice vectors of squared norm two are roots,
+write one in the simple basis. Mixed signs give norm squared at least
+four by evenness and obtuse angles. After a sign choice all coefficients
+are nonnegative. Some simple root has positive pairing with the vector.
+Unless they coincide, the pairing is one, so reflection reduces height.
+Induction gives the assertion.
+
+\clearpage
+\section{The two noncrystallographic cases}
+By Section 12 we need only find minimal intervals with disconnected
+chain graph. For any $P_w$, its maximal proper subintervals are
+$[1,wt]$ and $[t,w]$ where $t$ ranges over the reflections below $w$.
+The latter is isomorphic to $[1,tw]$ and hence to $[1,wt]$.
+It therefore suffices to inspect all coatoms.
+
+Here is a reproducible finite calculation, implemented in \code{H.py}.
+Take a path diagram with edge labels $5,3$ in rank three and $5,3,3$
+in rank four. Use simple roots with diagonal entries two and consecutive
+inner products $-\varphi,-1$ and, in rank four, $-1$, where
+$\varphi^2=\varphi+1$ and $\varphi>0$. Represent numbers exactly by
+pairs of integers.
+\begin{enumerate}
+\item Close the simple roots under the simple reflections. Represent
+elements by permutations of these roots. Close the identity under the
+simple reflections and obtain all reflections by conjugation. Breadth-first
+search with these reflections gives every absolute length.
+\item Partition the elements into conjugacy classes by simple conjugations.
+For each representative descend along all reflections decreasing length.
+The saturated paths are the maximal chains. For each internal rank,
+group paths by the sequence left after deleting that rank. Join the
+members of each group, and take connected components.
+\end{enumerate}
+The groups have orders $120$ and $14\,400$, with $10$ and $34$
+conjugacy classes. The only disconnected chain graph in type $H_3$
+occurs at $-I$. In $H_4$ ten classes fail connectivity. One gives the
+same rank-three interval by the standard parabolic inclusion. Four
+rank-four classes have that interval below a coatom. The other five
+give the four $H_4$ rows of Section 10, each with all coatom intervals
+EL-shellable.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}rl@{}}
+\toprule
+$|P_w|$&Representative word in $H_4$\\
+\midrule
+232 & $1212132121321243212132124321213214321234$\\
+249 & $12121321213214321213212343$\\
+262 & $121213212132124321213214321234$\\
+284 & $121213212134321213212343$\\
+284 & $121213212132143212132123432121321234321213212343$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Two intervals of size 284}
+For the two classes giving intervals of size 284, replace the first
+simple generator by the reflection represented by
+\[
+ 121321234321213212343212132123432121321
+\]
+and keep the others. The program evaluates the resulting substitution
+on all group elements and checks that it is a bijection respecting every
+simple-generator edge and preserving the set of reflections. It sends
+one class onto the other and therefore identifies their intervals.
+
+\clearpage
+\section{The twenty-five classes of type \texorpdfstring{$F_4$}{F4}}
+Here chain adjacency can change the reflection subgroup generated by
+the factors. We check the intervals directly. Use the 48 roots
+\[
+ \pm e_i,\qquad \tfrac12(\pm1,\pm1,\pm1,\pm1),\qquad
+ \pm e_i\pm e_j\quad(i<j),
+\]
+with all sign choices. Our simple roots in order are
+\[
+ e_2-e_3,\quad e_3-e_4,\quad e_4,\quad
+ (e_1-e_2-e_3-e_4)/2 .
+\]
+Using the procedure of Section 15, \code{F4.py} finds $1\,152$ elements
+in 25 conjugacy classes. Eight classes of total size 215 have length at
+most two. Eight have length three and admit EL-labelings. The nine
+classes of length four follow, with representative simple words.
+Here $o$ denotes order, $m$ class size and $f$ the number of maximal
+chains. The last column gives the number of chain components.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$w$ & $o$ & $m$ & $|P_w|$ & $f$ & Components\\
+\midrule
+$1234$ &12&96&105&432&1\\
+$123234$ &8&144&110&512&1\\
+$12132343$ &6&16&128&648&1\\
+$1213213234$ &6&32&110&486&1\\
+$1232343234$ &6&32&110&486&1\\
+$121321343234$ &4&12&124&672&1\\
+$12132132343234$ &4&36&100&352&1\\
+$1213213432132343$ &3&16&94&216&4\\
+$-I$ &2&1&140&576&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first seven rows also admit EL-labelings. For these and the eight
+classes of length three, \code{F4.txt} gives a simple word followed by
+the edge labels. The 15 tables cover classes of total size 920. Put the
+lexicographically larger root in each opposite pair first, sort these
+24 representatives and append their negatives in the same order.
+Sort vertices by rank then by the permutation of the roots. Sort edges
+by source then by the index of the right reflection.
+
+For each pair of comparable distinct endpoints list all saturated paths.
+Exactly one word, counted with multiplicity, is strictly increasing,
+and it is least. The check covers $3\,120$ edges, $5\,711$ endpoint pairs
+and $20\,484$ paths. All proper subintervals in the last two rows are
+therefore EL-shellable. The penultimate row has four chain components
+of size 54 and is minimal by Section 11. The last row requires a
+different argument.
+
+\clearpage
+\section{A graph detected by orthogonal frames}
+Consider $J=P_{-I}$ in type $F_4$. By the length formula,
+$x\le -I$ precisely when its $+1$ and $-1$ eigenspaces together span
+the space. Thus $x$ is determined by its negative eigenspace.
+In a reduced factorization of $-I$ the four roots are mutually
+orthogonal. Indeed removing the first reflection leaves a product whose
+moved space is the orthogonal complement of its root. Repeat there.
+In particular a vertex of rank one specifies a root line, and one of
+rank three specifies the missing root line. They are comparable exactly
+when those lines are perpendicular, since the product of the two
+corresponding reflections negates their plane.
+
+\subsection{Six frames}
+Partition the twelve short root lines into three orthogonal frames of
+four. Take the coordinate lines and the two sets of half-root lines of
+even and odd sign parity. Partition the twelve long lines by the three
+partitions of the coordinates into two pairs, taking both signs on each
+pair. For each length, distinct lines are perpendicular if and only if
+they belong to the same frame. These are the three all-short and
+three all-long maximal cubes of Serre \cite[Sec.~5.7]{S}, described
+here by their generating lines.
+
+At a rank-two vertex let $U$ be its negative plane. Its lower and upper
+neighbors specify the root lines in $U$ and $U^\perp$, respectively.
+Both planes are spanned by orthogonal root pairs. Each contains both
+lengths. Indeed, for two perpendicular short roots their sum is long,
+and for two perpendicular long roots half their sum is short, by the
+coordinates above. Since a line in one plane is perpendicular to every
+line in the other, exactly one frame of each length occurs across both.
+
+\subsection{Lifting circuits}
+Map the rank-one and rank-three vertices to their frames, and each
+rank-two vertex to its short frame. Every simplex maps to a vertex or
+edge of $K_{3,3}$ on the short and long frames. Over each frame the
+rank-one and rank-three vertices induce a connected graph, namely
+$K_{4,4}$ minus a matching. Each short line is perpendicular to two
+lines of each long frame by the coordinate description. Thus every
+edge of $K_{3,3}$ lifts between these connected graphs. Join consecutive
+lifts inside them to lift any circuit. Over every field the induced
+map on $H_1$ is onto, giving dimension at least $9-6+1=4$.
+
+Hence the two-dimensional $\Delta^\circ J$ fails (iv). This finishes
+the list. The nine disconnected open intervals also fail (iv), as does
+$\Bad$ by Section 5. Every proper subinterval of each of the eleven
+has an EL-labeling, and their distinct sizes separate them. This proves
+Theorem~\ref{thm:all}.\hfill$\square$
+
+\clearpage
+\section{The homotopy type below \texorpdfstring{$-I$ in $F_4$}{-I in F4}}
+The frame argument can be sharpened to a homotopy equivalence.
+\begin{proposition}
+In type $F_4$ one has
+$\Delta^\circ P_{-I}\simeq \bigvee^4 S^1\vee\bigvee^{69} S^2$.
+\end{proposition}
+\begin{proof}
+The link at a rank-two plane is the complete bipartite graph between
+the lines in the plane and the missing lines in its complement. Its
+star is the cone on this graph. Fix a short frame $A$ and a long frame
+$B$. There are splittings into pairs $A_0,A_1$ and $B_0,B_1$ such that
+\[
+ U_i=\Span A_i=\Span B_i,\qquad U_1=U_0^\perp .
+\]
+Indeed in the normalized $B$ basis every line of $A$ uses two coordinates
+by Section 17. The supports of two orthogonal such lines are equal or
+disjoint. Both planes have four root lines by the frame property.
+
+The other planes spanned by orthogonal roots are mixed, of the form
+$\Span(a,b)$ for $a\in A_i$, $b\in B_{1-i}$. Each contains just those
+two lines. Send the short root to $e_1$ by signed permutations and, for
+a half-root, a reflection in a half-root differing in one sign.
+The long root then uses two other coordinates, proving the assertion.
+The complement uses the other members of the same two pairs.
+Each choice of $A,B$ therefore gives two four-line planes and eight
+mixed planes.
+These cases exhaust the planes. Each occurs by multiplying the
+reflections in the two perpendicular lines.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(324,78)(-12,-6)
+\color{ink}\linethickness{1pt}
+\qbezier(11,30)(57,82)(103,30)
+\qbezier(11,30)(57,-22)(103,30)
+\put(11,30){\circle*{5}}\put(103,30){\circle*{5}}
+\put(-9,24){\makebox(14,12){$A$}}\put(107,24){\makebox(14,12){$B$}}
+\put(57,56){\circle*{4}}\put(57,4){\circle*{4}}
+\put(44,58){\makebox(26,12){\small$U_0$}}
+\put(44,-10){\makebox(26,12){\small$U_1$}}
+\color{oxide}
+\put(42,23){\makebox(30,14){$8D^2$}}
+\put(134,30){\vector(1,0){47}}
+\color{ink}
+\put(204,30){\line(1,0){92}}
+\put(204,30){\circle*{5}}\put(296,30){\circle*{5}}
+\put(186,24){\makebox(14,12){$A$}}\put(301,24){\makebox(14,12){$B$}}
+\color{oxide}\put(208,37){\makebox(84,15){$+\,7S^2$}}
+\end{picture}
+\end{center}
+\capline{Figure 1. One pair of frames. The first disk fills the cycle and
+each remaining disk contributes a sphere.}
+Remove all mixed disk interiors (the open stars of their centers).
+Each cross-frame edge is now free in a triangle through the $U_i$
+containing its lower line. Collapse these triangles across those edges,
+with deformation retraction $r$. Each frame retains a sphere, the cube
+graph of Section 17 with its six squares coned off. Only spheres of
+opposite lengths meet, at $U_0,U_1$.
+
+Restore each disk along $r\lambda$ for its original attaching loop
+$\lambda$. The loops are homotopic in the space before collapse, so
+this change preserves homotopy type \cite[Prop.~0.18]{Ha}. Now the
+retraction extends by the identity on the disks. The two cross-frame
+edges of each square become paths through $U_0$ and $U_1$, respectively,
+switching spheres once each. The other two edges stay in their spheres.
+
+Equivalently, in the base of six spheres replace each shared point by
+a joining edge and route the loops across it before attaching the disks.
+Contracting these edges recovers the previous model up to homotopy.
+Contract a tree through the joining points on each sphere. By simple
+connectivity the eight loops per pair follow the cycle of parallel edges
+up to homotopy and reversal. One disk fills it, leaving seven nullhomotopic
+loops. This gives $K_{3,3}$ with $6+9\cdot7=69$ two-spheres.
+\end{proof}
+
+\clearpage
+\section{The nine disconnected examples}
+\begin{proposition}
+Each component of the open complex in a disconnected row of
+Theorem~\ref{thm:all} is shellable. Its homotopy type is a wedge of
+spheres of dimension two less than the interval length.
+\end{proposition}
+\begin{proof}
+Fix a component and a maximal chain through it. The successive right
+reflections generate a full-rank reflection subgroup $U$, since their
+roots are a basis. The top is quasi-Coxeter in $U$. Reflection lengths
+in $U$ agree with the ambient ones by the moved-space formula. Thus
+the interval in $U$ is precisely $P_w\cap U$ with the induced order.
+
+In types $A,D,E,H$ a change at one rank preserves $U$ by Section 12.
+The chain graph in the component is connected by Section 11, so every
+vertex of this component belongs to $U$. Conversely, all the maximal
+chains in $U$ are joined by Hurwitz moves \cite[Thm.~1.1]{BG} and
+therefore stay in the component. This identifies the component with
+the open interval in $U$. The same identification in the remaining
+$F_4$ row is checked directly below. Theorem~\ref{thm:main} and products
+give EL-labelings in $U$. The only rank-eight case has top of order
+five, excluding $\Ex$. Now use the shellable wedge theorem
+\cite[Sec.~3]{W}.
+\end{proof}
+
+The script \code{pieces.py} chooses one chain per component, generates
+$U$ by closure, and checks that $P_w\cap U$ consists of that component
+and both endpoints in every case. It computes the M\"obius number by
+summing over strict predecessors and negating, starting with 1. Its
+absolute value is the sphere count. The size 249 case has two kinds
+of components. Counts in the last three columns are per component.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Type & $|P_w|$ & Copies & Vertices & $|U|$ & Spheres\\
+\midrule
+$H_3$&32&5&6&8&1\\
+$D_4$&44&3&14&16&1\\
+$F_4$&94&4&23&36&4\\
+$H_4$&232&10&23&36&4\\
+$H_4$&249&5&40&120&14\\
+$H_4$&249&1&47&100&16\\
+$H_4$&262&5&52&192&27\\
+$H_4$&284&6&47&100&16\\
+$E_6$&494&4&123&216&8\\
+$E_8$&10\,574&6&1\,762&14\,400&196\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row also follows from earlier work. Serre
+\cite[Sec.~5.9]{S} gives five maximal cubes and a perpendicular system
+of type $A_1^2$ for each reflection. Chavli and Gobet
+\cite[Sec.~3.3.2, before Lem.~3.8]{CG} describe the five disjoint
+commuting triples factoring $-I$. In the subgroup $U$ generated by each
+triple the interval is Boolean of rank three. The triples account for all maximal chains and share no
+rank-two vertex, since its complement is a unique reflection.
+Deleting both endpoints therefore gives the five hexagons stated
+explicitly in \cite[Lem.~3]{F}.
+
+\clearpage
+\section{Two necessary properties of an atom order}
+Let $P$ be a finite bounded graded poset with least element $\hat0$ and
+greatest element $\hat1$. Write $x\cov y$ for a cover. The atoms of
+$[x,z]$ are the $p$ with $x\cov p\le z$. Its \emph{atom graph} joins
+two distinct atoms when some element of $[x,z]$ covers both.
+
+At length one the unique atom order is recursive
+\cite[Def.~4.2.1]{W}. At length zero use the empty order of Section 10.
+In greater length each upper interval above an atom must have a recursive
+order putting previously shared covers first. Below every common upper
+bound of two atoms the later one must have an earlier neighbor.
+
+Order the covers of $\hat0$, and independently the covers of each of
+its atoms. A restriction to an interval means the induced order on the
+covers that lie in it. For an atom $t$, let $S_t$ be the atoms preceding
+$t$ at $\hat0$, and put
+\[
+ D_t=\{y:t\cov y,\ p\cov y\ \text{for some }p\in S_t\}.
+\]
+
+\begin{lemma}\label{lem:two}
+An EL-labeling or a recursive atom ordering of $P$ provides orders as
+above with both of the following properties.
+\begin{enumerate}
+\item[(A)] In every length-three interval starting at $\hat0$ or an atom,
+each atom except the first has an earlier neighbor in the atom graph.
+\item[(B)] For each atom $t$, the set $D_t$ is an initial segment of the
+order on the covers of $t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a recursive atom ordering take its first two levels. Given two atoms
+below $z$, the recursion requires that the later one have a common upper
+cover below $z$ with some earlier atom. The first requirement in the
+recursive definition puts $D_t$ first at $t$. These are the two clauses
+of \cite[Def.~4.2.1]{W} applied at the indicated levels.
+
+For EL, order the covers at a vertex by increasing label and break ties
+arbitrarily. In an interval of length two let $(a,b)$ be the rising word
+and $(c,d)$ any other word. We have $a<b$, $c\ge d$ and $a\le c$.
+Equality $a=c$ would give $d\le a<b$, making the other word smaller.
+Thus the rising path has a \emph{strictly} smallest first label.
+
+Take any atom $p$ of $[x,z]$ that does not start its rising chain. Follow
+$x\cov p$ by the rising suffix in $[p,z]$. The first turn must fail
+to rise. Replacing that turn by the rising path in the length-two interval
+exhibits a neighbor of $p$ with a strictly smaller first label.
+In particular only the start of the rising chain can be first. This
+proves (A), in fact for every length at least two.
+
+For $t\cov y$, the path $\hat0\cov t\cov y$ fails to rise exactly when
+another atom under $y$ precedes $t$. Consequently
+\[
+ y\in D_t\quad\Longleftrightarrow\quad
+ \lambda(t,y)\le\lambda(\hat0,t).
+\]
+This threshold proves (B) for any resolution of ties.
+\end{proof}
+
+For bounded posets of positive length, CL-shellability is equivalent to
+a recursive atom ordering by Bj\"orner and Wachs \cite[Thm.~4.2.2]{W}.
+The lemma also gives the needed implication directly for strict EL.
+Only ranks zero through four enter the obstruction below.
+
+\clearpage
+\section{The two forbidden orders}
+Identify bottom atoms with root lines. Denote the two diagonals and the
+four sides of the square associated to $h$ by
+\[
+ \Delta=\{[a],[b]\},\qquad
+ \Gamma=\{[d],[a+d],[b+d],[a+b+d]\}.
+\]
+\noindent\begin{minipage}[c]{.315\linewidth}
+\centering\squarediagram
+\end{minipage}\hfill
+\begin{minipage}[c]{.67\linewidth}
+\ir{Figure 2.}The cycle $(1324)$ gives the circular order.
+A chord denotes the transposition of its endpoints. The left side
+is $[a+b+d]$. The two diagonals have no common upper cover.
+Four sides and two diagonals index all six atoms, both here and in
+the translated interval.
+\end{minipage}\par\smallskip
+
+Indeed, the suffix of a reduced factorization may be brought to the
+front by conjugating the intervening factors. The two expressions for $h$
+therefore exhibit all six lines as atoms. Every factor of a reduced
+factorization of $h$ has its normal in the span of $a,d,b$. Their
+orthogonal complement is fixed and the moved space of the 4-cycle has
+dimension three. In the four coordinates $(e_8,e_7,e_6,-e_1)$ this span
+is the sum-zero hyperplane. Its only root lines are the six differences.
+A common upper cover of $s_a,s_b$ would have moved plane
+$\Span(a,b)$, containing only these two root lines. It would be $s_as_b$.
+But $s_as_b=h^2$ and $h^{-1}$ has length three, ruling this out.
+
+For a line $q=[x]$ in the square, the atoms other than $t$ below
+$t s_x$ form exactly
+\[
+ A_t(q)=\{[x],[s_r x]\}.
+\]
+To see this, intersect the root system with $\Span(r,x)$. Both roots use
+two of the same four coordinates. Disjoint supports or identical supports
+give two perpendicular root lines. With one index in common there are
+three lines of type $A_2$. They all occur by
+$s_r s_x=s_x s_{s_xr}=s_{s_rx}s_r$.
+In particular $ts_x\in D_t$ if and only if $S_t$ meets $A_t(q)$.
+
+For lines $i,j,k$ and a set $L$, write $(i,j\,|\,k\,|\,L)$ for the rule
+\[
+ i\prec k\ \text{and}\ j\prec k\quad\Longrightarrow\quad
+ \text{some member of }L\text{ precedes }k .
+\]
+Suppress brackets on individual root lines. Put
+$M=\Gamma\cup s_r\Gamma=\Gamma\cup\{[e_6-e_1],[e_7+e_8]\}$.
+The two rules are
+\begin{equation}\label{eq:seeds}
+ (a,a\,|\,b\,|\,\Gamma),\qquad (s_r a,b\,|\,r\,|\,M).
+\end{equation}
+If the first fails, the diagonals are the first two atoms of $[1,h]$,
+contrary to (A). For the second, suppose $[s_r a]$ and $[b]$ precede
+$[r]$ but no member of $M$ does. Since $[s_r a]\in A_t([a])$ and
+$[b]\in A_t([b])$, both lifted diagonals lie in $D_t$. No lifted side
+lies there. By (B) the two diagonals come first in $[t,th]$, again
+contrary to (A). This proves necessity of both rules.
+
+\clearpage
+\section{Excluding all bottom atom orders}
+For a root $x$, the map $\rho_x=s_x s_{wx}$ commutes with $w$. Indeed
+$w^2x=wx-x$ and $\ip{x}{wx}=1$, so $s_{wx}x=x-wx$ and
+$s_{wx}s_{w^2x}=s_xs_{wx}$. Conjugation by $\rho_x$ preserves
+$\Bad$. Let $G$ act on root lines by the four such maps for
+\[
+ x=e_3-e_4,\quad e_4-e_5,\quad e_2+e_4,\quad e_6-e_7 .
+\]
+Applying every permutation in $G$ to both rules \eqref{eq:seeds} gives
+necessary conditions on the \emph{same} order. We impose no invariance
+of that order. Closing the identity permutation under the four generators
+gives $77\,760$ permutations and $12\,960$ distinct rules from each seed,
+with the two triggers treated as unordered. The orbit of $[a]$ has
+size 120, so every root line does yield an atom.
+
+For example, the check uses one bit for each line, numbered from zero
+by taking the lexicographically larger of $x,-x$ and sorting these
+representatives. The two seeds then read
+\[
+ (0,0\,|\,115\,|\,\{2,3,113,114\}),\qquad
+ (111,115\,|\,112\,|\,\{1,2,3,110,113,114\}).
+\]
+
+\subsection{A finite calculation}
+Store only the set $S$ of an initial segment. A rule $(i,j\,|\,k\,|\,L)$ is
+active when $i,j\in S$, $k\notin S$ and $L\cap S=\varnothing$.
+Let $B$ be the set of targets $k$ of active rules.
+No member of $B$ can come next. One more test shortens the computation.
+Starting at $C=B$, iterate
+\[
+ C\ \longleftarrow\
+ \{k:\text{an active rule with target }k\text{ has }L\subseteq C\}
+\]
+until stable. The sets decrease. If the result is nonempty, the earliest
+member of this set in any completion would require an earlier member of
+the same set. Discard $S$ in this case. Otherwise extend by every line
+outside $S\cup B$, using the \emph{original} $B$.
+
+Start at $\varnothing$, replace each child by a $G$-image and remove
+duplicates. Every completable prefix retains a completable image at the
+next step. This induction needs neither a canonical representative nor a
+complete description of the centralizer. Here is the output of
+\code{python short.py}. The two blocks read from top to bottom.
+\begin{center}\small
+\begin{tabular}{rrrr@{\qquad\quad}rrrr}
+\toprule
+$|S|$ & Seen & Open & Extensions & $|S|$ & Seen & Open & Extensions\\
+\midrule
+0&1&1&120&7&3\,504&2\,437&46\,772\\
+1&1&1&92&8&7\,944&2\,780&41\,127\\
+2&3&3&205&9&10\,837&1\,361&14\,889\\
+3&10&9&487&10&6\,136&223&1\,693\\
+4&44&42&1\,743&11&1\,044&2&8\\
+5&228&219&6\,945&12&8&0&0\\
+6&1\,061&968&23\,759&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The open count records sets with a permitted next step. The
+extension count precedes merging. None of the eight remaining sets has
+a completion. Thus no order satisfies \eqref{eq:seeds} and its images.
+Lemma~\ref{lem:two} excludes both EL and CL. This proof uses no homology computation.
+
+\clearpage
+\section{Reproduction and scope of verification}
+Use Python 3.9 or later, with assertions enabled, from the accompanying
+\code{E8-EL} directory. No network, computer algebra system or solver is
+required. The file \code{SHA256SUMS} fixes the inputs.
+\begin{description}
+\item[\code{python pair.py}] Check the two integer vectors of Section 5.
+\item[\code{python gram.py}] Run Sections 2--5, including both rank checks.
+\item[\code{python short.py}] Check the two order rules and their translates in Sections 20--22. This and the preceding script need no data files.
+\item[\code{python run.py}] Rebuild the $E_7$, $E_8$ and $F_4$ graphs.
+Check all 28 positive tables, verify the section isomorphism, run
+the obstruction and classification checks through page~\pageref{classification-check}. For the
+full homotopy type use the separate check on page~\pageref{topology-check}.
+\item[\code{python run.py --walk --order-cpp}] Use C++17 to rebuild the
+positive graphs in type $E_8$, walk all paths, verify the homology
+obstruction by incidence and check the atom orders. The order program uses symmetries only for the first unordered
+pair. The four orbits have sizes $1\,620$, $3\,240$, $120$ and $2\,160$.
+It checks $302\,268$ surviving eleven-element sets without further
+quotienting. None passes the extension test.
+\item[\code{python run.py --search}] Use C++20 to regenerate the six
+positive tables from the fixed initial orders and compare them byte for
+byte after normalizing line endings.
+\end{description}
+
+\subsection{Data conventions}
+For $E_8$, list positive roots in lexicographic order of simple-root
+coefficients, followed by their negatives in the same order. Number from
+zero. Order vertices by rank, then by the eight indices of images of the
+simple roots. Within each vertex, list covers by increasing index of the
+positive root of the right reflection. The files \code{labels/E8a2.el}
+through \code{E8a7.el} give one integer per cover in this order.
+The two natural orders and the five original $E_7$ tables are included.
+The latter follow the endpoint convention of \cite{E7}.
+
+\subsection{A separate formal check}
+\code{python run.py --lean} prepares 23 inputs for Lean 4.34.0,
+including the original \code{pair.txt}. The theorem
+\code{Extended.all\_checks} combines 28 positive graphs, two exclusions
+on ranks zero through four of $\Bad$ and an integer matrix statement.
+The negative graph has $74\,893$ vertices and $491\,520$ covers.
+The calculation uses $259\,200$ order rules from the six-atom
+configurations in these ranks. See also \code{lean/INPUTS.md} for the
+input formats and the reader tests.
+
+\clearpage
+\subsection*{A second proof from the incidence graph}
+The file \code{incidence.cpp} avoids the transitivity theorem and the
+Gram-matrix enumeration. It constructs $[1,c^5]$ from the top using the
+root model of Section 7. A reflection with root $x$ lowers an element $y$
+in absolute order exactly when $x\in\Mov(y)$. To test this, sum the
+orbit of $x$ under $y$. The orbit average is its orthogonal projection
+to $\Fix(y)$, so the sum must be zero. This constructs $102\,014$
+vertices and $983\,040$ covers.
+
+Use the group of line permutations generated by $s_xs_{wx}$ for all
+roots $x$. Each generator centralizes $w$ as in Section 22. This yields
+$77\,760$ permutations. The action on lines determines that on every
+vertex, since a product of reflections is sent to the product of their
+images. Starting at the empty face, extend a chain by one greater vertex
+below $w$, once per orbit of its stabilizer. Restrict the stabilizer at
+each extension. Removing a vertex and transporting the remaining chain
+back to a representative gives every boundary entry directly.
+
+This procedure counts $440\,899\,200$ facets before taking orbits.
+The orbit counts agree with Section 5. Binary row reduction on the
+transposed top boundary gives rank $5\,651$ again. This suffices for
+nonvanishing below dimension six. The calculation uses a subgroup
+action and does not require identifying it with the full group $K$.
+
+\subsection*{Scope of the Lean statements}
+For the five $E_7$, eight $E_8$ and fifteen $F_4$ positive graphs the
+checker explores rising prefixes and their one-edge extensions. A proved
+reduction covers all paths. The checks include counts, exact text
+re-encoding, distinct targets at each source and reachability from the
+first vertex.
+
+For the negative graph a local witness for each rule gives a top endpoint
+and two atoms with no common upper cover in the indicated interval.
+The checker proves that a local strict EL-labeling, or orders satisfying
+the first two levels of the recursive requirements, would induce a legal
+linear order. Only finitely many labels are used, so replacing any ordered
+alphabet by the ranks of the labels in its image preserves all comparisons.
+A second checker rules out such an order by inspecting a directed acyclic
+proof with $22\,578$ nodes and $86\,712$ transitions, checking its
+reindexings. This larger rule system differs from Section 22. The
+fixed-width readers check lengths, characters, fields, padding and
+re-encoding. An invalid word index is rejected.
+
+Two files check the matrices and vectors. The statements in
+\code{OrbitProof.lean} and \code{CaseOrbits.lean} give
+$\partial_4\partial_5=0$, $\partial_4z=0$, $u\partial_5=0$ and $u(z)=12$.
+They prove that no nonzero integer multiple of $z$ is an integral
+boundary. Clearing denominators excludes a rational filling.
+
+Beyond \code{propext}, \code{Classical.choice} and \code{Quot.sound},
+the combined theorem uses compiled decisions via \code{native\_decide}.
+Even after \code{leanchecker --fresh} we trust compiled evaluation.
+Lean checks finite statements about the encoded graphs and matrices.
+The identifications with group intervals and face orbits, homology
+transfer, boundary ranks, the general classification and the homotopy
+arguments require separate justification.
+
+\clearpage
+\subsection*{Reading the integer certificate}
+Use the canonical matrix from \eqref{eq:fact} as number zero. Enumerate
+the matrices by breadth-first search, applying $T_1,\ldots,T_7$ in
+that order and assigning indices on first visit. For five retained ranks
+$S$, sort the orbits first by $\sum_{i\in S}2^{i-1}$ and then by the
+least matrix index in the equivalence class. Number all $17\,037$
+orbits consecutively from zero. The two blocks in \code{pair.txt} give
+index and coefficient for the chain and the cochain. Unlisted entries
+are zero. The checker also changes one coefficient in each vector
+and checks that the corresponding vanishing fails.
+
+After constructing all incidence boundaries independently,
+\code{incidence.cpp} also enumerates facet orbits using the same move
+order on actual reflection tuples. The starting line IDs in the order
+of Section 23 are $112,106,107,26,36,23,100,53$. Each tuple is
+identified by reducing its flag under successive stabilizers. Every
+facet orbit must be reached. For each mask, delete the omitted ranks
+from largest to smallest and index faces on first encounter. The
+program checks the pairing again. The two methods agree entry for entry
+on all $49\,330$ face orbits and $261\,051$ deletions.
+
+\subsection*{Auditing the list}\label{classification-check}
+The script \code{small\_independent.py} checks types $H_3,H_4,F_4$
+again using moved-space ranks and left multiplication to obtain covers.
+It counts components on the open intervals directly and checks the
+fifteen $F_4$ tables. The script \code{ADE.py} uses Section 7 to count
+vertices by rank, join endpoints of internal covers and sum the number
+of paths at each vertex. The two smaller root systems use
+the simple-root subsets of Section 14.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Top & Vertices & Facets & Open components\\
+\midrule
+$D_4,\ -I$&44&72&3\\
+$E_6,\ c^4$&494&9\,720&4\\
+$E_8,\ c^6$&10\,574&6\,562\,500&6\\
+$E_8,\ c^5$&102\,014&440\,899\,200&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scripts \code{frames.py} and \code{pieces.py} check the frame
+incidences of Section 18 and the component data of Section 19.
+Exhaustion in arbitrarily
+large rank follows from Sections 11--14 and the type $B$ theorem.
+
+\subsection*{Where the obstruction occurs}
+Kallipoliti's disconnected $D_4$ example
+(\href{https://dmtcs.episciences.org/articles/2689/download#page=5}{FPSAC 2009, Ex.~3.3}
+and \cite[Rem.~3.3]{K}) has only mutually orthogonal factors by
+the argument of Section 17, so it is outside
+the quasi-Coxeter setting. In each of our eleven intervals every nonempty
+face of the open complex has shellable link. In fact, adjoining both
+endpoints to a chain, the link is the join of the open complexes in
+the successive gaps. They are shellable by minimality, and one may
+shell their join by ordering the tuples of facets lexicographically.
+It is the empty face that detects the failure of Cohen--Macaulayness.
+
+\clearpage
+\section{The homotopy type of the exceptional interval}\label{sec:homo}
+For the last of the eleven minimal obstructions, put
+$X=\Delta(1,c^5)$ in type $E_8$. The orbit calculation of Section 5
+detects the failure of shellability. Here we work on $X$ itself.
+
+\begin{theorem}\label{thm:wedge}
+There is a homotopy equivalence
+\[
+                  X\simeq S^4\ \vee\ \bigvee^{591\,250}S^6.
+\]
+\end{theorem}
+
+The proof occupies Sections 24--31. The relevant files are in
+\code{topology/}. We first kill the fundamental group, compute integral
+homology by unit minors, and then check a cochain identity over
+$\mathbb F_2$. The last step decides how the six-cells are attached.
+
+\subsection{Loops in the first three ranks}
+The order complex on ranks one and two is a bipartite graph with
+$120+3\,240$ vertices and $7\,560$ edges. Choose a breadth-first spanning
+tree and mark its edges. Regard an edge as certified if it is homotopic,
+relative to its ends, to the tree path between them in the complex
+on ranks one through three.
+
+For each rank-three vertex $y$, consider the subgraph on its strict
+lower elements of ranks one and two. This subgraph lies in a cone
+with apex $y$. Mark an edge of this subgraph if its endpoints are
+already joined by marked edges \emph{in this subgraph}. Indeed, that
+path and the edge are homotopic relative to their endpoints in the cone.
+Replacing the marked edges by tree paths and cancelling reversals then
+certifies the edge. The tree edges supply the initial certificates.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(286,88)(-2,-13)
+\color{muted}\linethickness{.45pt}
+\put(141,60){\circle*{4.3}}
+\put(141,60){\line(-2,-1){120}}
+\put(141,60){\line(-4,-3){80}}
+\put(141,60){\line(-2,-3){40}}
+\put(141,60){\line(0,-1){60}}
+\put(141,60){\line(2,-3){40}}
+\put(141,60){\line(4,-3){80}}
+\put(141,60){\line(2,-1){120}}
+\put(141,64){\makebox(0,6){$y$}}
+\color{ink}\linethickness{1.4pt}
+\put(21,0){\line(1,0){200}}
+\color{oxide}\put(221,0){\line(1,0){40}}
+\color{ink}\multiput(21,0)(40,0){7}{\circle*{4}}
+\put(21,-12){\makebox(0,7){$a$}}
+\put(61,-12){\makebox(0,7){$u$}}
+\put(101,-12){\makebox(0,7){$b$}}
+\put(141,-12){\makebox(0,7){$v$}}
+\put(181,-12){\makebox(0,7){$d$}}
+\put(221,-12){\makebox(0,7){$z$}}
+\put(261,-12){\makebox(0,7){$a$}}
+\end{picture}
+\end{center}
+\capline{Figure 3\quad A Boolean interval of rank three, cut open at $a$. The five
+marked edges give a path from $z$ to $a$ through $d,v,b,u$. The last
+edge can be marked since the path and the edge lie in the same cone.}
+Using the vertex order of \code{verify.py}, the first atom as root,
+and increasing neighbors in breadth-first search, the counts of new
+marks in synchronous rounds are
+\[
+            2\,536,\quad 1\,360,\quad 305.
+\]
+Their sum is $4\,201=7\,560-3\,359$. Thus every graph loop dies.
+
+Adding a vertex of rank $r\ge3$ in increasing rank cones off its
+open lower interval. This interval is connected by Section 6 and
+shellability, since its complex has dimension $r-2\ge1$.
+The check in \code{simply.py} also tests connectivity directly by
+overlaps of the sets of atoms below the lower covers. By van Kampen
+each attachment induces a surjection on fundamental groups. In
+particular $X$ is simply connected.
+
+\clearpage
+\section{A smaller integral cochain complex}\label{sec:compression}
+Write $w=c^5$. For $1\le k\le7$ set
+\[
+ M_x=\widetilde H^{\,6-k}(\Delta(x,w);\mathbb Z)\quad(\ell(x)=k),
+ \qquad C_k=\bigoplus_{\ell(x)=k} M_x,
+ \qquad C_8=\mathbb Z .
+\]
+The cochains dual to the maximal flags of $(x,w)$ generate $M_x$
+after passing to cohomology. To read a flag as a face of $X$, include
+$x$ at its start. A coatom has just the empty face of degree $-1$
+above it. In $C_8$ use the empty face of $X$ itself, so $d_8(1)$ is
+the sum of the single-vertex cochains of all coatoms.
+
+\begin{lemma}\label{lem:whit}
+Place $C_k$ in cohomological degree $7-k$. Prepending each possible
+lower cover with coefficient $+1$ and summing defines a complex
+\[
+       C_8\xrightarrow{d_8} C_7\longrightarrow\cdots
+            \longrightarrow C_2\xrightarrow{d_2} C_1
+\]
+computing the reduced integral cohomology of $X$. This works also
+over any field.
+\end{lemma}
+\begin{proof}
+Use augmented simplicial cochains, with vertices in increasing rank.
+Project in degree $7-k$ by keeping just the flags with least rank $k$
+and passing to the indicated top cohomology classes. The retained
+flags contain all ranks $k,\ldots,7$. In each $M_x$ the relations are
+the sums of refinements of one missing intermediate rank, since the
+incidence sign is constant in such a sum. Prepending respects these
+relations. In the projected coboundary, deletion of the first vertex
+gives the displayed map. All other deletions give these relations.
+The projection is onto in each degree, so $d_{k-1}d_k=0$.
+
+Filter by least rank at most $j$, assigning least rank eight to the
+empty face. The coboundary preserves this filtration. At fixed least
+vertex $x$ the source quotient is the augmented cochain complex of
+$\Delta(x,w)$ shifted up one degree, with sign reversed. By Section 6
+and the shelling theorem \cite[Sec.~3]{W}, its cohomology is free
+and concentrated in degree $7-j$. Projection induces an isomorphism
+there. The empty-face quotient is identical on the two sides. Induction
+using the long exact sequences now proves the lemma.
+\end{proof}
+
+\noindent This projection is particularly simple in degrees four and six.
+In degree four it keeps flags of ranks $3,4,5,6,7$ and ignores all
+other rank sets. In degree six it keeps all facets. The former
+observation lets us specify a four-dimensional class before extending
+it to a simplicial cocycle on all rank sets. To compute its Steenrod
+square we return to the full cochains in Section 29.
+
+\clearpage
+\section{Sections and falling flags}
+Order the atoms as $a_0,\ldots,a_{119}$. Assign $x>1$ to the first
+$a_s\le x$. Its index can only increase when a lower cover is
+prepended. The matrices are thus block lower triangular. Every
+diagonal block can be computed in just one interval of type $\f{4}$.
+
+\subsection{Checking coordinates}
+File \code{frames120.txt} gives the atom order and 120 permutations
+of the root lines. Vertices of the full graph are keyed by their sets of
+atoms. The program checks that these keys are distinct. A permutation
+is used only to propose the image of each vertex in the section of
+Section 6. We check directly that the map is one-to-one, sends its
+bottom to $a_s$, and preserves the complete list of upper covers at
+each vertex. This proves it identifies the section with $[a_s,w]$.
+There are $120\cdot59\,904=7\,188\,480$ such cover images.
+
+\subsection{Basis and matrices}
+In a section, use the EL-labeling of Section 6. At every $x$ the flags
+from $x$ to $w$ with weakly decreasing labels give a basis of $M_x$.
+Indeed, at a strict ascent replace the middle vertex by all alternatives,
+each with a minus sign. Each new word is lexicographically larger.
+Hence falling flags span.
+
+For the count \cite[Thm.~3.2.4]{W}, complete each face by the unique
+rising chain in every gap. The faces assigned to a given facet retain
+all weak descents and any subset of the strict ascents. Their signs
+in the reduced Euler sum cancel unless there are no ascents. Since
+homology is free and concentrated at the top, the falling flags have
+the required cardinality and form an integral basis. The same holds
+over a field. Different sections need no compatible order.
+
+Compute a prepending matrix on a falling suffix starting at $y$.
+If the first new turn is falling, the answer is a single basis vector.
+Otherwise straighten the turn. In each alternative first evaluate the
+shorter suffix, then prepend the new first edge. If $z$ follows $y$ and $\sigma$ is the remaining suffix, the relation is
+\[
+ (x\cov y\cov z,\sigma)\ \equiv\
+ -\!\!\!\!\sum_{\substack{x\cov y'\cov z\\y'\ne y}}
+                (x\cov y'\cov z,\sigma).
+\]
+At fixed lower endpoint
+process larger first labels before smaller ones. This makes all
+alternative matrices available. The verifier checks the falling cases
+and the sum of the two-step matrices on every interval of length two.
+There are $1\,445\,760$ nonzero entries, all $1$ or $-1$, for one
+section including all starting vertices.
+
+When the assigned atom changes, translate the entire flag by its
+actual vertex IDs to the new section. Prepend and straighten there.
+We will need such columns only for $d_2$. A source flag there starts at rank two. Its first vertex lies above two or three atoms, so there are at most two further row blocks to visit.
+
+\clearpage
+\section{Certifying unit minors}
+We specify enough square submatrices of determinant $\pm1$ to force
+all ranks. The data specify positions. Every pivot value is recomputed
+over the integers in \code{minors.cpp}.
+
+\subsection{Inside each diagonal block}
+The file \code{pivots.txt} starts with $82\,036$ row-column pairs to
+be tried in every section. Keep a pair when its column belongs to
+that section, checking that its row also belongs. Append the individual
+pairs for that section. All indices refer to falling flags, sorted first by
+their starting vertex, then recursively by decreasing edge label with
+ties in file order. Rows and columns are checked for distinctness.
+
+For each map, take the prescribed rows and columns in their paired
+order. Subtract multiples of earlier columns to remove all entries in
+earlier pivot rows. Each diagonal entry must be a unit. For $d_2$ keep
+the other rows too, recording the column operations so that a new
+vector can be cleared by a combination of the original pivot columns.
+Verify each such equation directly. Among the unselected columns of
+$d_2$ the file also chooses $2\,049$ more, in total, for the next step.
+
+Here is how the common pairs were found. Precede a falling suffix
+by the unique rising prefix from the section bottom. Shift the cut
+between them one edge to the left if this keeps the suffix falling,
+otherwise one edge to the right. The two cuts pair up. The minor
+checks use only the recorded pairs, independently of this construction.
+
+\subsection{Between sections}
+A pending column is a combination of original columns with all
+previous row blocks zero. Start with no pending columns. At block $s$,
+perform the following operations.
+\begin{enumerate}
+\item Evaluate the pending columns in block $s$. Use its diagonal
+pivots to clear their selected rows. These operations preserve earlier
+blocks since a column in block $s$ is zero there.
+\item For every instruction of \code{cross.txt} in this block, check
+a fresh row and a pending column with entry $\pm1$. Clear that row
+in all other pending columns and retire this column as a pivot.
+Check that all remaining columns vanish on the whole block.
+\item Clear the selected rows of the extra columns introduced at $s$.
+Check they too vanish on the block. Put them on the pending list.
+\end{enumerate}
+All $2\,049$ extra columns become pivots. The operations use only
+additions of integer multiples of other columns. Taking diagonal pivots
+first within each block and then the newly retired ones gives a triangular
+minor with unit diagonal. Keeping only contributions to future blocks
+in the pending list leaves every subsequent pivot unchanged.
+
+\clearpage
+\section{Integral homology and the degree-four class}
+The row counts of the unit minors yield the following lower bounds
+over every field. The first row records the target of $d_2$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & vertices & $\rank C_k$ & diagonal & extra & bound $b_k$\\
+\midrule
+1 & 120 & $1\,875\,000$ & --- & --- & 0\\
+2 & $3\,240$ & $2\,295\,000$ & $1\,281\,701$ & $2\,049$ & $1\,283\,750$\\
+3 & $23\,760$ & $1\,369\,440$ & $1\,011\,250$ & 0 & $1\,011\,250$\\
+4 & $47\,772$ & $416\,628$ & $358\,189$ & 0 & $358\,189$\\
+5 & $23\,760$ & $62\,640$ & $58\,439$ & 0 & $58\,439$\\
+6 & $3\,240$ & $4\,320$ & $4\,201$ & 0 & $4\,201$\\
+7 & 120 & 120 & 119 & 0 & 119\\
+8 & 1 & 1 & 1 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $b_9=0$. Since consecutive maps compose to zero, the numbers
+$\rank C_k-b_k-b_{k+1}$ bound the cohomology dimensions from above.
+In order of increasing $k$ these numbers are
+\[
+                    591\,250,\quad 0,\quad 1,\quad 0,\quad 0,\quad 0,\quad 0,\quad 0.
+\]
+Each map is adjacent to a zero gap, so every bound on a rank
+is an equality. As each nonzero rank is attained by a unit minor,
+all nonzero Smith entries are one. Thus the integral cohomology is
+free. Equivalently, by the universal coefficient theorem the reduced
+integral homology is
+\[
+ \widetilde H_i(X;\mathbb Z)\ \cong\
+ \begin{cases}
+   \mathbb Z & i=4,\\
+   \mathbb Z^{591\,250} & i=6,\\
+   0 & \text{otherwise}.
+ \end{cases}
+\]
+Thus the reduced Euler characteristic $591\,251$, also given by
+$Z_{\Bad}(-1)$ in \cite[pp.~2, 26, Table~3]{CPZ}, exceeds the top
+Betti number by one. A wedge of $591\,251$ six-spheres would give
+the same Euler characteristic.
+
+\subsection{A test for a generator}
+Work over $\mathbb F_2$. Let $R$ be the set of pivot rows of the
+chosen unit minor of $d_4$. Restricting to $R$ retains this invertible
+minor, so the restricted matrix still has the full rank
+$b_4=358\,189$ of $d_4$. Hence the coordinate projection
+$\pi_R\colon C_3\to\mathbb F_2^R$ is injective on $\operatorname{im}d_4$.
+
+The vector $\alpha\in C_3$ in \code{fourth.mod2} has $231\,005$
+nonzero entries. The verifier checks that its support misses $R$.
+Thus $\pi_R\alpha=0$ but $\alpha\ne0$, proving
+$\alpha\notin\operatorname{im}d_4$. As a separate check, exactly
+one support position also avoids every pivot column of $d_3$.
+We still need a simplicial cocycle projecting to $\alpha$ and a
+calculation of its square.
+
+\clearpage
+\section{Cochains on ordinary flags}
+A facet has seven vertices, numbered $0$ through $6$ in increasing
+rank. We describe the verification in \code{steenrod.cpp}. It constructs
+cochains $f$ of degree four and $g$ of degree five. On a facet $F$
+let $f_{ij}$ be the value after omitting positions $i,j$,
+and $g_i$ the value after omitting $i$. Values at repeated
+occurrences of the same face must agree. The cocycle test is
+\begin{equation}\label{eq:deltaf}
+                  \sum_{j\ne i} f_{ij}=0\qquad(0\le i\le6).
+\end{equation}
+
+\subsection{First refinements}
+For every face with given least vertex, all refinements above that
+vertex are considered in the section of its assigned atom.
+Traverse the edges from each vertex in reverse of the basis order in
+Section 26. This gives a depth-first list of facets of the section.
+The first refinement of a face fills each missing run of ranks with
+the first path between its endpoints. Use $w$ as final endpoint.
+A coefficient stored at this first refinement is read there at every
+occurrence of the face.
+
+To compute the index of a path, assign to an edge the number of full
+suffixes reached via preceding outgoing edges. The index is the sum
+of these numbers along the path, starting at zero. For a missing run,
+replace that part of the sum by its minimum over paths joining the
+same endpoints. Disjoint runs contribute independently. Only paths
+of two or three edges are needed to find these minima.
+
+\subsection{Omitting the atom}
+On flags of ranks $3,\ldots,7$ set $f_{01}$ to one precisely on the
+falling flags of $\alpha$, using the assigned atom to interpret the
+indices. On flags of ranks $2,\ldots,7$ set $g_0$ to one on the
+$505\,122$ falling flags listed in \code{fifth.mod2}, zero elsewhere.
+
+Fix the rank-two vertex. Traverse all suffixes from it, using its own
+assigned section. For each $j\ge2$ take the already stored value of
+$f_{0j}$, initially zero. If the equation for $i=0$ fails, set $f_{0j}=1$
+at the least $j\ge2$ for which this is the first refinement. Absence of
+such a $j$ would reject the certificate. This sets $8\,871\,914$ new
+values on the $178\,459\,200$ suffixes, independently of which atom
+will be placed below them. In particular, when different atoms below
+the same rank-two vertex are visited later, their common suffix has
+just one stored list of these values.
+
+\clearpage
+\section{Testing the Steenrod square}
+Now work in each section with its bottom atom fixed. Visit each full
+flag in the order of Section 29. The values for omissions involving
+position zero are already determined. All other values start at zero
+and are read at their first refinement.
+
+\subsection{Completing the cocycle}
+Let $S\subseteq\{1,\ldots,6\}$ consist of the indices where
+\eqref{eq:deltaf} fails at the current flag. The sum of all seven
+left sides is zero, so $|S|$ is even. If $S$ is nonempty, take
+$p=\min S$ and set $f_{pq}=1$ for all $q\in S\setminus\{p\}$.
+Check before each assignment that the flag is the first refinement
+of that face. This cannot change an earlier equation. Verify all seven
+equations after the update. This proves $\delta f=0$ since every
+five-face occurs in a facet. Its projection is $\alpha$, so by
+Lemma~\ref{lem:whit} and Section 28 its class generates $H^4(X;\mathbb F_2)$.
+
+\subsection{The square and a primitive}
+Write $F[I]$ for the face on positions $I$. A representative of
+$\mathrm{Sq}^2[f]$ is $f\smile_2 f$. Its value on $F$ is
+\begin{equation}\label{eq:cup}
+  h(F)=
+  \sum_{\substack{0\le a<b<c\le6\\a-b+c=3}}
+ f\bigl(F[[0,a]\cup[b,c]]\bigr)\,
+ f\bigl(F[[a,b]\cup[c,6]]\bigr).
+\end{equation}
+Here intervals are inclusive. In the deletion formula
+\cite[Def.~7, Thm.~10]{MM}, take the three common positions $a,b,c$.
+The other four positions alternate between the two faces by runs.
+Both faces have five vertices just when $a-b+c=3$, giving nine terms. In the omission notation, grouped by $a=0,1,2$, these are
+\[
+\begin{aligned}
+ h(F)={}& f_{56}f_{23}+f_{16}f_{34}+f_{12}f_{45}\\
+        &+f_{56}f_{03}+f_{26}f_{04}+f_{23}f_{05}\\
+        &+f_{56}f_{01}+f_{36}f_{01}+f_{34}f_{01}.
+\end{aligned}
+\]
+
+If $h(F)\ne\sum_i g_i$, set $g_i=1$ for the least $i>0$ at which
+the flag is the first refinement for that omission. Again, a required
+but unavailable assignment would reject the data. Recheck the equality
+on each flag. There are $120\cdot3\,674\,160=440\,899\,200$ flags.
+The program finds $11\,973\,444$ nonzero values of $h$ and assigns
+$46\,175\,835$ further nonzero values to $g$. The equality holds
+everywhere. Thus
+\[
+              f\smile_2 f=\delta g,\qquad \mathrm{Sq}^2[f]=0 .
+\]
+
+\noindent\ir{Relation to Supplement B.}The two checks can be run
+separately. The present one uses all $440\,899\,200$ flags. The other
+checks invariant cochains on $1\,814\,400$ flag orbits. Its cochains
+are obtained from this same pair $(f,g)$ by five index-three extensions,
+with $\smile_3$ corrections. The supplement verifies the resulting pair
+directly and detects the class by a cycle pairing. This alone gives a
+nonzero class with zero square. Since Section 28 gives
+$\dim_{\mathbb F_2}H^4(X;\mathbb F_2)=1$, the operation vanishes on
+the entire group. The homotopy type still requires the next argument.
+
+\clearpage
+\section{The attaching maps}
+\begin{proof}[Proof of Theorem~\ref{thm:wedge}]
+By simple connectivity and the homology of Section 28, repeated
+application of Hurewicz gives $\pi_2X=\pi_3X=0$ and
+$\pi_4X\cong\mathbb Z$ \cite[Thm.~4.32]{Ha}. Take a cellular map
+$S^4\to X$ representing a generator. Replace $X$ by the mapping
+cylinder so that this map is an inclusion. The pair $(X,S^4)$ is
+simply connected and has relative homology only in degree six.
+Applying relative Hurewicz successively gives
+\[
+             \pi_j(X,S^4)=0\quad(j\le5),\qquad
+             \pi_6(X,S^4)\cong H_6(X,S^4)\cong\mathbb Z^{591\,250}.
+\]
+
+Choose relative maps $(D^6,S^5)\to(X,S^4)$ representing a basis.
+Attach a six-cell to $S^4$ along each boundary map to form $Y$.
+The induced map of pairs to $(X,S^4)$ is a homology isomorphism,
+as it sends the relative cellular basis to the chosen basis. In the top dimension, the two horizontal maps in the following diagram are isomorphisms since $S^4$ has no homology in degrees five and six.
+\[
+\begin{array}{ccccc}
+ H_6(Y)&\xrightarrow{\ \sim\ }& H_6(Y,S^4)&\cong&\mathbb Z^{591\,250}\\
+ \downarrow &&\downarrow\scriptstyle{\cong}&&\\[-2pt]
+ H_6(X)&\xrightarrow{\ \sim\ }& H_6(X,S^4)&\cong&\mathbb Z^{591\,250}
+\end{array}
+\]
+In degree four the map is the identity on $S^4$, hence gives an absolute homology
+isomorphism. Both complexes are simply connected, so $Y\to X$ is
+a homotopy equivalence \cite[Cor.~4.33]{Ha}.
+
+By \cite[Cor.~4J.4]{Ha}, $\pi_5(S^4)$ has order two and is generated
+by the double suspension of the Hopf map. If one cell used this
+nonzero element, the subcomplex of $Y$ consisting of $S^4$ and
+that cell would have the homotopy type of $\Sigma^2\mathbb{CP}^2$.
+The degree-four generator restricts to the generator there. Its
+$\mathrm{Sq}^2$ is nonzero, since the degree-two generator on
+$\mathbb{CP}^2$ has nonzero square and Steenrod squares commute with
+suspension \cite[Sec.~4.L, proof of Thm.~4L.2]{Ha}. This contradicts
+naturality and Section 30. All attaching maps are nullhomotopic,
+which proves the asserted wedge decomposition.
+\end{proof}
+
+\divline
+\noindent\phantomsection\label{topology-check}\ir{To reproduce Sections 24--31.}Use
+\code{python run.py --topology-only} with Python 3.9 or later and
+a C++17 compiler, keeping assertions enabled. The two integer inputs
+for the cochains list only their initial supports modulo two. No
+group representation tables, random choices or floating-point
+rank tests are used. These sections lie outside the Lean statements
+of Section 23.
+
+\clearpage
+\pdfbookmark[1]{Scope of the results}{rcscope}
+\section*{Scope of the results}
+We classify closed intervals. The entire absolute order need not have
+a greatest element. For the minimum-deleted order in $H_3$ and the
+occurrence of its five hexagons as a link in $H_4$, see \cite{F}.
+
+\smallskip
+\noindent\ir{Reproducibility.}The \href{https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/e88979ffdc223821cb1efcc0dc5900b957b2cc7a}{public baseline}
+(\href{https://doi.org/10.5281/zenodo.25864467}{Zenodo v1.0}) includes
+the tables, programs, cube obstruction (A) and odd-order check (B).
+\href{https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/v1.1}{Version 1.1} clarifies the proofs and strengthens input checks.
+
+\smallskip
+\noindent\ir{Author contributions and use of AI.}Mingze Sun selected the problem, provided its statement and wrote parts of the manuscript. OpenAI Codex contributed to developing parts of the proofs, formalizing selected statements, searching for and checking certificates, writing verification code and drafting parts of the text. The Lean checks cover selected finite statements only.
+Codex also assisted with this revision and the input checks. Author review is pending.
+The preprint has not been peer reviewed. No priority is claimed.
+\pdfbookmark[1]{References}{rcbib}
+\begin{thebibliography}{BGRW}
+\footnotesize\setlength{\itemsep}{2.5pt plus 1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem[BGRW]{BG} B.~Baumeister, T.~Gobet, K.~Roberts and P.~Wegener,
+\emph{On the Hurwitz action in finite Coxeter groups}, \arx{1512.04764v1},
+Thm.~1.1 and Cor.~6.11.
+\bibitem[C]{C} R.~W. Carter,
+\href{https://www.numdam.org/item/CM_1972__25_1_1_0/}{\emph{Conjugacy classes in the Weyl group}},
+Compositio Math. \textbf{25} (1972), 1--59.
+\bibitem[CG]{CG} E.~Chavli and T.~Gobet,
+\emph{Interval Garside groups arising from involutions in finite reflection groups},
+\arx{2607.21510v1} (2026), Sec.~3.3.2, p.~11.
+\bibitem[CH]{CH} CHEVIE,
+\href{https://github.com/jmichel7/gap3-jm/blob/64365f30757f5374c86511b377d7d98eb15c1e02/pkg/chevie/tbl/weyle8.g#L13-L98}{\emph{Weyl group of type $E_8$}},
+GAP3-JM, \code{pkg/chevie/tbl/weyle8.g}, lines 13--98,
+commit \code{64365f30757f5374c86511b377d7d98eb15c1e02}.
+\bibitem[CPZ]{CPZ} E.~Cainelli, G.~Paolini and R.~Zaccaria,
+\emph{Noncrossing combinatorics of quasi-Coxeter elements},
+\arx{2610.11728v1} (2026).
+\bibitem[DLM]{DLM} T.~Douvropoulos, J.~B. Lewis and A.~H. Morales,
+\href{https://doi.org/10.1016/j.jalgebra.2023.11.015}{\emph{Hurwitz numbers for reflection groups II.
+Parabolic quasi-Coxeter elements}}, J. Algebra \textbf{641} (2024),
+648--715. Numbering follows \arx{2209.00066v2}.
+\bibitem[E7]{E7} M.~Sun,
+\href{https://github.com/Ptolemy270/e7-quasi-coxeter-el/tree/0a3b77cd9136b5f813c4016e91075e00ec87c305}{\emph{EL-labelings of quasi-Coxeter intervals in type $E_7$}},
+preprint and certificates, GitHub, commit \code{0a3b77c}.
+\bibitem[F]{F} A.~Ferudun,
+\href{https://eulersolve.org/papers/aim-probability-0153/paper.pdf?v=5689e1a8a21a#page=3}{\emph{Homotopy types and shelling certificates for the $H_3$ absolute order}},
+unrefereed preprint, 20 October 2026, Lem.~3.
+\bibitem[Ha]{Ha} A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{\emph{Algebraic Topology}},
+Cambridge Univ. Press (2002), Prop.~0.18, Thm.~4.32, Cors.~4.33, 4J.4 and Sec.~4.L.
+\bibitem[MM]{MM} A.~M.~Medina-Mardones,
+\emph{New formulas for cup-$i$ products and fast computation of Steenrod squares},
+\arx{2105.08025v3}, Def.~7 and Thm.~10.
+\bibitem[K]{K} M.~Kallipoliti,
+\emph{The absolute order on the hyperoctahedral group},
+\arx{1002.0440v2}, Prop.~3.1 and Rem.~3.3.
+\bibitem[MR]{MR} H.~M\"uhle and V.~Ripoll,
+\emph{Connectivity properties of factorization posets in generated groups},
+\arx{1710.02063v3}, Thm.~4.7.
+\bibitem[S]{S} J.-P.~Serre,
+\emph{Groupes de Coxeter finis : involutions et cubes},
+\arx{2012.03689v1} (2020), Secs.~5.7, 5.9, pp.~18--19.
+\bibitem[W]{W} M.~L. Wachs,
+\href{https://www.math.miami.edu/~wachs/papers/toolnotes.pdf#page=67}{\emph{Poset topology. Tools and applications}},
+in \emph{Geometric Combinatorics}, IAS/Park City Math. Ser. \textbf{13}
+(2007), 497--615, Secs.~3--4.
+\bibitem[Z]{Z} R.~Zaccaria,
+\href{https://amslaurea.unibo.it/id/eprint/39852/}{\emph{Noncrossing combinatorics of intervals in finite Coxeter groups}},
+master's thesis, Universit\`a di Bologna (2026), pp.~108--111.
+\end{thebibliography}
+\newgeometry{textwidth=159mm,textheight=245mm,headheight=17pt,headsep=16pt,footskip=28pt,centering}
+\begingroup
+\small
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.55em}
+\pdfbookmark[1]{Supplement A. A cube obstruction to shellability in type E8}{supA}
+\makeatletter
+\def\ps@cx{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}A cube obstruction in type E8\hfil Supplement A \quad v1.1 \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-2.2ex \@plus -.6ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+ {\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{cx}
+\thispagestyle{plain}
+\begin{center}
+\tinytitle{SUPPLEMENT A \quad / \quad v1.1}
+\vspace{3pt}
+{\large\bfseries A cube obstruction to shellability in type $E_8$\par}
+\end{center}
+\noindent\ir{Theorem.}For a Coxeter element $c$ of type $E_8$, $w=c^5$ is
+quasi-Coxeter, yet the order complex $X$ of $(1,w)$ in absolute order
+is not Cohen--Macaulay over any field. Thus $[1,w]$ has no EL-labeling.
+This disproves \href{https://arxiv.org/pdf/2610.11728v1#page=2}{Conjecture 1.2 of Cainelli, Paolini and Zaccaria}.
+
+\smallskip
+\noindent The argument uses two integers. If $X$ were Cohen--Macaulay,
+a symmetry quotient of its augmented rational chain complex would have
+top homology of dimension $20$. But $19$ coordinates determine every
+top cycle. Page~\pageref{cube-source} gives the entire enumeration.
+
+\section*{Eight generating roots}
+Let $e_i$ be the standard basis of $\mathbb R^8$. Use the usual roots
+$\pm e_i\pm e_j$ for $i<j$ and $\tfrac12(\pm1,\ldots,\pm1)$ with an
+even number of minus signs. Put $s_u(v)=v-\langle v,u\rangle u$.
+Take $c$ to be the product, in order, of the reflections with roots
+\[
+ \tfrac12(1,-1,-1,-1,-1,-1,-1,1),\quad e_1+e_2,\quad
+ e_{j-1}-e_{j-2}\quad(3\le j\le8).
+\]
+Products act from right to left. Use the ordered tuple
+\begin{align*}
+(x_1,x_2,x_3,x_4)&=(e_7-e_8,\ e_4-e_5,\ e_2-e_3,\ e_2+e_3),\\
+ y_1&=e_3-e_5,\qquad y_2=e_2-e_7,\\
+2y_3&=(1,1,1,-1,1,1,1,-1),\\
+2y_4&=(1,-1,1,-1,1,-1,-1,1).
+\end{align*}
+\noindent\begin{minipage}[c]{.68\linewidth}
+Its Gram matrix is $B$, with cross block $C$ below.
+\[
+C=\begin{pmatrix}
+ 0&-1&1&-1\\
+ 1&0&-1&-1\\
+ -1&1&0&-1\\
+ 1&1&1&0
+ \end{pmatrix},
+\quad
+B=\begin{pmatrix}2I&C\\ C^t&2I\end{pmatrix}.
+\]
+As $CC^t=3I$, $\det B=1$. Joining nonorthogonal pairs gives
+the cube on the right. Opposite vertices $x_i,y_i$ are orthogonal.
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}\centering
+\setlength{\unitlength}{1pt}\begin{picture}(126,114)(-18,-13)
+\color{muted}\linethickness{.85pt}
+\put(0,0){\line(1,1){20}}\put(0,64){\line(1,1){20}}
+\put(64,0){\line(1,1){20}}\put(64,64){\line(1,1){20}}
+\put(0,0){\line(1,0){64}}\put(0,64){\line(1,0){64}}
+\put(0,0){\line(0,1){64}}\put(64,0){\line(0,1){64}}
+\put(20,20){\line(1,0){64}}\put(20,84){\line(1,0){64}}
+\put(20,20){\line(0,1){64}}\put(84,20){\line(0,1){64}}
+\color{ink}
+\put(0,0){\circle*{5}}\put(64,64){\circle*{5}}
+\put(20,84){\circle*{5}}\put(84,20){\circle*{5}}
+\put(-8,-8){\makebox(0,0){$x_1$}}\put(20,94){\makebox(0,0){$x_2$}}
+\put(54,56){\makebox(0,0){$x_3$}}\put(96,20){\makebox(0,0){$x_4$}}
+\color{oxide}
+\put(84,84){\circle*{5}}\put(64,0){\circle*{5}}
+\put(20,20){\circle*{5}}\put(0,64){\circle*{5}}
+\put(94,90){\makebox(0,0){$y_1$}}\put(64,-9){\makebox(0,0){$y_2$}}
+\put(30,28){\makebox(0,0){$y_3$}}\put(-11,64){\makebox(0,0){$y_4$}}
+\end{picture}
+\end{minipage}
+
+\medskip
+All roots have integral coordinates in this basis, since their pairings
+with the basis are integral and $B^{-1}$ is integral. For a root
+$v=\sum n_i b_i$ other than a signed basis root, each pairing with a basis
+root is $0$ or $\pm1$. As $2=\sum n_i\langle v,b_i\rangle$, reflecting
+in some $b_i$ reduces $\sum |n_i|$. Induction shows that the eight
+reflections generate the group.
+
+For instance, the first four reflections commute and their product
+fixes the orthogonal complement of the $x_i$ while negating each $x_i$.
+In this basis the products for the two colors are
+$\left(\begin{smallmatrix}-I&-C\\0&I\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}I&0\\-C^t&-I\end{smallmatrix}\right)$.
+Their product and $c^5$ both have
+matrix $\left(\begin{smallmatrix}2I&C\\-C^t&-I\end{smallmatrix}\right)$,
+by applying the reflection formula to each column. This matrix satisfies
+$w^2=w-I$, so $w$ fixes only zero. Fewer than eight reflections have a
+nonzero common fixed vector. Hence the factorization is reduced and
+$w$ is quasi-Coxeter. All Coxeter elements are conjugate.
+
+\clearpage
+\pdfbookmark[2]{A contradiction from the cube}{proof}\section*{A contradiction from the cube}
+Absolute order is prefix order on reduced reflection words. Thus $X$ is
+pure of dimension six. Its facets are factorizations into eight
+reflections, with vertices the seven proper nonempty prefixes. Suppose
+$X$ is Cohen--Macaulay over a field. Then each link, including $X$,
+has zero reduced homology below its dimension. In particular the facets
+containing any fixed face are connected by changes of one vertex, always retaining the face. Indeed,
+otherwise take a largest face containing that face and shared by facets
+from distinct components. Its link has positive dimension, since facets
+sharing a codimension-one face are adjacent. No vertex of that link can
+be shared between components by maximality, so it is disconnected, a contradiction.
+
+\medskip
+\noindent\ir{One move.}Changing the vertex of rank $i$ refactors
+the product of two consecutive reflections. Their roots $u,v$ span
+the moved plane of this product, so every alternative uses this plane.
+In this plane there are two or three root lines. For orthogonal roots only the two
+given lines occur. For inner product $\pm1$ they and the line of
+$s_vu$ occur. This follows by taking integral inner products with
+$u,v$ and imposing squared norm two in the plane. A choice of first reflection fixes the second. The move
+$(u,v)\mapsto(v,s_vu)$ cycles through all choices. It preserves both the
+product and the generated group. Connectivity therefore gives every
+facet from the initial tuple, and every tuple generates the group.
+
+\medskip
+\noindent\ir{Why a graph suffices.}Let $K$ consist of the orthogonal
+symmetries of the root system commuting with $w$. Two facets are in the
+same $K$-orbit exactly when their ordered graphs of nonorthogonality agree.
+Indeed each tuple is a basis since $w$ fixes only zero. On an induced
+cycle of length $m$ the edge signs have product $(-1)^{m+1}$.
+Otherwise we could switch root signs to make every edge negative, and
+the sum of these roots would have norm zero. Splitting cycles at chords
+gives agreement of sign products on all cycles. Match signs on a spanning
+forest to match the full Gram matrices. The basis isometry then commutes
+with $w$ and preserves the roots since both tuples generate the group.
+The converse is immediate. Modulo two, the move on the graph simply
+replaces $(u,v)$ by $(v,u+\langle u,v\rangle v)$ in the pairing matrix.
+
+\medskip
+\noindent\ir{Counting faces.}Enumerate graphs from the cube in breadth-first
+order, trying moves from left to right. For faces missing a set of
+ranks, allow just the corresponding moves. Their components are exactly
+the face orbits under $K$. Indeed each move preserves the retained face.
+Conversely, given two faces in the same orbit, translate a refinement of
+one by an element of $K$ to make the retained faces agree. Their
+refinements are now connected as shown above. In dimensions
+$6,5,\ldots,-1$ the counts are
+\[
+ (5\,670,\ 16\,065,\ 17\,037,\ 8\,370,\ 1\,950,\ 219,\ 18,\ 1).
+\]
+These are the chain dimensions after identifying each oriented face
+with all its translates. Rank order gives consistent orientations.
+Averaging over the finite group identifies this quotient over $\mathbb Q$
+with invariant chains and supplies invariant fillings of invariant
+boundaries. Lower homology vanishes over $\mathbb Q$ since integral
+boundary ranks cannot decrease on passing from any field to $\mathbb Q$.
+Hence top homology of the quotient has dimension its reduced Euler
+characteristic, $20$.
+
+\medskip
+\noindent\ir{Counting coefficients.}For each single omitted rank, the
+coefficients of a top cycle sum to zero on each move orbit. The deletion
+sign is constant there, and each facet orbit contributes once,
+regardless of stabilizer size, because we use the quotient basis. Starting from the $19$ graph indices on page~\pageref{cube-source},
+whenever just one coefficient in a sum is unknown it is determined.
+In $31$ rounds all $5\,670$ coefficients are determined. Thus the top
+cycle space has dimension at most $19$, a contradiction. The EL assertion
+follows since pure shellable complexes are Cohen--Macaulay
+\href{https://www.math.miami.edu/~wachs/papers/toolnotes.pdf#page=67}{(Wachs, \S\S3--4)}.\hfill$\square$
+\clearpage
+\pdfbookmark[2]{Complete finite check}{code}\section*{Complete finite check}\label{cube-source}
+\noindent Python 3.9 or later. Run \texttt{python cube.py} with assertions enabled.
+Numbering starts at zero. Each bit of \texttt{mask} indicates an omitted rank.
+\par\smallskip
+\begingroup
+\color{muted}\hrule height .45pt\color{black}
+\linespread{1}\fontsize{8.9pt}{9.4pt}\selectfont
+\begin{verbatim}
+# Python 3.9+, no imports or data files. Do not use -O.
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+R, I = range(8), range(7)
+cube = tuple(tuple(int(u//4 != v//4 and u%4 != v%4)
+                   for v in R) for u in R)
+
+def move(A, i):
+    j = i+1
+    B = [list(row) for row in A]
+    for k in R:
+        if k != i and k != j:
+            B[i][k] = B[k][i] = A[j][k]
+            B[j][k] = B[k][j] = A[i][k] ^ (A[i][j] & A[j][k])
+    return tuple(map(tuple, B))
+
+graphs, ids, T = [cube], {cube: 0}, []
+for A in graphs:
+    row = []
+    for i in I:
+        B = move(A, i)
+        if B not in ids:
+            ids[B] = len(graphs)
+            graphs.append(B)
+        row.append(ids[B])
+    T.append(row)
+N = len(T)
+assert N == 5670
+
+counts = [0]*8
+for mask in range(128):
+    unused = set(range(N))
+    while unused:
+        counts[bin(mask).count("1")] += 1
+        component = [unused.pop()]
+        for a in component:
+            for i in I:
+                b = T[a][i]
+                if mask >> i & 1 and b in unused:
+                    unused.remove(b)
+                    component.append(b)
+print(counts)
+assert sum((-1)**i * n for i, n in enumerate(counts)) == 20
+
+known = {13, 14, 15, 37, 75, 92, 94, 182, 209, 245, 373,
+         414, 766, 769, 908, 1125, 1442, 2250, 3048}
+assert len(known) == 19
+panels = set()
+for a in range(N):
+    for i in I:
+        b = T[a][i]
+        c = T[b][i]
+        assert c == a or T[c][i] == a
+        panels.add(frozenset((a, b, c)))
+rounds = 0
+while True:
+    new = set()
+    for p in panels:
+        if len(p - known) == 1:
+            new.update(p - known)
+    if not new:
+        break
+    known.update(new)
+    rounds += 1
+assert known == set(range(N))
+print(rounds, "rounds, 19 coordinates determine all", len(known))
+\end{verbatim}
+\color{muted}\hrule height .45pt
+\endgroup
+\clearpage
+\endgroup
+\newgeometry{textwidth=159mm,textheight=245mm,headheight=17pt,headsep=16pt,footskip=28pt,centering}
+\begingroup
+\small
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.55em}
+\pdfbookmark[1]{Supplement B. Odd-order symmetries and a Steenrod square in type E8}{supB}
+\setcounter{section}{0}
+\makeatletter\def\toclevel@section{2}\makeatother
+\renewcommand{\thesection}{B.\arabic{section}}
+\renewcommand{\theHsection}{supB.\arabic{section}}
+\makeatletter
+\def\ps@cx{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}Odd-order symmetries in type E8\hfil Supplement B \quad v1.1 \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-2.2ex \@plus -.6ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+ {\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{cx}
+\thispagestyle{plain}
+\begin{center}
+\tinytitle{SUPPLEMENT B \quad / \quad v1.1}
+\vspace{3pt}
+{\large\bfseries Odd-order symmetries and a Steenrod square in type $E_8$\par}
+\end{center}
+\noindent\ir{Proposition}Let $c=s_1\cdots s_8$ in type $E_8$, put $w=c^5$, and write $X=\Delta(1,w)$ for the order complex of the open interval in absolute order. There exists a nonzero class in $H^4(X;\mathbb F_2)$ with vanishing second Steenrod square. The certificate uses $1\,335\,060$ bytes.
+
+We prove this proposition by a cycle pairing and a cochain identity. To conclude that $\mathrm{Sq}^2$ vanishes on \emph{all} of $H^4(X;\mathbb F_2)$, use also the dimension one calculation in Section 28 of the classification paper. Its Section 31 gives the attaching argument.
+
+\section{An odd-order group}
+The simple roots have squared length two and the Dynkin edges are $13,24,34,45,56,67,78$. The rightmost factor acts first. Let $P$ be the permutation group on root lines induced by the following elements.
+\[
+  w,\qquad p(\alpha_1),\qquad p(\alpha_6),\qquad
+  p(\alpha_2)^{-1}p(\alpha_7+\alpha_8),
+  \qquad p(a)=s_a s_{wa}.
+\]
+The verifier checks on signed roots that all four elements commute with $w$. After forgetting signs their permutations generate a group of order $243$ acting on $X$ by order automorphisms. Number the positive roots from zero in lexicographic order of their simple-root coordinates.
+
+\ir{Facets}One checks $w^3=-I$. Fewer than eight reflections would fix a common nonzero vector. One checks that the eight reflections with these indices multiply to $w$.
+\[
+                        (119,118,117,116,115,70,88,56)
+\]
+Closing these roots under the eight reflections gives all $240$ roots, so the reflections generate the whole group. Facets correspond to reduced reflection factorizations. On adjacent root lines apply the Hurwitz move $(a,b)\mapsto(b,s_b a)$. The move $T_i$ affects only the vertex of rank $i+1$, for $0\le i\le6$. After each move take the least tuple in its $P$-orbit. By \href{https://arxiv.org/pdf/1512.04764v1\#page=3}{Baumeister et al., Theorem 1.1}, this traversal reaches every facet orbit.
+
+\ir{Subfaces}The orbits of faces obtained by deleting positions $D$ are precisely the components under the moves $T_i$ with $i\in D$. Each such move preserves the remaining vertices. Conversely, first align the retained vertices by an element of $P$, including endpoints $1,w$. Each block of factors between consecutive retained vertices has a fixed product. Hurwitz moves can take the block intact to the front, so its product is a prefix of $w$. By \href{https://arxiv.org/pdf/1512.04764v1\#page=16}{Corollary 6.11} and Theorem 1.1 of the same paper, its reduced factorizations are connected under moves internal to the block. Apply this to one block at a time.
+
+\medskip
+\noindent\ir{Orbit sizes}The eight reflections still generate the full group after any Hurwitz move. An element of $P$ fixing a facet fixes its ordered root lines and commutes with each generating reflection on lines. It fixes the entire closure of the lines, hence acts trivially. Each facet orbit has size $243$. No freeness assumption is needed for lower faces.
+\[
+           440\,899\,200=243\cdot1\,814\,400.
+\]
+\clearpage
+\section{A pairing and a cochain identity}
+Over $\mathbb F_2$, take the coinvariants $D_*$ of the simplicial chains of $X$ under $P$. The basis consists of face orbits and the boundary deletes one vertex at a time. The dual $D^*$ is the complex of invariant cochains on $X$. If an invariant cocycle is a coboundary on $X$, summing the $243$ translates of a primitive gives an invariant primitive since $243$ is odd. Consequently
+\[
+                      H^*(D^*)\longrightarrow H^*(X;\mathbb F_2)
+                      \quad\text{is injective.}
+\]
+For each deletion pattern the verifier reads one bit per face orbit in order of its least refining facet orbit. The last row below uses only faces of ranks $3,4,5,6,7$. At all other four-dimensional faces the coefficient of $z$ is zero.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrr}
+\hline
+Object & Face orbits & Nonzero entries\\ \hline
+Degree-five cochain $g$ & $5\,140\,800$ & $2\,568\,677$\\
+Degree-four cochain $f$ & $5\,387\,040$ & $2\,681\,810$\\
+Allowed positions of the four-cycle $z$ & $152\,640$ & $61\,882$\\ \hline
+\end{tabular}
+\end{center}
+\ir{Nonvanishing}For each $j=2,\ldots,6$, group the summands of $z$ by the orbit obtained on further deleting position $j$. Each group has even size. Thus $\partial z=0$. Summing $f$ over the support of $z$ gives $\langle f,z\rangle=1$. Once $\delta f=0$ is checked, this proves nonvanishing in $D^*$ and hence in $X$ by injectivity.
+
+\ir{The square}Order the seven vertices of a facet by rank, numbering them from $0$ to $6$. Subscripts indicate the deleted positions, so $f_{ij}=f_{ji}$. On each facet orbit verify
+\[
+  \sum_{j\ne i} f_{ij}=0\quad(0\le i\le6),\qquad
+  \sum_{i=0}^6 g_i =
+  \sum_{\substack{U\subseteq\{0,\ldots,6\},\ |U|=4\\ |U_0|=|U_1|=2}}
+       f_{U_0} f_{U_1}.
+\]
+Here $U=\{u_1<u_2<u_3<u_4\}$ with $u_j$ in $U_0$ or $U_1$ according to the parity of $u_j+j$. There are nine terms. By \href{https://arxiv.org/pdf/2105.08025v3\#page=8}{Medina-Mardones, Definition 7 and Theorem 10}, the right side computes $f\smile_2 f$ on $X$. The first identity checks $\delta f=0$. Both sides of the second are one on $891\,247$ of the $1\,814\,400$ orbits and zero on the others. Invariance makes these identities valid on every actual simplex. This proves
+\[
+   0\ne [f]\in H^4(X;\mathbb F_2),\qquad
+   \mathrm{Sq}^2[f]=[f\smile_2 f]=[\delta g]=0.
+\]
+\medskip
+\noindent\ir{Origin of the cochains}We obtain $f,g$ from the pair in Section 30 of the classification paper. Along a subnormal series from $1$ to $P$, each inclusion has index three. Let $(a_i,b_i)$ be the three translates of the current pair in cyclic coset order. With indices modulo three put
+\[
+      F=\sum_{i=0}^2 a_i,\qquad
+      G=\sum_{i=0}^2\bigl(b_i+a_i\smile_3 a_{i+1}\bigr).
+\]
+The new pair is invariant under the larger group. For cocycles, $\delta(a\smile_3 b)=a\smile_2 b+b\smile_2 a$ by \href{https://arxiv.org/pdf/2105.08025v3\#page=6}{equation (5) of the same paper}. This supplies all six cross terms, giving $\delta G=F\smile_2 F$. Five steps yield the tabulated $f,g$. The two checks share this starting pair but can run separately.
+
+\medskip
+\noindent\ir{Verification}Compile \texttt{odd.cpp} as C++17 with assertions enabled and run \texttt{odd odd.bin}. From the coefficients alone the verifier checks $f,g,z$, rebuilding the roots, group, $12\,700\,800$ moves and face incidences. It needs no files from the full flag computation.
+\clearpage
+\endgroup
+\end{document}

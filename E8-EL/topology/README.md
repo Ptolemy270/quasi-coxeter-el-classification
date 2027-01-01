@@ -1,6 +1,6 @@
 # The exceptional open interval in type E₈
 
-[English manuscript, §§24–31](../paper/E8-EL-en.pdf#page=26) · [中文稿，第 26 至 33 页](../paper/E8-EL-zh.pdf#page=26) · [Overview](../README.md)
+[English manuscript, §§24–31](../paper/E8-EL-en.pdf#page=26) · [中文稿，第 24 至 31 节](../paper/E8-EL-zh.pdf#page=26) · [Overview](../README.md)
 
 Run the following command **in the parent E8-EL directory**. Use Python 3.9+ and a C++17 compiler with assertions enabled. On Windows use a Visual Studio x64 developer shell, on other systems use a C++ compiler via `--cxx` or `CXX`. To keep the temporary files add `--keep generated` with a name that does not exist. The inputs are checked against the package manifest. No network access or search is needed.
 
@@ -46,7 +46,7 @@ Expected unit minor sizes for maps indexed by 2 through 8 are
 1283750 1011250 358189 58439 4201 119 1
 ```
 
-Every map borders a term at which these lower bounds sum to the entire dimension. Section 28 deduces equality of ranks, integral freeness and the full reduced Betti numbers. At rank three the program also checks that the fourth support misses all selected rows of the fourth differential, including one coordinate missed by the columns of the third differential as well. It cannot be a boundary. The cocycle condition is checked in the next step.
+Every map borders a term at which these lower bounds sum to the entire dimension. Section 28 deduces equality of ranks, integral freeness and the full reduced Betti numbers. At rank three the program also checks that the fourth support misses all selected rows of the fourth differential, including one coordinate missed by the columns of the third differential as well. The d₄ minor attains the total rank over the field of two elements. Its pivot columns span the image, and the minor is invertible on its pivot rows. Restriction to these rows is injective on the image. The nonzero fourth vector vanishes on all these rows, so it cannot be a boundary. The cocycle condition is checked in the next step.
 
 ## Ordinary cochains
 
@@ -57,3 +57,9 @@ Every map borders a term at which these lower bounds sum to the entire dimension
 - Require that every coboundary equation holds and that the cup-two value is the coboundary of the five-cochain on that flag. There are 11,973,444 nonzero cup-two values and 46,175,835 further nonzero five-cochain values. The computation checks the identities even when the square is zero on the current flag.
 
 Section 31 uses the vanishing of this square to detect the attaching maps. Together the checks and the mathematical arguments give a wedge of one 4-sphere and 591,250 6-spheres. None of the computations in this directory is part of the Lean statement. The absolute times and memory use vary by compiler. In a local optimized 64-bit Windows test the two C++ stages took about 11 and 26 seconds respectively, each using less than 500 MiB of working memory. These figures exclude compilation and the two Python stages.
+
+## Relation to [Supplement B](../../E8-odd/README.md) · 附证 B
+
+Supplement B verifies directly that a nonzero degree-four class over the field of two elements has zero second Steenrod square. Its certificate was constructed from the same cochains f and g as in the main proof. The two calculations can be run separately. To pass from this class to all of H⁴, use the dimension calculation in §28. The attaching argument in §31 also uses simple connectivity and integral homology.
+
+附证 B 可单独验出一个非零四次模二上同调类的第二 Steenrod 平方为零。证书从主文的同一对余链 f、g 构造，两套计算可分开运行。要得到整个 H⁴ 上的结论，还需第 28 节的一维性。第 31 节的粘贴论证另用单连通性和整数同调。

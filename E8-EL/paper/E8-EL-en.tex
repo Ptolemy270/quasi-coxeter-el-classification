@@ -8,7 +8,7 @@
 \definecolor{muted}{RGB}{63,83,99}
 \definecolor{oxide}{RGB}{164,62,34}
 \usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
-   pdftitle={Shellability of intervals in the absolute order of finite Coxeter groups},pdfsubject={Eleven forbidden intervals and a quasi-Coxeter counterexample. Preprint.},pdfauthor={Mingze Sun}]{hyperref}
+   pdftitle={Shellability of intervals in the absolute order of finite Coxeter groups},pdfsubject={Preprint v1.1. Not peer reviewed.},pdfauthor={Mingze Sun}]{hyperref}
 \newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\normalfont}{}%
    {\bfseries\color{ink}}{.}{.6em}{}
 \theoremstyle{paper}
@@ -46,7 +46,7 @@
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \makeatletter
 \def\ps@cx{%
- \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}Shellability in the absolute order\hfil Preprint \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}Shellability in the absolute order\hfil v1.1 \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
  \let\@evenhead\@oddhead
  \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
@@ -81,7 +81,7 @@
 \setlength{\abovedisplayshortskip}{3pt plus 1pt}
 \setlength{\belowdisplayshortskip}{5pt plus 1pt}
 \begin{center}
-\tinytitle{PREPRINT \quad / \quad NOT PEER REVIEWED}
+\tinytitle{PREPRINT v1.1 \quad / \quad NOT PEER REVIEWED}
 \vspace{3pt}
 {\LARGE\bfseries Shellability of intervals in the absolute\\[4pt] order of finite Coxeter groups\par}
 \vspace{3pt}
@@ -91,19 +91,20 @@
 {\small School of Biological Engineering, Henan University of Technology, Zhengzhou, China\par}
 \end{center}
 \medskip
-\noindent\ir{Abstract.}An interval in a finite Coxeter group in absolute
-order admits an EL-labeling exactly when it contains none of eleven
-specified closed intervals. The same criterion characterizes
-CL-shellability, shellability and Cohen--Macaulayness. We determine
-the homotopy types of all eleven minimal obstructions. For a Coxeter
-element $c$ of type $E_8$, the order complex of $(1,c^5)$ is homotopy
-equivalent to a wedge of one four-sphere and $591\,250$ six-spheres.
-This disproves Conjecture~1.2 of Cainelli, Paolini and Zaccaria.
+\noindent\ir{Abstract.}A closed interval in the absolute order of a finite
+Coxeter group admits an EL-labeling exactly when it avoids eleven
+closed subintervals up to isomorphism. In every rank the same criterion
+characterizes CL-shellability and, for the order complex of the proper
+part, shellability and Cohen--Macaulayness over any field. The sharp
+length bound for this test is eight. We determine the homotopy types
+of all eleven minimal obstructions. For a Coxeter element $c$ of type
+$E_8$, the order complex of $(1,c^5)$ is homotopy equivalent to a wedge
+of one four-sphere and $591\,250$ six-spheres. This disproves
+Conjecture~1.2 of Cainelli, Paolini and Zaccaria.
 
 \section{The quasi-Coxeter case}
-Let $W$ be a finite Coxeter group with reflection set $T$. The absolute
-length $\ell(g)$ is the minimum number of reflections with product $g$.
-We use the absolute order and the interval notation
+Let $W$ be a finite Coxeter group with reflections $T$. The absolute
+length $\ell(g)$ is the least number of reflections with product $g$. Write
 \[
  x\le y \quad\Longleftrightarrow\quad
  \ell(x)+\ell(x^{-1}y)=\ell(y),\qquad P_y=[1,y].
@@ -118,21 +119,23 @@ increasing labels and this chain has the lexicographically least word
 \begin{theorem}\label{thm:main}
 For $W$ finite irreducible and $w$ quasi-Coxeter, the interval $P_w$
 is EL-shellable except in the single class $\Ex$ of $E_8$. There the order
-complex of $(1,w)$ fails to be Cohen--Macaulay over every field.
+complex of $(1,w)$ is Cohen--Macaulay over no field.
 Every proper subinterval of $P_w$ admits an EL-labeling in all cases.
 \end{theorem}
 
-Write $\Bad=P_{c^5}$ in type $E_8$. All 240 maximal proper subintervals
-of $\Bad$ are isomorphic to one interval in type $\f{4}$. The obstruction arises
-when one tries to shell $\Bad$ as a whole.
+In type $E_8$ put $\Bad=P_{c^5}$ for a Coxeter element $c$. Its 240 maximal proper subintervals
+are all isomorphic to $P_v$ for $v$ of class $\f4$. Thus length seven
+cannot suffice in Theorem~\ref{thm:all}. The reduced Euler characteristic
+$591\,251$ \cite[Table~3, p.~26]{CPZ} alone cannot detect the four-sphere.
 
-Cainelli, Paolini and Zaccaria \cite[Thm.~1.1, Table~2, p.~25]{CPZ}
-left two $E_7$ classes and seven $E_8$ classes. We include and recheck
-the $E_7$ tables of \cite{E7}. Sections 2--9 prove Theorem~\ref{thm:main}, with
-six new positive tables. Sections 10--17 treat arbitrary intervals.
-Sections 18--19 and 24--31 give the homotopy types. Sections 20--22
-independently exclude CL-shellability for $\Bad$. Section 23 describes
-the checks for Sections 1--22.
+In all nine cases marked open for EL in \cite[Table~2, p.~24]{CPZ},
+no order on $T$ makes the natural labeling $x\cov y\mapsto x^{-1}y$
+an EL-labeling. The case of arbitrary edge labels was left open
+\cite[Cor.~5.4 and following discussion, p.~25]{CPZ}.
+We recheck the $\f3,\f4$ tables of \cite{E7}. Sections 2--9 give six
+further labelings, for $\e2$ through $\e7$, and exclude every EL-labeling
+for $\Ex$. Sections 10--17 prove the general criterion. Sections 18--19
+and 24--31 give the homotopy types. Sections 20--22 exclude CL for $\Bad$ directly.
 
 \clearpage
 \section{One configuration of four roots}
@@ -517,6 +520,11 @@ source and compares their words to the least words of all paths.
 The exhaustive option visits each individual path again.
 Neither check assumes that length two alone suffices.
 
+Zaccaria \cite[Rem.~5.19, p.~110]{Z} reports alternative EL-labelings
+in some cases without naming the classes. The extent of any overlap
+is unknown. We give explicit tables and checks for the representatives
+below, without claiming priority.
+
 \clearpage
 \section{Representatives and certificate totals}
 Write $c=12345678$ in the simple generators. The first table gives the
@@ -541,13 +549,14 @@ $\e8$ & $c^5$ &6&102\,014&983\,040&591\,251\\
 \end{tabular}
 \end{center}
 
-The verifiers check an eight-reflection generating factorization for
-each representative. The pairs (order, size) distinguish them. By
-\cite[Table~2, Cor.~3.7]{DLM} these exhaust the nine quasi-Coxeter
-classes in type $E_8$. The names $\e3$ and $\e5$ also occur as
-$E_8(b_3)$ and $E_8(b_5)$. The proper-class data agree with
-\cite[Table~2]{CPZ}. Even a change of class names would leave the
-classification by representatives unchanged.
+For the first eight rows \code{verify.py} (lines 117--131) follows first
+edges, checks the product of eight reflections and obtains all 120 root
+lines by closure. The optional \code{verify.cpp} (lines 178--191) uses
+last edges for the same test. For $c^5$, Section 2 and \code{gram.py}
+check the product and recover all 240 roots. The pairs (order, size)
+distinguish all nine classes, which exhaust the list by \cite[Table~2, Cor.~3.7]{DLM}.
+The classes $\e3,\e5$ are also called $E_8(b_3), E_8(b_5)$.
+The proper-class data agree with \cite[Table~2]{CPZ}.
 
 The ordinary class and $\e1$ admit natural labelings \cite{CPZ}.
 For each of the other positive cases the second table gives the number
@@ -579,9 +588,11 @@ the proof of Theorem~\ref{thm:main}.\hfill$\square$
 
 \clearpage
 \section{Eleven forbidden intervals}
-We now drop the quasi-Coxeter hypothesis. For $J=[u,v]$ write
-$\Delta^\circ J$ for the order complex with both endpoints removed.
-For length at most one it consists of the empty face.
+We drop the quasi-Coxeter hypothesis. Write $\Delta^\circ J$ for the
+order complex of $J=[u,v]$ with both endpoints removed. In lengths
+zero and one it is $\{\varnothing\}$, the $(-1)$-simplex, shellable and
+Cohen--Macaulay over every field. On a singleton we take the empty
+atom order to be recursive and the empty labeling to be EL and CL.
 
 \begin{theorem}\label{thm:all}
 For any closed interval $J$ in the absolute order of a finite Coxeter
@@ -597,11 +608,10 @@ isomorphic to a poset in the table below.
 In (iv) one may require every field. The list is irredundant.
 \end{theorem}
 
-Each row specifies $P_w$ in the indicated group. The top $w$ is
-elliptic, $o$ is its order, and $c$ denotes a Coxeter element in that
-row. For the two rows of order five in $H_4$, use the size to distinguish
-the intervals. The last column gives the sizes of the connected
-components after removing both endpoints.
+Each row gives $P_w$ with $w$ elliptic of order $o$. Here $c$ is a
+Coxeter element of the indicated type. Size distinguishes the two
+order-five rows in $H_4$. The last column gives component sizes
+after deletion of the endpoints.
 
 \begin{center}\small
 \begin{tabular}{@{}llrrl@{}}
@@ -623,11 +633,12 @@ $E_8$ & $c^5$ & 8 & $102\,014$ & $102\,012$\\
 \end{tabular}
 \end{center}
 
-Only two rows have connected open intervals. The $F_4$ interval below
-$-I$ has nonzero first homology, and $\Bad$ has nonzero fourth homology.
-All eleven have EL-labelings on every proper subinterval.
-The $D_4$ and $H_3$ rows are known \cite[Rem.~3.3]{K},
-\cite[Lem.~3]{F}. Sections 11--17 prove the theorem.
+The two connected open intervals, for $-I$ in $F_4$ and $c^5$ in $E_8$,
+have nonzero homology in degrees one and four, respectively. Every
+proper subinterval of each row admits an EL-labeling. For $D_4$ see
+Kallipoliti \cite[Rem.~3.3]{K}, and for $H_3$ see Ferudun
+\cite[Lem.~3]{F} and the earlier descriptions in \cite{S,CG}.
+Sections 11--17 prove the theorem.
 
 \smallskip
 \noindent\ir{Sharp local test.}It suffices to check shellability on
@@ -962,7 +973,9 @@ four. Take the coordinate lines and the two sets of half-root lines of
 even and odd sign parity. Partition the twelve long lines by the three
 partitions of the coordinates into two pairs, taking both signs on each
 pair. For each length, distinct lines are perpendicular if and only if
-they belong to the same frame.
+they belong to the same frame. These are the three all-short and
+three all-long maximal cubes of Serre \cite[Sec.~5.7]{S}, described
+here by their generating lines.
 
 At a rank-two vertex let $U$ be its negative plane. Its lower and upper
 neighbors specify the root lines in $U$ and $U^\perp$, respectively.
@@ -1042,22 +1055,27 @@ reflections in the two perpendicular lines.
 \end{center}
 \capline{Figure 1. One pair of frames. The first disk fills the cycle and
 each remaining disk contributes a sphere.}
-First omit all mixed centers. Each edge between different frames now
-lies in a single triangle, through the center $U_i$ containing its lower
-line. Collapse the triangle across this edge. In each frame the cube
-graph of Section 17 remains, with each of its six squares coned to its
-own center. This is a sphere. Two spheres of opposite lengths meet in
-the two centers $U_0,U_1$, with no other intersections. Thus the space
-is a graph of six spheres with two edges per opposite pair. Indeed one
-can separate each shared point into two points joined by an interval,
-then contract a tree in each sphere containing all attaching points.
+Remove all mixed disk interiors (the open stars of their centers).
+Each cross-frame edge is now free in a triangle through the $U_i$
+containing its lower line. Collapse these triangles across those edges,
+with deformation retraction $r$. Each frame retains a sphere, the cube
+graph of Section 17 with its six squares coned off. Only spheres of
+opposite lengths meet, at $U_0,U_1$.
 
-For each pair of frames restore its eight mixed cones, all disks.
-After the collapses each attaching square crosses between spheres once
-at $U_0$ and once at $U_1$. Its other two edges remain in their spheres.
-Since the spheres are simply connected, the first disk fills the cycle
-of parallel edges. The other seven attaching loops are then null-homotopic,
-adding seven spheres. This leaves $K_{3,3}$ and $6+9\cdot7=69$ spheres.
+Restore each disk along $r\lambda$ for its original attaching loop
+$\lambda$. The loops are homotopic in the space before collapse, so
+this change preserves homotopy type \cite[Prop.~0.18]{Ha}. Now the
+retraction extends by the identity on the disks. The two cross-frame
+edges of each square become paths through $U_0$ and $U_1$, respectively,
+switching spheres once each. The other two edges stay in their spheres.
+
+Equivalently, in the base of six spheres replace each shared point by
+a joining edge and route the loops across it before attaching the disks.
+Contracting these edges recovers the previous model up to homotopy.
+Contract a tree through the joining points on each sphere. By simple
+connectivity the eight loops per pair follow the cycle of parallel edges
+up to homotopy and reversal. One disk fills it, leaving seven nullhomotopic
+loops. This gives $K_{3,3}$ with $6+9\cdot7=69$ two-spheres.
 \end{proof}
 
 \clearpage
@@ -1111,6 +1129,16 @@ $E_8$&10\,574&6&1\,762&14\,400&196\\
 \end{tabular}
 \end{center}
 
+The first row also follows from earlier work. Serre
+\cite[Sec.~5.9]{S} gives five maximal cubes and a perpendicular system
+of type $A_1^2$ for each reflection. Chavli and Gobet
+\cite[Sec.~3.3.2, before Lem.~3.8]{CG} describe the five disjoint
+commuting triples factoring $-I$. In the subgroup $U$ generated by each
+triple the interval is Boolean of rank three. The triples account for all maximal chains and share no
+rank-two vertex, since its complement is a unique reflection.
+Deleting both endpoints therefore gives the five hexagons stated
+explicitly in \cite[Lem.~3]{F}.
+
 \clearpage
 \section{Two necessary properties of an atom order}
 Let $P$ be a finite bounded graded poset with least element $\hat0$ and
@@ -1118,10 +1146,11 @@ greatest element $\hat1$. Write $x\cov y$ for a cover. The atoms of
 $[x,z]$ are the $p$ with $x\cov p\le z$. Its \emph{atom graph} joins
 two distinct atoms when some element of $[x,z]$ covers both.
 
-An ordering is recursive if each upper interval above an atom has
-a recursive order with the previously shared covers first, and earlier
-neighbors exist below every common upper bound. The recursion stops in
-length at most one. We isolate the necessary part below.
+At length one the unique atom order is recursive
+\cite[Def.~4.2.1]{W}. At length zero use the empty order of Section 10.
+In greater length each upper interval above an atom must have a recursive
+order putting previously shared covers first. Below every common upper
+bound of two atoms the later one must have an earlier neighbor.
 
 Order the covers of $\hat0$, and independently the covers of each of
 its atoms. A restriction to an interval means the induced order on the
@@ -1171,10 +1200,10 @@ another atom under $y$ precedes $t$. Consequently
 This threshold proves (B) for any resolution of ties.
 \end{proof}
 
-By the theorem of Bj\"orner and Wachs \cite[Thm.~4.2.2]{W}, a bounded
-poset is CL-shellable exactly when it admits a recursive atom ordering.
-The lemma also proves the implication needed for strict EL directly.
-All subsequent obstructions use only ranks zero through four.
+For bounded posets of positive length, CL-shellability is equivalent to
+a recursive atom ordering by Bj\"orner and Wachs \cite[Thm.~4.2.2]{W}.
+The lemma also gives the needed implication directly for strict EL.
+Only ranks zero through four enter the obstruction below.
 
 \clearpage
 \section{The two forbidden orders}
@@ -1311,8 +1340,8 @@ required. The file \code{SHA256SUMS} fixes the inputs.
 \item[\code{python short.py}] Check the two order rules and their translates in Sections 20--22. This and the preceding script need no data files.
 \item[\code{python run.py}] Rebuild the $E_7$, $E_8$ and $F_4$ graphs.
 Check all 28 positive tables, verify the section isomorphism, run
-the obstruction and classification checks through page 25. For the
-full homotopy type use the separate check on page 33.
+the obstruction and classification checks through page~\pageref{classification-check}. For the
+full homotopy type use the separate check on page~\pageref{topology-check}.
 \item[\code{python run.py --walk --order-cpp}] Use C++17 to rebuild the
 positive graphs in type $E_8$, walk all paths, verify the homology
 obstruction by incidence and check the atom orders. The order program uses symmetries only for the first unordered
@@ -1341,7 +1370,8 @@ including the original \code{pair.txt}. The theorem
 on ranks zero through four of $\Bad$ and an integer matrix statement.
 The negative graph has $74\,893$ vertices and $491\,520$ covers.
 The calculation uses $259\,200$ order rules from the six-atom
-configurations in these ranks. The next page details the scope.
+configurations in these ranks. See also \code{lean/INPUTS.md} for the
+input formats and the reader tests.
 
 \clearpage
 \subsection*{A second proof from the incidence graph}
@@ -1369,11 +1399,11 @@ nonvanishing below dimension six. The calculation uses a subgroup
 action and does not require identifying it with the full group $K$.
 
 \subsection*{Scope of the Lean statements}
-For each of the five $E_7$, eight $E_8$ and fifteen $F_4$ graphs with
-positive answers, the formal checker explores rising prefixes
-and their one-edge extensions. A proved reduction shows that these tests
-suffice for all paths. The statement includes the size, edge count and
-exact recovery of the graph text upon re-encoding.
+For the five $E_7$, eight $E_8$ and fifteen $F_4$ positive graphs the
+checker explores rising prefixes and their one-edge extensions. A proved
+reduction covers all paths. The checks include counts, exact text
+re-encoding, distinct targets at each source and reachability from the
+first vertex.
 
 For the negative graph a local witness for each rule gives a top endpoint
 and two atoms with no common upper cover in the indicated interval.
@@ -1382,9 +1412,10 @@ the first two levels of the recursive requirements, would induce a legal
 linear order. Only finitely many labels are used, so replacing any ordered
 alphabet by the ranks of the labels in its image preserves all comparisons.
 A second checker rules out such an order by inspecting a directed acyclic
-proof with $22\,578$ nodes and $86\,712$ transitions. It verifies the
-reindexings used in that proof. These counts are for the larger rule
-system, so they differ from Section 22.
+proof with $22\,578$ nodes and $86\,712$ transitions, checking its
+reindexings. This larger rule system differs from Section 22. The
+fixed-width readers check lengths, characters, fields, padding and
+re-encoding. An invalid word index is rejected.
 
 Two files check the matrices and vectors. The statements in
 \code{OrbitProof.lean} and \code{CaseOrbits.lean} give
@@ -1392,13 +1423,13 @@ $\partial_4\partial_5=0$, $\partial_4z=0$, $u\partial_5=0$ and $u(z)=12$.
 They prove that no nonzero integer multiple of $z$ is an integral
 boundary. Clearing denominators excludes a rational filling.
 
-The combined theorem has seventeen compiled decision dependencies in
-addition to \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
-The replay uses Lean's \code{native\_decide} for concrete computations
-and therefore trusts compiled evaluation. Replaying declarations with
-\code{leanchecker --fresh} retains that dependency. Identification of graphs and orbit matrices, transfer to homology,
-rank computations and the general classification lie outside the
-formalization.
+Beyond \code{propext}, \code{Classical.choice} and \code{Quot.sound},
+the combined theorem uses compiled decisions via \code{native\_decide}.
+Even after \code{leanchecker --fresh} we trust compiled evaluation.
+Lean checks finite statements about the encoded graphs and matrices.
+The identifications with group intervals and face orbits, homology
+transfer, boundary ranks, the general classification and the homotopy
+arguments require separate justification.
 
 \clearpage
 \subsection*{Reading the integer certificate}
@@ -1422,7 +1453,7 @@ from largest to smallest and index faces on first encounter. The
 program checks the pairing again. The two methods agree entry for entry
 on all $49\,330$ face orbits and $261\,051$ deletions.
 
-\subsection*{Auditing the list}
+\subsection*{Auditing the list}\label{classification-check}
 The script \code{small\_independent.py} checks types $H_3,H_4,F_4$
 again using moved-space ranks and left multiplication to obtain covers.
 It counts components on the open intervals directly and checks the
@@ -1448,8 +1479,10 @@ Exhaustion in arbitrarily
 large rank follows from Sections 11--14 and the type $B$ theorem.
 
 \subsection*{Where the obstruction occurs}
-Kallipoliti's disconnected example in $D_4$ \cite[Rem.~3.3]{K} has
-only mutually orthogonal factors, as in Section 17, so it is outside
+Kallipoliti's disconnected $D_4$ example
+(\href{https://dmtcs.episciences.org/articles/2689/download#page=5}{FPSAC 2009, Ex.~3.3}
+and \cite[Rem.~3.3]{K}) has only mutually orthogonal factors by
+the argument of Section 17, so it is outside
 the quasi-Coxeter setting. In each of our eleven intervals every nonempty
 face of the open complex has shellable link. In fact, adjoining both
 endpoints to a chain, the link is the join of the open complexes in
@@ -1727,17 +1760,25 @@ integral homology is
    0 & \text{otherwise}.
  \end{cases}
 \]
-The reduced Euler characteristic is $591\,251$. The four-dimensional summand explains why this is one more than the top Betti number.
+Thus the reduced Euler characteristic $591\,251$, also given by
+$Z_{\Bad}(-1)$ in \cite[pp.~2, 26, Table~3]{CPZ}, exceeds the top
+Betti number by one. A wedge of $591\,251$ six-spheres would give
+the same Euler characteristic.
 
 \subsection{A test for a generator}
-From here on use $\mathbb F_2$ coefficients. The support listed in
-\code{fourth.mod2} defines a vector $\alpha\in C_3$ with $231\,005$
-nonzero entries. The verifier checks that none lies in a pivot row
-of the $d_4$ minor. Exactly one of these entries also misses all
-pivot columns of $d_3$. Restriction to these rows is injective on
-$\operatorname{im} d_4$ by the rank equality. So $\alpha$ cannot be a
-boundary. It remains to exhibit a simplicial cocycle projecting to it
-and to test the square of that cocycle.
+Work over $\mathbb F_2$. Let $R$ be the set of pivot rows of the
+chosen unit minor of $d_4$. Restricting to $R$ retains this invertible
+minor, so the restricted matrix still has the full rank
+$b_4=358\,189$ of $d_4$. Hence the coordinate projection
+$\pi_R\colon C_3\to\mathbb F_2^R$ is injective on $\operatorname{im}d_4$.
+
+The vector $\alpha\in C_3$ in \code{fourth.mod2} has $231\,005$
+nonzero entries. The verifier checks that its support misses $R$.
+Thus $\pi_R\alpha=0$ but $\alpha\ne0$, proving
+$\alpha\notin\operatorname{im}d_4$. As a separate check, exactly
+one support position also avoids every pivot column of $d_3$.
+We still need a simplicial cocycle projecting to $\alpha$ and a
+calculation of its square.
 
 \clearpage
 \section{Cochains on ordinary flags}
@@ -1834,6 +1875,16 @@ everywhere. Thus
               f\smile_2 f=\delta g,\qquad \mathrm{Sq}^2[f]=0 .
 \]
 
+\noindent\ir{Relation to Supplement B.}The two checks can be run
+separately. The present one uses all $440\,899\,200$ flags. The other
+checks invariant cochains on $1\,814\,400$ flag orbits. Its cochains
+are obtained from this same pair $(f,g)$ by five index-three extensions,
+with $\smile_3$ corrections. The supplement verifies the resulting pair
+directly and detects the class by a cycle pairing. This alone gives a
+nonzero class with zero square. Since Section 28 gives
+$\dim_{\mathbb F_2}H^4(X;\mathbb F_2)=1$, the operation vanishes on
+the entire group. The homotopy type still requires the next argument.
+
 \clearpage
 \section{The attaching maps}
 \begin{proof}[Proof of Theorem~\ref{thm:wedge}]
@@ -1877,7 +1928,7 @@ which proves the asserted wedge decomposition.
 \end{proof}
 
 \divline
-\noindent\ir{To reproduce Sections 24--31.}Use
+\noindent\phantomsection\label{topology-check}\ir{To reproduce Sections 24--31.}Use
 \code{python run.py --topology-only} with Python 3.9 or later and
 a C++17 compiler, keeping assertions enabled. The two integer inputs
 for the cochains list only their initial supports modulo two. No
@@ -1886,33 +1937,34 @@ rank tests are used. These sections lie outside the Lean statements
 of Section 23.
 
 \clearpage
+\pdfbookmark[1]{Scope of the results}{rcscope}
 \section*{Scope of the results}
-The classification concerns closed intervals. It does not assume that
-the whole absolute order has a greatest element. Ferudun \cite{F}
-studies the minimum-deleted order of $H_3$ and identifies the
-five hexagons below its central involution, also occurring as a link
-in $H_4$. Here they form the smallest obstruction.
+We classify closed intervals. The entire absolute order need not have
+a greatest element. For the minimum-deleted order in $H_3$ and the
+occurrence of its five hexagons as a link in $H_4$, see \cite{F}.
 
 \smallskip
-\noindent\ir{Reproducibility.}The \href{https://github.com/Ptolemy270/quasi-coxeter-el-classification}{public repository}
-includes the tables, programs and two supplements. Supplement A gives a
-short cube obstruction for $\Bad$. Supplement B checks the Steenrod
-square by a group of odd order.
+\noindent\ir{Reproducibility.}The \href{https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/e88979ffdc223821cb1efcc0dc5900b957b2cc7a}{public baseline}
+(\href{https://doi.org/10.5281/zenodo.25864467}{Zenodo v1.0}) includes
+the tables, programs, cube obstruction (A) and odd-order check (B).
+\href{https://github.com/Ptolemy270/quasi-coxeter-el-classification/tree/v1.1}{Version 1.1} clarifies the proofs and strengthens input checks.
 
 \smallskip
 \noindent\ir{Author contributions and use of AI.}Mingze Sun selected the problem, provided its statement and wrote parts of the manuscript. OpenAI Codex contributed to developing parts of the proofs, formalizing selected statements, searching for and checking certificates, writing verification code and drafting parts of the text. The Lean checks cover selected finite statements only.
-Further checks are in progress. This preprint has not been peer reviewed.
-No priority is claimed. Zaccaria \cite[Rem.~5.19]{Z}
-mentions alternative labelings for unspecified cases, leaving the scope
-of that observation unclear.
+Codex also assisted with this revision and the input checks. Author review is pending.
+The preprint has not been peer reviewed. No priority is claimed.
+\pdfbookmark[1]{References}{rcbib}
 \begin{thebibliography}{BGRW}
-\footnotesize\setlength{\itemsep}{2.5pt plus 1pt}
+\footnotesize\setlength{\itemsep}{2.5pt plus 1pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem[BGRW]{BG} B.~Baumeister, T.~Gobet, K.~Roberts and P.~Wegener,
 \emph{On the Hurwitz action in finite Coxeter groups}, \arx{1512.04764v1},
 Thm.~1.1 and Cor.~6.11.
 \bibitem[C]{C} R.~W. Carter,
 \href{https://www.numdam.org/item/CM_1972__25_1_1_0/}{\emph{Conjugacy classes in the Weyl group}},
 Compositio Math. \textbf{25} (1972), 1--59.
+\bibitem[CG]{CG} E.~Chavli and T.~Gobet,
+\emph{Interval Garside groups arising from involutions in finite reflection groups},
+\arx{2607.21510v1} (2026), Sec.~3.3.2, p.~11.
 \bibitem[CH]{CH} CHEVIE,
 \href{https://github.com/jmichel7/gap3-jm/blob/64365f30757f5374c86511b377d7d98eb15c1e02/pkg/chevie/tbl/weyle8.g#L13-L98}{\emph{Weyl group of type $E_8$}},
 GAP3-JM, \code{pkg/chevie/tbl/weyle8.g}, lines 13--98,
@@ -1932,7 +1984,7 @@ preprint and certificates, GitHub, commit \code{0a3b77c}.
 unrefereed preprint, 20 October 2026, Lem.~3.
 \bibitem[Ha]{Ha} A.~Hatcher,
 \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{\emph{Algebraic Topology}},
-Cambridge Univ. Press (2002), Thm.~4.32, Cors.~4.33, 4J.4 and Sec.~4.L.
+Cambridge Univ. Press (2002), Prop.~0.18, Thm.~4.32, Cors.~4.33, 4J.4 and Sec.~4.L.
 \bibitem[MM]{MM} A.~M.~Medina-Mardones,
 \emph{New formulas for cup-$i$ products and fast computation of Steenrod squares},
 \arx{2105.08025v3}, Def.~7 and Thm.~10.
@@ -1942,6 +1994,9 @@ Cambridge Univ. Press (2002), Thm.~4.32, Cors.~4.33, 4J.4 and Sec.~4.L.
 \bibitem[MR]{MR} H.~M\"uhle and V.~Ripoll,
 \emph{Connectivity properties of factorization posets in generated groups},
 \arx{1710.02063v3}, Thm.~4.7.
+\bibitem[S]{S} J.-P.~Serre,
+\emph{Groupes de Coxeter finis : involutions et cubes},
+\arx{2012.03689v1} (2020), Secs.~5.7, 5.9, pp.~18--19.
 \bibitem[W]{W} M.~L. Wachs,
 \href{https://www.math.miami.edu/~wachs/papers/toolnotes.pdf#page=67}{\emph{Poset topology. Tools and applications}},
 in \emph{Geometric Combinatorics}, IAS/Park City Math. Ser. \textbf{13}

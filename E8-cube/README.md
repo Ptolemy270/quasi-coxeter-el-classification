@@ -7,9 +7,9 @@
 School of Biological Engineering, Henan University of Technology, Zhengzhou, China  
 河南工业大学生物工程学院，中国郑州
 
-Supplement A · 1 January 2027 · Not peer reviewed. This proof can be checked independently of the classification paper. OpenAI Codex assisted with the mathematical arguments, program design and implementation, computational checks and writing. Further review is in progress.
+Supplement A · Preprint v1.1 · 1 January 2027 · Not peer reviewed. This proof can be checked independently of the classification paper. OpenAI Codex assisted with the mathematical arguments, program design and implementation, computational checks and writing. The author’s review of v1.1 is pending.
 
-附证 A 可独立核验。OpenAI Codex 参与数学论证、程序设计和实现、计算核验及写作。复核仍在进行。本预印本未经同行评审。
+附证 A 为预印本 v1.1，可独立核验。OpenAI Codex 参与数学论证、程序设计和实现、计算核验及写作。v1.1 待作者本人审读。本预印本未经同行评审。
 
 ## 中文
 
@@ -33,7 +33,7 @@ python review.py --lean
 
 ## English
 
-For a Coxeter element c of E₈, the element c⁵ is quasi-Coxeter, but the order complex of (1,c⁵) fails to be Cohen–Macaulay over every field. This rules out **all** EL-labelings of this interval and disproves [Conjecture 1.2](https://arxiv.org/pdf/2610.11728v1#page=2). It suffices to check the two pages of argument and run the standalone program on page 3 with Python 3.9+ and assertions enabled.
+For a Coxeter element c of E₈, the element c⁵ is quasi-Coxeter, but the order complex of (1,c⁵) is Cohen–Macaulay over no field. This rules out **all** EL-labelings of this interval and disproves [Conjecture 1.2](https://arxiv.org/pdf/2610.11728v1#page=2). It suffices to check the two pages of argument and run the standalone program on page 3 with Python 3.9+ and assertions enabled.
 
 The initial graph is the ordered bipartite graph with parts of size four and all edges except the matching of equal positions. The seven moves act at successive positions. The graph numbers come from a breadth-first search starting at 0, in order of the seven moves. Each mask records the omitted ranks. The output is
 

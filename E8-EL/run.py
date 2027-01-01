@@ -12,7 +12,7 @@ import time
 
 ROOT = Path(__file__).resolve().parent
 MODULES = ("ELCheck RisingPrefix ReadData CaseE8a2 CaseE8a3 CaseE8a4 CaseE8a5 CaseE8a6 "
-           "CaseE8a7 Refute ReadDAG NoOrder Bridge CaseE8a8 E8Verified "
+           "CaseE8a7 Refute ReadDAG ReaderTests NoOrder Bridge CaseE8a8 E8Verified "
            "CaseE7 CaseE7a1 CaseE7a2 CaseE7a3 CaseE7a4 CaseE8a0 CaseE8a1 AllVerified "
            "CaseF4 OrbitProof CaseOrbits Extended").split()
 PY = [sys.executable, "-B", "-s", "-X", "utf8"]

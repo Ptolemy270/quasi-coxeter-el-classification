@@ -8,7 +8,7 @@
 \definecolor{muted}{RGB}{63,83,99}
 \definecolor{oxide}{RGB}{164,62,34}
 \usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
-   pdftitle={A cube obstruction to shellability in type E8},pdfsubject={Supplement A. Counterexample in type E8},pdfauthor={Mingze Sun}]{hyperref}
+   pdftitle={A cube obstruction to shellability in type E8},pdfsubject={Supplement A. Preprint v1.1. Not peer reviewed.},pdfauthor={Mingze Sun}]{hyperref}
 \setlength{\parindent}{1.4em}
 \linespread{1.03}
 \newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
@@ -21,7 +21,7 @@
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \makeatletter
 \def\ps@cx{%
- \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}A cube obstruction in type E8\hfil Supplement A \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}A cube obstruction in type E8\hfil Supplement A \quad v1.1 \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
  \let\@evenhead\@oddhead
  \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
@@ -32,13 +32,13 @@
 \begin{document}
 \thispagestyle{plain}\pdfbookmark[1]{The obstruction and its eight roots}{root}
 \begin{center}
-\tinytitle{SUPPLEMENT A \quad / \quad PREPRINT \quad / \quad NOT PEER REVIEWED}
+\tinytitle{SUPPLEMENT A \quad / \quad PREPRINT v1.1 \quad / \quad NOT PEER REVIEWED}
 \vspace{3pt}
 {\LARGE\bfseries A cube obstruction to shellability in type $E_8$\par}
 \vspace{3pt}
 {\normalsize\bfseries Mingze Sun}\quad {\small 1 January 2027}\par
 {\small School of Biological Engineering, Henan University of Technology, Zhengzhou, China\par}
-{\footnotesize OpenAI Codex assisted with the proof, code, checks and writing. Review is ongoing.\par}
+{\footnotesize OpenAI Codex assisted with the proof, code, checks and writing. Author review is pending.\par}
 \end{center}
 \noindent\ir{Theorem.}For a Coxeter element $c$ of type $E_8$, $w=c^5$ is
 quasi-Coxeter, yet the order complex $X$ of $(1,w)$ in absolute order
@@ -49,7 +49,7 @@ This disproves \href{https://arxiv.org/pdf/2610.11728v1#page=2}{Conjecture 1.2 o
 \noindent The argument uses two integers. If $X$ were Cohen--Macaulay,
 a symmetry quotient of its augmented rational chain complex would have
 top homology of dimension $20$. But $19$ coordinates determine every
-top cycle. Page 3 gives the entire enumeration.
+top cycle. Page~\pageref{cube-source} gives the entire enumeration.
 
 \section*{Eight generating roots}
 Let $e_i$ be the standard basis of $\mathbb R^8$. Use the usual roots
@@ -188,14 +188,14 @@ characteristic, $20$.
 \noindent\ir{Counting coefficients.}For each single omitted rank, the
 coefficients of a top cycle sum to zero on each move orbit. The deletion
 sign is constant there, and each facet orbit contributes once,
-regardless of stabilizer size, because we use the quotient basis. Starting from the $19$ graph indices on page 3,
+regardless of stabilizer size, because we use the quotient basis. Starting from the $19$ graph indices on page~\pageref{cube-source},
 whenever just one coefficient in a sum is unknown it is determined.
 In $31$ rounds all $5\,670$ coefficients are determined. Thus the top
 cycle space has dimension at most $19$, a contradiction. The EL assertion
 follows since pure shellable complexes are Cohen--Macaulay
 \href{https://www.math.miami.edu/~wachs/papers/toolnotes.pdf#page=67}{(Wachs, \S\S3--4)}.\hfill$\square$
 \clearpage
-\pdfbookmark[1]{Complete finite check}{code}\section*{Complete finite check}
+\pdfbookmark[1]{Complete finite check}{code}\section*{Complete finite check}\label{cube-source}
 \noindent Python 3.9 or later. Run \texttt{python cube.py} with assertions enabled.
 Numbering starts at zero. Each bit of \texttt{mask} indicates an omitted rank.
 \par\smallskip

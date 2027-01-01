@@ -11,7 +11,7 @@
 \definecolor{muted}{RGB}{63,83,99}
 \definecolor{oxide}{RGB}{164,62,34}
 \usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
-   pdftitle={E8 区间的奇阶对称性与 Steenrod 平方},pdfsubject={附证 B},pdfauthor={Mingze Sun}]{hyperref}
+   pdftitle={E8 区间的奇阶对称性与 Steenrod 平方},pdfsubject={附证 B，预印本 v1.1，未经同行评审},pdfauthor={Mingze Sun}]{hyperref}
 \setlength{\parindent}{2em}
 \linespread{1.11}
 \newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
@@ -24,7 +24,7 @@
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \makeatletter
 \def\ps@cx{%
- \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}奇阶对称性与 Steenrod 平方\hfil 附证 B \quad 2027 年 1 月 1 日}\vskip5pt\hrule height.32pt}}%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}奇阶对称性与 Steenrod 平方\hfil 附证 B \quad v1.1 \quad 2027 年 1 月 1 日}\vskip5pt\hrule height.32pt}}%
  \let\@evenhead\@oddhead
  \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
 \renewcommand{\section}{\@startsection{section}{1}{\z@}%
@@ -35,17 +35,17 @@
 \begin{document}
 \thispagestyle{plain}\pdfbookmark[1]{奇阶群和极大面}{start}
 \begin{center}
-\tinytitle{附证 B \quad / \quad 预印本 \quad / \quad 未经同行评审}
+\tinytitle{附证 B \quad / \quad 预印本 v1.1 \quad / \quad 未经同行评审}
 \vspace{3pt}
 {\LARGE\bfseries 用奇阶对称性核验 $E_8$ 区间的 Steenrod 平方\par}
 \vspace{4pt}
 {\normalsize\bfseries Mingze Sun}\quad {\small 2027 年 1 月 1 日}\par
 {\small 河南工业大学生物工程学院，中国郑州\par}
-{\footnotesize OpenAI Codex 参与证明、程序、核验与写作。复核仍在进行。\par}
+{\footnotesize OpenAI Codex 参与证明、程序、核验与写作。待作者本人审读。\par}
 \end{center}
 \noindent\ir{命题}在 $E_8$ 型中取 $c=s_1\cdots s_8$，令 $w=c^5$，$X=\Delta(1,w)$ 为绝对序开区间的序复形。在 $X$ 上存在一个非零四次模二上同调类，其第二 Steenrod 平方为零。只需检查一份 $1\,335\,060$ 字节的证书。
 
-完整分类稿第 28 节给出 $\dim_{\mathbb F_2}H^4(X;\mathbb F_2)=1$。由此，命题确定了整个四次空间上的 $\mathrm{Sq}^2$，可接到该稿第 31 节的粘贴论证。本篇不用这一维数来证明非零性。
+本篇用循环配对和余链等式证明上述命题。要断定 $\mathrm{Sq}^2$ 在整个 $H^4(X;\mathbb F_2)$ 上为零，还须用分类稿第 28 节给出的四次上同调维数为一的结论。粘贴论证见该稿第 31 节。
 
 \section{选取一个奇阶群}
 单根的长度平方均为二，Dynkin 图的边是 $13,24,34,45,56,67,78$。乘积最右因子先作用。令 $P$ 为以下元素通过共轭作用在根线上生成的置换群。
@@ -103,13 +103,13 @@ $(a,b)\mapsto (b,s_b a)$，这里用根线表示反射。换步 $T_i$ 只改变�
    \mathrm{Sq}^2[f]=[f\smile_2 f]=[\delta g]=0.
 \]
 \medskip
-\noindent\ir{证书的构造}从完整稿第 30 节的余链对出发，沿每步指数为三的次正规列，把当前证书在三个陪集代表下的平移依次记为 $(a_i,b_i)$，下标模三。每一步取
+\noindent\ir{余链的来源}这里的 $f,g$ 来自分类稿第 30 节的余链对。取一条从平凡群到 $P$ 的次正规列，每步指数为三。按陪集的循环顺序，将当前余链对的三个平移记为 $(a_i,b_i)$。下标模三，令
 \[
       F=\sum_{i=0}^2 a_i,\qquad
       G=\sum_{i=0}^2\bigl(b_i+a_i\smile_3 a_{i+1}\bigr).
 \]
-三个陪集按循环顺序排列，所以上式在扩大后的群下不变。由\href{https://arxiv.org/pdf/2105.08025v3\#page=6}{同文公式 (5)}，对余循环有 $\delta(a\smile_3 b)=a\smile_2 b+b\smile_2 a$，恰补全六个交叉项，得到 $\delta G=F\smile_2 F$。重复五次即可。上述直接核验不依赖此构造。
+新余链对在扩大后的群下不变。由\href{https://arxiv.org/pdf/2105.08025v3\#page=6}{同文公式 (5)}，对余循环有 $\delta(a\smile_3 b)=a\smile_2 b+b\smile_2 a$。这恰好补全六个交叉项，故 $\delta G=F\smile_2 F$。五步后得到表中的 $f,g$。两种核验所用的余链有共同起点，核验程序可分别运行。
 
 \medskip
-\noindent\ir{复核}用打开断言的 C++17 编译器编译 \texttt{odd.cpp}，运行 \texttt{odd odd.bin}。输入只含系数。程序重建根系、群、全部 $12\,700\,800$ 个换步和各删点关系。无需搜索、标号表或完整分类稿的中间数据。
+\noindent\ir{复核}用启用断言的 C++17 编译器编译 \texttt{odd.cpp}，运行 \texttt{odd odd.bin}。程序仅凭系数表核验 $f,g,z$，重建根系、群、全部 $12\,700\,800$ 个换步及面之间的关联，无需遍历全部极大链的程序所生成的文件。
 \end{document}

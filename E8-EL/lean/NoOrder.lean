@@ -7,8 +7,10 @@ def w : String := include_str "words.cert"
 def l : String := include_str "links.cert"
 def s : String := include_str "nodes.cert"
 
-def input : Rules := decodeRules raw
-def proofData : ProofData := decode 120 259200 g w l s
+-- A failed parse maps to an empty object. The exact nonzero sizes
+-- in nativeCheck reject it before any semantic check can succeed.
+def input : Rules := (Wire.readRules raw).getD #[]
+def proofData : ProofData := (Wire.readProof g w l s).getD ⟨#[],#[],#[]⟩
 
 theorem nativeCheck : (input.size == 259200 && proofData.maps.size == 4 &&
     proofData.rows.size == 22578 && proofData.steps.size == 86712 &&
