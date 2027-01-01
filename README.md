@@ -53,6 +53,6 @@ The optional Lean checks use Lean 4.34.0 and native evaluation. They cover speci
 
 可选的 Lean 4.34.0 核验使用本地编译求值，覆盖特定有限命题，包括编码图和两张指定的边界矩阵。群与图的对应、拓扑论证和一般分类仍须审读论文。C++ 及 Lean 的调用方式和核验边界见[详细说明](E8-EL/README.md)。
 
-OpenAI Codex contributed substantially to the mathematical arguments, search, implementation, verification and writing. Further checks are in progress. The work has not been peer reviewed. No priority claim is made.
+**Author contributions and use of AI.** Mingze Sun selected the problem, provided its statement and wrote parts of the manuscript. OpenAI Codex contributed to developing parts of the proofs, formalizing selected statements, searching for and checking certificates, writing verification code and drafting parts of the text. The Lean checks cover selected finite statements only. Further checks are in progress. The work has not been peer reviewed. No priority claim is made.
 
-OpenAI Codex 实质参与了数学论证、搜索、程序实现、核验和写作。进一步复核仍在进行。本文未经同行评审，不主张首发优先权。
+**作者贡献与人工智能使用说明**　Mingze Sun 选定课题、给出问题陈述并撰写了部分稿件。OpenAI Codex 参与了部分证明的构造、部分命题的形式化、证书的搜索与核验、核验程序的编写和部分文稿的起草。Lean 仅核验部分有限命题。进一步复核仍在进行。本文未经同行评审，不主张首发优先权。

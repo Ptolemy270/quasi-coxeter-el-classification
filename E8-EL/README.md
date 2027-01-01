@@ -60,7 +60,9 @@ python run.py --walk --order-cpp --search --topology --lean
 - `--topology-only` 单独核验 26 至 33 页的计算步骤，含 E₇(a₄) 截面、整数同调及全部 440,899,200 条极大链上的模二恒等式。需要 C++17。与其他核验一起运行时改用 `--topology`。
 - `--lean` 使用 Lean 4.34.0 并自动包含 `--inputs`。可用 `--lean-bin` 指定工具链的 bin 目录。Windows 的 C++ 选项使用 Visual Studio x64 开发人员命令行，或用 `--cxx` 指定编译器。默认使用临时目录，`--keep` 接一个尚不存在的目录保存中间结果。
 
-合并定理 `Extended.all_checks` 覆盖二十八张正例图、E₈ 例外图的秩零至四上的两项排除，以及给定两张相邻边界矩阵中的整数证书。它使用十七次本地编译判定。群到图、面轨道到矩阵、同调转移、F₄ 和 H 型的共轭类穷尽、一般分类和同伦型证明均在该形式化范围之外。OpenAI Codex 参与数学论证、搜索、程序实现、核验和写作。进一步复核仍在进行。本文未经同行评审，不主张首发。
+合并定理 `Extended.all_checks` 覆盖二十八张正例图、E₈ 例外图的秩零至四上的两项排除，以及给定两张相邻边界矩阵中的整数证书。它使用十七次本地编译判定。群到图、面轨道到矩阵、同调转移、F₄ 和 H 型的共轭类穷尽、一般分类和同伦型证明均在该形式化范围之外。
+
+**作者贡献与人工智能使用说明**　Mingze Sun 选定课题、给出问题陈述并撰写了部分稿件。OpenAI Codex 参与了部分证明的构造、部分命题的形式化、证书的搜索与核验、核验程序的编写和部分文稿的起草。Lean 仅核验部分有限命题。进一步复核仍在进行。本文未经同行评审，不主张首发。
 
 ## English
 
@@ -92,4 +94,6 @@ Run `python run.py` for all the default checks. All options other than `--topolo
 
 Use `--lean-bin` for a toolchain bin directory, `--cxx` for a compiler executable, and `--keep` with a new directory to retain generated files. On Windows use an x64 Visual Studio developer shell for the C++ options. The letters a0 in E8a0 denote the ordinary Coxeter class for file naming only. The five E₇ tables and their verifier come from the [public E₇ release](https://github.com/Ptolemy270/e7-quasi-coxeter-el/tree/0a3b77cd9136b5f813c4016e91075e00ec87c305/anc/E7). The remaining irreducible quasi-Coxeter cases use [Theorem 1.1 of the original paper](https://arxiv.org/pdf/2610.11728v1#page=1).
 
-The theorem `Extended.all_checks` covers 28 positive graphs, two exclusions on ranks zero through four of the exceptional graph, and the integer witness for the specified pair of boundary matrices. Its seventeen native decisions rely on compiled evaluation. The group-to-graph and orbit-to-matrix correspondences, homology transfer, exhaustion of conjugacy classes, the general classification and the homotopy proofs lie outside that formalization. OpenAI Codex assisted with mathematical arguments, search, implementation, verification and writing. Further checks are in progress. This preprint has not been peer reviewed. No priority is claimed.
+The theorem `Extended.all_checks` covers 28 positive graphs, two exclusions on ranks zero through four of the exceptional graph, and the integer witness for the specified pair of boundary matrices. Its seventeen native decisions rely on compiled evaluation. The group-to-graph and orbit-to-matrix correspondences, homology transfer, exhaustion of conjugacy classes, the general classification and the homotopy proofs lie outside that formalization.
+
+**Author contributions and use of AI.** Mingze Sun selected the problem, provided its statement and wrote parts of the manuscript. OpenAI Codex contributed to developing parts of the proofs, formalizing selected statements, searching for and checking certificates, writing verification code and drafting parts of the text. The Lean checks cover selected finite statements only. Further checks are in progress. This preprint has not been peer reviewed. No priority is claimed.
