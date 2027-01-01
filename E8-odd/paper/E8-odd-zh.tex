@@ -1,0 +1,115 @@
+% Bilingual preprint. Compile with XeLaTeX or Tectonic.
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}[BoldFont=SimHei]
+\setCJKmonofont{FangSong}
+\usepackage[a4paper,textwidth=159mm,textheight=245mm,headheight=17pt,
+            headsep=16pt,footskip=28pt,centering]{geometry}
+\definecolor{ink}{RGB}{17,71,92}
+\definecolor{muted}{RGB}{63,83,99}
+\definecolor{oxide}{RGB}{164,62,34}
+\usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+   pdftitle={E8 区间的奇阶对称性与 Steenrod 平方},pdfsubject={附证 B},pdfauthor={Mingze Sun}]{hyperref}
+\setlength{\parindent}{2em}
+\linespread{1.11}
+\newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\tinytitle}[1]{{\small\sffamily\bfseries\color{muted}#1\par}}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{1.55em}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\makeatletter
+\def\ps@cx{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}奇阶对称性与 Steenrod 平方\hfil 附证 B \quad 2027 年 1 月 1 日}\vskip5pt\hrule height.32pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-2.2ex \@plus -.6ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+ {\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{cx}
+\begin{document}
+\thispagestyle{plain}\pdfbookmark[1]{奇阶群和极大面}{start}
+\begin{center}
+\tinytitle{附证 B \quad / \quad 预印本 \quad / \quad 未经同行评审}
+\vspace{3pt}
+{\LARGE\bfseries 用奇阶对称性核验 $E_8$ 区间的 Steenrod 平方\par}
+\vspace{4pt}
+{\normalsize\bfseries Mingze Sun}\quad {\small 2027 年 1 月 1 日}\par
+{\small 河南工业大学生物工程学院，中国郑州\par}
+{\footnotesize OpenAI Codex 参与证明、程序、核验与写作。复核仍在进行。\par}
+\end{center}
+\noindent\ir{命题}在 $E_8$ 型中取 $c=s_1\cdots s_8$，令 $w=c^5$，$X=\Delta(1,w)$ 为绝对序开区间的序复形。在 $X$ 上存在一个非零四次模二上同调类，其第二 Steenrod 平方为零。只需检查一份 $1\,335\,060$ 字节的证书。
+
+完整分类稿第 28 节给出 $\dim_{\mathbb F_2}H^4(X;\mathbb F_2)=1$。由此，命题确定了整个四次空间上的 $\mathrm{Sq}^2$，可接到该稿第 31 节的粘贴论证。本篇不用这一维数来证明非零性。
+
+\section{选取一个奇阶群}
+单根的长度平方均为二，Dynkin 图的边是 $13,24,34,45,56,67,78$。乘积最右因子先作用。令 $P$ 为以下元素通过共轭作用在根线上生成的置换群。
+\[
+  w,\qquad p(\alpha_1),\qquad p(\alpha_6),\qquad
+  p(\alpha_2)^{-1}p(\alpha_7+\alpha_8),
+  \qquad p(a)=s_a s_{wa}.
+\]
+程序在有符号根上验证四个元素均与 $w$ 交换，再忘掉根的符号。它们生成的置换群有 $243$ 个元素，保序作用在 $X$ 上。给根线编号时，将每条线的正根按单根坐标的字典序排列，从零起编。
+
+\ir{极大面}核验 $w^3=-I$ 后可知 $w$ 至少需要八个反射。少于八个反射的公共不动空间非零。取以下八条根线，核验对应反射的乘积为 $w$。
+\[
+                         (119,118,117,116,115,70,88,56)
+\]
+用这八个反射反复作用在这些根上得到全部 $240$ 个根，故这些反射生成整个群。极大面由约化反射分解给出。在相邻两因子上使用 Hurwitz 换步
+$(a,b)\mapsto (b,s_b a)$，这里用根线表示反射。换步 $T_i$ 只改变秩 $i+1$ 的顶点，$0\le i\le6$。每一步后取 $P$ 轨道中字典序最小的八元组。由 \href{https://arxiv.org/pdf/1512.04764v1\#page=3}{Baumeister 等，定理 1.1}，遍历得到全部极大面轨道。
+
+\ir{子面}删去位置集 $D$ 的子面轨道，恰是只使用 $T_i$（$i\in D$）所得的连通分量。这些换步保持余下的顶点。反过来，若两个子面在同一轨道中，先用 $P$ 对齐保留顶点。在两端补上 $1,w$，相邻保留顶点之间的因子块有固定乘积。用换步可把整块原样移到最前面。其乘积因而是 $w$ 的前缀，由\href{https://arxiv.org/pdf/1512.04764v1\#page=16}{同文推论 6.11}及定理 1.1，各块内部的约化分解都可互达。故可以逐块对齐全部因子。
+
+\medskip
+\noindent\ir{压缩倍数}每一步换步都保持八个反射生成的群，也保持它们的根线在该群作用下的闭包。因此每个极大面的八个反射仍然生成整个群，八条根线的闭包仍是全体根线。若 $P$ 中某个元素固定一个极大面，它保持秩，故固定相应八条根线，也与八个反射的作用交换。于是它固定根线闭包中的每条线，在 $P$ 中是单位元。极大面轨道的大小因此都是 $243$。对低维面无须假设作用自由。
+\[
+           440\,899\,200=243\cdot1\,814\,400.
+\]
+\clearpage
+\section{一次配对与一个余链等式}
+全篇在 $\mathbb F_2$ 上运算。将 $X$ 的单形链群按 $P$ 作用取余不变量，记所得链复形为 $D_*$。它以面轨道为基，边界逐个删顶点。对偶复形 $D^*$ 就是 $X$ 上的 $P$ 不变余链。若一个不变余循环在 $X$ 上有原像，把原像的 $243$ 个平移相加，得到一个不变原像，因为 $243$ 为奇数。因此
+\[
+                 H^*(D^*)\longrightarrow H^*(X;\mathbb F_2)
+                 \quad\text{是单射。}
+\]
+对每种删点模式，程序按每个面轨道中字典序最小的补全排序，逐面读取一位。下表最后一行只使用秩为 $3,4,5,6,7$ 的面。其余四维面在 $z$ 中的系数均为零。
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrr}
+\hline
+证书对象 & 面轨道数 & 非零项\\ \hline
+五次余链 $g$ & $5\,140\,800$ & $2\,568\,677$\\
+四次余链 $f$ & $5\,387\,040$ & $2\,681\,810$\\
+四维链 $z$ 的候选位置 & $152\,640$ & $61\,882$\\ \hline
+\end{tabular}
+\end{center}
+\ir{非零性}对 $j=2,\ldots,6$，把 $z$ 中各面按再删位置 $j$ 所得的子面轨道分组。每组均有偶数项，故 $\partial z=0$。在 $z$ 的支撑上求 $f$ 值之和，得到 $\langle f,z\rangle=1$。一旦验证 $\delta f=0$，便得到 $D^*$ 中的非零类，继而由单射得到 $X$ 中的非零类。
+
+\ir{平方}按秩递增给极大面的七个顶点编号 $0,\ldots,6$。用下标标明删去的位置，故 $f_{ij}=f_{ji}$。对每一个极大面轨道，检查
+\[
+  \sum_{j\ne i} f_{ij}=0\quad(0\le i\le6),\qquad
+  \sum_{i=0}^6 g_i =
+  \sum_{\substack{U\subseteq\{0,\ldots,6\},\ |U|=4\\ |U_0|=|U_1|=2}}
+       f_{U_0} f_{U_1}.
+\]
+这里 $U=\{u_1<u_2<u_3<u_4\}$，按 $u_j+j$ 的奇偶性分到 $U_0,U_1$。右边恰有九项。由 \href{https://arxiv.org/pdf/2105.08025v3\#page=8}{Medina-Mardones 的定义 7 与定理 10}，它在 $X$ 上给出 $f\smile_2 f$。第一个等式验证 $\delta f=0$，第二个等式两边在 $1\,814\,400$ 个轨道中的 $891\,247$ 个上同为一，其余同为零。由于取值沿轨道不变，等式在每一个实际单形上都成立。因此
+\[
+   0\ne [f]\in H^4(X;\mathbb F_2),\qquad
+   \mathrm{Sq}^2[f]=[f\smile_2 f]=[\delta g]=0.
+\]
+\medskip
+\noindent\ir{证书的构造}从完整稿第 30 节的余链对出发，沿每步指数为三的次正规列，把当前证书在三个陪集代表下的平移依次记为 $(a_i,b_i)$，下标模三。每一步取
+\[
+      F=\sum_{i=0}^2 a_i,\qquad
+      G=\sum_{i=0}^2\bigl(b_i+a_i\smile_3 a_{i+1}\bigr).
+\]
+三个陪集按循环顺序排列，所以上式在扩大后的群下不变。由\href{https://arxiv.org/pdf/2105.08025v3\#page=6}{同文公式 (5)}，对余循环有 $\delta(a\smile_3 b)=a\smile_2 b+b\smile_2 a$，恰补全六个交叉项，得到 $\delta G=F\smile_2 F$。重复五次即可。上述直接核验不依赖此构造。
+
+\medskip
+\noindent\ir{复核}用打开断言的 C++17 编译器编译 \texttt{odd.cpp}，运行 \texttt{odd odd.bin}。输入只含系数。程序重建根系、群、全部 $12\,700\,800$ 个换步和各删点关系。无需搜索、标号表或完整分类稿的中间数据。
+\end{document}

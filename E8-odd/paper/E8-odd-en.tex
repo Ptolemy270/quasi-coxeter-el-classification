@@ -1,0 +1,111 @@
+% Bilingual preprint. Compile with XeLaTeX or Tectonic.
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,xcolor}
+
+\usepackage[a4paper,textwidth=159mm,textheight=245mm,headheight=17pt,
+            headsep=16pt,footskip=28pt,centering]{geometry}
+\definecolor{ink}{RGB}{17,71,92}
+\definecolor{muted}{RGB}{63,83,99}
+\definecolor{oxide}{RGB}{164,62,34}
+\usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+   pdftitle={Odd-order symmetries and a Steenrod square in type E8},pdfsubject={Supplement B. A Steenrod square in type E8},pdfauthor={Mingze Sun}]{hyperref}
+\setlength{\parindent}{1.4em}
+\linespread{1.03}
+\newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\tinytitle}[1]{{\small\sffamily\bfseries\color{muted}#1\par}}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{1.55em}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\makeatletter
+\def\ps@cx{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}Odd-order symmetries in type E8\hfil Supplement B \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-2.2ex \@plus -.6ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+ {\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{cx}
+\begin{document}
+\thispagestyle{plain}\pdfbookmark[1]{The odd-order group and the facets}{start}
+\begin{center}
+\tinytitle{SUPPLEMENT B \quad / \quad PREPRINT \quad / \quad NOT PEER REVIEWED}
+\vspace{3pt}
+{\LARGE\bfseries Odd-order symmetries and a Steenrod square in type $E_8$\par}
+\vspace{4pt}
+{\normalsize\bfseries Mingze Sun}\quad {\small 1 January 2027}\par
+{\small School of Biological Engineering, Henan University of Technology, Zhengzhou, China\par}
+{\footnotesize OpenAI Codex assisted with the proof, code, checks and writing. Review is ongoing.\par}
+\end{center}
+\noindent\ir{Proposition}Let $c=s_1\cdots s_8$ in type $E_8$, put $w=c^5$, and write $X=\Delta(1,w)$ for the order complex of the open interval in absolute order. There exists a nonzero class in $H^4(X;\mathbb F_2)$ with vanishing second Steenrod square. The certificate uses $1\,335\,060$ bytes.
+
+Section 28 of the classification manuscript gives $\dim_{\mathbb F_2} H^4(X;\mathbb F_2)=1$. Thus this proposition determines $\mathrm{Sq}^2$ on the entire group and supplies the input for the attaching argument in Section 31. The proof below establishes nonvanishing independently of the dimension calculation.
+
+\section{An odd-order group}
+The simple roots have squared length two and the Dynkin edges are $13,24,34,45,56,67,78$. The rightmost factor acts first. Let $P$ be the permutation group on root lines induced by the following elements.
+\[
+  w,\qquad p(\alpha_1),\qquad p(\alpha_6),\qquad
+  p(\alpha_2)^{-1}p(\alpha_7+\alpha_8),
+  \qquad p(a)=s_a s_{wa}.
+\]
+The verifier checks on signed roots that all four elements commute with $w$. After forgetting signs their permutations generate a group of order $243$ acting on $X$ by order automorphisms. Number the positive roots from zero in lexicographic order of their simple-root coordinates.
+
+\ir{Facets}One checks $w^3=-I$. Fewer than eight reflections would fix a common nonzero vector. One checks that the eight reflections with these indices multiply to $w$.
+\[
+                        (119,118,117,116,115,70,88,56)
+\]
+Closing these roots under the eight reflections gives all $240$ roots, so the reflections generate the whole group. Facets correspond to reduced reflection factorizations. On adjacent root lines apply the Hurwitz move $(a,b)\mapsto(b,s_b a)$. The move $T_i$ affects only the vertex of rank $i+1$, for $0\le i\le6$. After each move take the least tuple in its $P$-orbit. By \href{https://arxiv.org/pdf/1512.04764v1\#page=3}{Baumeister et al., Theorem 1.1}, this traversal reaches every facet orbit.
+
+\ir{Subfaces}The orbits of faces obtained by deleting positions $D$ are precisely the components under the moves $T_i$ with $i\in D$. Each such move preserves the remaining vertices. Conversely, first align the retained vertices by an element of $P$, including endpoints $1,w$. Each block of factors between consecutive retained vertices has a fixed product. Hurwitz moves can take the block intact to the front, so its product is a prefix of $w$. By \href{https://arxiv.org/pdf/1512.04764v1\#page=16}{Corollary 6.11} and Theorem 1.1 of the same paper, its reduced factorizations are connected under moves internal to the block. Apply this to one block at a time.
+
+\medskip
+\noindent\ir{Orbit sizes}The eight reflections still generate the full group after any Hurwitz move. An element of $P$ fixing a facet fixes its ordered root lines and commutes with each generating reflection on lines. It fixes the entire closure of the lines, hence acts trivially. Each facet orbit has size $243$. No freeness assumption is needed for lower faces.
+\[
+           440\,899\,200=243\cdot1\,814\,400.
+\]
+\clearpage
+\section{A pairing and a cochain identity}
+Over $\mathbb F_2$, take the coinvariants $D_*$ of the simplicial chains of $X$ under $P$. The basis consists of face orbits and the boundary deletes one vertex at a time. The dual $D^*$ is the complex of invariant cochains on $X$. If an invariant cocycle is a coboundary on $X$, summing the $243$ translates of a primitive gives an invariant primitive since $243$ is odd. Consequently
+\[
+                      H^*(D^*)\longrightarrow H^*(X;\mathbb F_2)
+                      \quad\text{is injective.}
+\]
+For each deletion pattern the verifier reads one bit per face orbit in order of its least refining facet orbit. The last row below uses only faces of ranks $3,4,5,6,7$. At all other four-dimensional faces the coefficient of $z$ is zero.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrr}
+\hline
+Object & Face orbits & Nonzero entries\\ \hline
+Degree-five cochain $g$ & $5\,140\,800$ & $2\,568\,677$\\
+Degree-four cochain $f$ & $5\,387\,040$ & $2\,681\,810$\\
+Allowed positions of the four-cycle $z$ & $152\,640$ & $61\,882$\\ \hline
+\end{tabular}
+\end{center}
+\ir{Nonvanishing}For each $j=2,\ldots,6$, group the summands of $z$ by the orbit obtained on further deleting position $j$. Each group has even size. Thus $\partial z=0$. Summing $f$ over the support of $z$ gives $\langle f,z\rangle=1$. Once $\delta f=0$ is checked, this proves nonvanishing in $D^*$ and hence in $X$ by injectivity.
+
+\ir{The square}Order the seven vertices of a facet by rank, numbering them from $0$ to $6$. Subscripts indicate the deleted positions, so $f_{ij}=f_{ji}$. On each facet orbit verify
+\[
+  \sum_{j\ne i} f_{ij}=0\quad(0\le i\le6),\qquad
+  \sum_{i=0}^6 g_i =
+  \sum_{\substack{U\subseteq\{0,\ldots,6\},\ |U|=4\\ |U_0|=|U_1|=2}}
+       f_{U_0} f_{U_1}.
+\]
+Here $U=\{u_1<u_2<u_3<u_4\}$ with $u_j$ in $U_0$ or $U_1$ according to the parity of $u_j+j$. There are nine terms. By \href{https://arxiv.org/pdf/2105.08025v3\#page=8}{Medina-Mardones, Definition 7 and Theorem 10}, the right side computes $f\smile_2 f$ on $X$. The first identity checks $\delta f=0$. Both sides of the second are one on $891\,247$ of the $1\,814\,400$ orbits and zero on the others. Invariance makes these identities valid on every actual simplex. This proves
+\[
+   0\ne [f]\in H^4(X;\mathbb F_2),\qquad
+   \mathrm{Sq}^2[f]=[f\smile_2 f]=[\delta g]=0.
+\]
+\medskip
+\noindent\ir{How we found the certificate}Start with the pair in Section 30. At each step of a subnormal series of index-three inclusions, let $(a_i,b_i)$ be the translates by coset representatives in cyclic order. With subscripts modulo three set
+\[
+      F=\sum_{i=0}^2 a_i,\qquad
+      G=\sum_{i=0}^2\bigl(b_i+a_i\smile_3 a_{i+1}\bigr).
+\]
+The pair is invariant under the larger group. For cocycles the relation $\delta(a\smile_3 b)=a\smile_2 b+b\smile_2 a$ from \href{https://arxiv.org/pdf/2105.08025v3\#page=6}{equation (5) of the same paper} gives all six cross terms, so $\delta G=F\smile_2 F$. Iterate five times. The direct check above is independent of this construction.
+
+\medskip
+\noindent\ir{Verification}Compile \texttt{odd.cpp} with assertions enabled using a C++17 compiler and run \texttt{odd odd.bin}. The input gives only coefficients. The code reconstructs the roots, group, all $12\,700\,800$ moves and the face incidences without any intermediate files.
+\end{document}
