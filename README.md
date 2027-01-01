@@ -2,9 +2,7 @@
 
 **有限考克斯特群绝对序区间的壳性分类**
 
-**Mingze Sun**  
-School of Biological Engineering, Henan University of Technology, Zhengzhou, China  
-河南工业大学生物工程学院，中国郑州
+**Repository maintainer / 仓库维护者**　[ptolemy托勒密](https://github.com/Ptolemy270)
 
 **v1.1 · Preprint · 1 January 2027 · Not peer reviewed**  
 **v1.1 · 预印本 · 2027 年 1 月 1 日 · 未经同行评审**
@@ -64,11 +62,11 @@ The optional Lean checks use Lean 4.34.0 and native evaluation. They cover speci
 
 可选的 Lean 4.34.0 核验使用本地编译求值，覆盖特定有限命题，包括编码图和两张指定的边界矩阵。群与图的对应、拓扑论证和一般分类仍须审读论文。C++ 及 Lean 的调用方式和核验边界见[详细说明](E8-EL/README.md)。
 
-**Author contributions and use of AI.** Mingze Sun selected and stated the problem and wrote parts of the paper. OpenAI Codex assisted with proofs, formalization of selected statements, certificate search and verification, programming, and drafting and revising the text.
+**Author contributions and use of AI.** The author selected and stated the problem and wrote parts of the paper. OpenAI Codex assisted with proofs, formalization of selected statements, certificate search and verification, programming, and drafting and revising the text.
 
 <details>
 <summary>中文说明</summary>
 
-Mingze Sun 选定课题、给出问题陈述并撰写部分论文。OpenAI Codex 协助构造部分证明、形式化部分命题、搜索与核验证书、编写程序及起草和修改文稿。
+作者选定课题、给出问题陈述并撰写部分论文。OpenAI Codex 协助构造部分证明、形式化部分命题、搜索与核验证书、编写程序及起草和修改文稿。
 
 </details>
