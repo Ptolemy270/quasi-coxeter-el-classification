@@ -1,0 +1,253 @@
+% Supplement to the preprint on absolute order. Compile with XeLaTeX or Tectonic.
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}[BoldFont=SimHei]
+\setCJKmonofont{FangSong}
+\usepackage[a4paper,textwidth=159mm,textheight=245mm,headheight=17pt,
+            headsep=16pt,footskip=28pt,centering]{geometry}
+\definecolor{ink}{RGB}{17,71,92}
+\definecolor{muted}{RGB}{63,83,99}
+\definecolor{oxide}{RGB}{164,62,34}
+\usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+   pdftitle={从立方体得到 E8 型绝对序区间的反例},pdfsubject={附证 A，E8 型反例},pdfauthor={Mingze Sun}]{hyperref}
+\setlength{\parindent}{2em}
+\linespread{1.11}
+\newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\tinytitle}[1]{{\small\sffamily\bfseries\color{muted}#1\par}}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{1.55em}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\makeatletter
+\def\ps@cx{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}立方体与壳性障碍\hfil 附证 A \quad 2027 年 1 月 1 日}\vskip5pt\hrule height.32pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-2.2ex \@plus -.6ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+ {\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{cx}
+\begin{document}
+\thispagestyle{plain}\pdfbookmark[1]{反例与八条根}{root}
+\begin{center}
+\tinytitle{附证 A \quad / \quad 预印本 \quad / \quad 未经同行评审}
+\vspace{3pt}
+{\LARGE\bfseries 从立方体得到 $E_8$ 型绝对序区间的反例\par}
+\vspace{3pt}
+{\normalsize\bfseries Mingze Sun}\quad {\small 2027 年 1 月 1 日}\par
+{\small 河南工业大学生物工程学院，中国郑州\par}
+{\footnotesize OpenAI Codex 参与证明、代码、核验和写作。复核仍在进行。\par}
+\end{center}
+\noindent\ir{定理}设 $c$ 是 $E_8$ 型考克斯特元。则 $w=c^5$ 是拟考克斯特元，
+但绝对序开区间 $(1,w)$ 的序复形 $X$ 在任何域上都不满足
+Cohen--Macaulay 条件。因此 $[1,w]$ 没有 EL 标号。
+这否定了 \href{https://arxiv.org/pdf/2610.11728v1#page=2}{Cainelli、Paolini 和 Zaccaria 的猜想 1.2}。
+
+\smallskip
+\noindent 证明的关键是两个数。若 $X$ 满足上述条件，
+把对称的面认作同一个面后，所得增广有理链复形的最高维同调维数必须为 $20$。
+但只要指定 $19$ 个系数，就能确定整个最高维循环。第 3 页给出完整枚举程序。
+
+\section*{生成全群的八条根}
+令 $e_i$ 为 $\mathbb R^8$ 的标准基。取通常的 $E_8$ 根系，包括
+$i<j$ 时的 $\pm e_i\pm e_j$ 及负号数为偶数的
+$\tfrac12(\pm1,\ldots,\pm1)$。记 $s_u(v)=v-\langle v,u\rangle u$。
+取 $c$ 为以下八条简单根对应的反射依次相乘所得的元素，
+其中最右侧的反射先作用。
+\[
+ \tfrac12(1,-1,-1,-1,-1,-1,-1,1),\quad e_1+e_2,\quad
+ e_{j-1}-e_{j-2}\quad(3\le j\le8).
+\]
+考虑下列八条根，先排 $x_1$ 到 $x_4$，再排 $y_1$ 到 $y_4$。
+\begin{align*}
+(x_1,x_2,x_3,x_4)&=(e_7-e_8,\ e_4-e_5,\ e_2-e_3,\ e_2+e_3),\\
+ y_1&=e_3-e_5,\qquad y_2=e_2-e_7,\\
+2y_3&=(1,1,1,-1,1,1,1,-1),\\
+2y_4&=(1,-1,1,-1,1,-1,-1,1).
+\end{align*}
+\noindent\begin{minipage}[c]{.68\linewidth}
+它们的 Gram 矩阵为 $B$，其中交叉块记作 $C$。
+\[
+C=\begin{pmatrix}
+ 0&-1&1&-1\\
+ 1&0&-1&-1\\
+ -1&1&0&-1\\
+ 1&1&1&0
+ \end{pmatrix},
+\quad
+B=\begin{pmatrix}2I&C\\ C^t&2I\end{pmatrix}.
+\]
+由 $CC^t=3I$ 得 $\det B=1$。把不正交的根两两相连就得到右边的立方体。
+相对的顶点 $x_i,y_i$ 正交。
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}\centering
+\setlength{\unitlength}{1pt}\begin{picture}(126,114)(-18,-13)
+\color{muted}\linethickness{.85pt}
+\put(0,0){\line(1,1){20}}\put(0,64){\line(1,1){20}}
+\put(64,0){\line(1,1){20}}\put(64,64){\line(1,1){20}}
+\put(0,0){\line(1,0){64}}\put(0,64){\line(1,0){64}}
+\put(0,0){\line(0,1){64}}\put(64,0){\line(0,1){64}}
+\put(20,20){\line(1,0){64}}\put(20,84){\line(1,0){64}}
+\put(20,20){\line(0,1){64}}\put(84,20){\line(0,1){64}}
+\color{ink}
+\put(0,0){\circle*{5}}\put(64,64){\circle*{5}}
+\put(20,84){\circle*{5}}\put(84,20){\circle*{5}}
+\put(-8,-8){\makebox(0,0){$x_1$}}\put(20,94){\makebox(0,0){$x_2$}}
+\put(54,56){\makebox(0,0){$x_3$}}\put(96,20){\makebox(0,0){$x_4$}}
+\color{oxide}
+\put(84,84){\circle*{5}}\put(64,0){\circle*{5}}
+\put(20,20){\circle*{5}}\put(0,64){\circle*{5}}
+\put(94,90){\makebox(0,0){$y_1$}}\put(64,-9){\makebox(0,0){$y_2$}}
+\put(30,28){\makebox(0,0){$y_3$}}\put(-11,64){\makebox(0,0){$y_4$}}
+\end{picture}
+\end{minipage}
+
+\medskip
+将这组基记作 $b_1,\ldots,b_8$。每条根与基向量的内积均为整数，
+$B^{-1}$ 也只有整数项，所以每条根都可以写成 $v=\sum n_i b_i$，其中 $n_i$ 为整数。
+若 $v$ 并非某个 $\pm b_i$，则它与各 $b_i$ 的内积只可能是 $0$ 或 $\pm1$。
+由 $2=\sum n_i\langle v,b_i\rangle$，总能找到一个 $i$，
+使沿 $b_i$ 作反射后 $\sum |n_i|$ 减小。归纳可知这八个反射生成全群。
+
+前四个反射两两交换。它们的乘积将每个 $x_i$ 变号，在其余正交方向上不动。
+对图中的两种颜色分别计算反射的乘积，矩阵依次为
+$\left(\begin{smallmatrix}-I&-C\\0&I\end{smallmatrix}\right)$ 和
+$\left(\begin{smallmatrix}I&0\\-C^t&-I\end{smallmatrix}\right)$。
+将反射公式逐列作用到这组基，可见二者的乘积与 $c^5$ 给出同一矩阵
+$\left(\begin{smallmatrix}2I&C\\-C^t&-I\end{smallmatrix}\right)$。
+它满足 $w^2=w-I$，故只有零向量不动。少于八个反射必有公共的非零不动向量，
+所以这是一组既约分解，$w$ 是拟考克斯特元。同型的考克斯特元彼此共轭。
+
+\clearpage
+\pdfbookmark[1]{从立方体导出矛盾}{proof}\section*{从立方体导出矛盾}
+绝对序可由既约反射分解的前缀定义。因此 $X$ 为六维纯复形。
+每个极大面对应一组由八个反射构成的既约分解，七个顶点是七个非空真前缀的乘积。
+假设 $X$ 在某个域上满足 Cohen--Macaulay 条件。每张面的链环，包括空面的链环 $X$，
+在低于其维数的各次约化同调均为零。
+
+固定一张面。包含它的所有极大面可以在保留它的前提下，每次只改一个顶点而相互到达。
+否则，取一张包含这张面、且由不同分支的极大面共有的面，要求其维数尽可能大。
+若它只缺一个顶点，共有它的极大面已经相邻，矛盾。故它的链环至少一维。
+链环中不同分支没有公共顶点，否则违背所选面的极大性。这样链环便不连通，仍矛盾。
+
+\medskip
+\noindent\ir{一步变换}改变秩为 $i$ 的顶点，相当于对相邻两个反射的乘积重新分解。
+对应的根 $u,v$ 张成该乘积的移动平面，其他分解用到的根也必在其中。
+若两根正交，平面中只有这两条根线。若内积为 $\pm1$，还多出 $s_vu$ 所在的根线。
+这可由平面中一条根与 $u,v$ 的内积都是整数、模长平方为二直接求出。
+选定第一个反射就确定了第二个。变换 $(u,v)\mapsto(v,s_vu)$ 循环经过所有可能的分解，且保持乘积和生成的群。
+由连通性，从初始八元组可以到达每个极大面，每组分解都生成全群。
+
+\medskip
+\noindent\ir{为什么只看图就够了}令 $K$ 为根系中与 $w$ 交换的正交对称组成的群。
+两个极大面在同一 $K$ 轨道内，当且仅当它们按原次序编号的不正交图相同。
+事实上，每一组根都是基，因为 $w$ 只有零向量不动。在长度为 $m$ 的无弦圈上，
+各条边内积的符号之积必为 $(-1)^{m+1}$。否则可调整根的正负使各边内积都是 $-1$，
+于是圈上各根之和的模长为零，矛盾。沿弦拆分可知，两图在任何圈上的符号之积都一致。
+在一棵生成森林上逐个调整根的正负，就能使两组 Gram 矩阵完全相同。
+把一组基映到另一组的等距变换与 $w$ 交换，且因两组反射都生成全群而保持根系。
+反向蕴含显然。内积模二后，上述一步变换在图上只需将
+$(u,v)$ 换成 $(v,u+\langle u,v\rangle v)$ 来更新邻接矩阵。
+
+\medskip
+\noindent\ir{数面}从立方体按广度优先枚举各图，每次从左到右尝试变换。
+对缺少某些秩的面，只允许对应这些秩的变换。所得连通分支恰好对应 $K$ 的面轨道。每一步变换都保留指定的面。
+反过来，若两个面在同一轨道中，先用 $K$ 中的元素移动其中一个面的极大面补全，
+使两个保留面重合。此时所有补全都可通过允许的变换彼此到达。维数 $6,5,\ldots,-1$ 的轨道数依次为
+\[
+ (5\,670,\ 16\,065,\ 17\,037,\ 8\,370,\ 1\,950,\ 219,\ 18,\ 1).
+\]
+将每个定向面与其全部对称像认同，所得商链复形的各次维数就是这些数。
+按秩定向不会出现反号。在有理数上，对有限群取平均将商复形与不变链复形等同，
+也能为不变的边界找出不变的填充。整数边界矩阵在有理数上的秩不小于任何域上的秩，
+故原复形在有理数上的低维约化同调也为零。因此商复形的最高维同调维数等于其约化欧拉数 $20$。
+
+\medskip
+\noindent\ir{数系数}每次只省略一个秩。最高维循环在每个相应变换轨道上的系数之和为零，
+因为删除符号相同。这里用商空间的轨道基，每个极大面轨道只贡献一次，无须乘以稳定子的大小。从第 3 页的 $19$ 个图编号出发，一旦等式中只剩一个未知系数就能确定它。
+$31$ 轮后全部 $5\,670$ 个系数都被确定。故循环空间至多 $19$ 维，矛盾。
+EL 标号会给出纯可壳复形，进而满足 Cohen--Macaulay 条件，
+见 \href{https://www.math.miami.edu/~wachs/papers/toolnotes.pdf#page=67}{Wachs 第 3、4 节}。\hfill$\square$
+\clearpage
+\pdfbookmark[1]{完整核验程序}{code}\section*{完整核验程序}
+\noindent 使用 Python 3.9 或更高版本，运行 \texttt{python cube.py}，保留断言。编号从零开始。\texttt{mask} 的每个置位表示一个省略的秩。
+\par\smallskip
+\begingroup
+\color{muted}\hrule height .45pt\color{black}
+\linespread{1}\fontsize{8.9pt}{9.4pt}\selectfont
+\begin{verbatim}
+# Python 3.9+, no imports or data files. Do not use -O.
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+R, I = range(8), range(7)
+cube = tuple(tuple(int(u//4 != v//4 and u%4 != v%4)
+                   for v in R) for u in R)
+
+def move(A, i):
+    j = i+1
+    B = [list(row) for row in A]
+    for k in R:
+        if k != i and k != j:
+            B[i][k] = B[k][i] = A[j][k]
+            B[j][k] = B[k][j] = A[i][k] ^ (A[i][j] & A[j][k])
+    return tuple(map(tuple, B))
+
+graphs, ids, T = [cube], {cube: 0}, []
+for A in graphs:
+    row = []
+    for i in I:
+        B = move(A, i)
+        if B not in ids:
+            ids[B] = len(graphs)
+            graphs.append(B)
+        row.append(ids[B])
+    T.append(row)
+N = len(T)
+assert N == 5670
+
+counts = [0]*8
+for mask in range(128):
+    unused = set(range(N))
+    while unused:
+        counts[bin(mask).count("1")] += 1
+        component = [unused.pop()]
+        for a in component:
+            for i in I:
+                b = T[a][i]
+                if mask >> i & 1 and b in unused:
+                    unused.remove(b)
+                    component.append(b)
+print(counts)
+assert sum((-1)**i * n for i, n in enumerate(counts)) == 20
+
+known = {13, 14, 15, 37, 75, 92, 94, 182, 209, 245, 373,
+         414, 766, 769, 908, 1125, 1442, 2250, 3048}
+assert len(known) == 19
+panels = set()
+for a in range(N):
+    for i in I:
+        b = T[a][i]
+        c = T[b][i]
+        assert c == a or T[c][i] == a
+        panels.add(frozenset((a, b, c)))
+rounds = 0
+while True:
+    new = set()
+    for p in panels:
+        if len(p - known) == 1:
+            new.update(p - known)
+    if not new:
+        break
+    known.update(new)
+    rounds += 1
+assert known == set(range(N))
+print(rounds, "rounds, 19 coordinates determine all", len(known))
+\end{verbatim}
+\color{muted}\hrule height .45pt
+\endgroup
+\end{document}

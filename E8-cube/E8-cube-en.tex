@@ -1,0 +1,275 @@
+% Supplement to the preprint on absolute order. Compile with XeLaTeX or Tectonic.
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,xcolor}
+
+\usepackage[a4paper,textwidth=159mm,textheight=245mm,headheight=17pt,
+            headsep=16pt,footskip=28pt,centering]{geometry}
+\definecolor{ink}{RGB}{17,71,92}
+\definecolor{muted}{RGB}{63,83,99}
+\definecolor{oxide}{RGB}{164,62,34}
+\usepackage[unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+   pdftitle={A cube obstruction to shellability in type E8},pdfsubject={Supplement A. Counterexample in type E8},pdfauthor={Mingze Sun}]{hyperref}
+\setlength{\parindent}{1.4em}
+\linespread{1.03}
+\newcommand{\ir}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\tinytitle}[1]{{\small\sffamily\bfseries\color{muted}#1\par}}
+\setlength{\parskip}{0pt plus .5pt}
+\setlength{\emergencystretch}{1.55em}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\makeatletter
+\def\ps@cx{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\color{muted}A cube obstruction in type E8\hfil Supplement A \quad 1 January 2027}\vskip5pt\hrule height.32pt}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil\small\thepage\hfil}\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+ {-2.2ex \@plus -.6ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+ {\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{cx}
+\begin{document}
+\thispagestyle{plain}\pdfbookmark[1]{The obstruction and its eight roots}{root}
+\begin{center}
+\tinytitle{SUPPLEMENT A \quad / \quad PREPRINT \quad / \quad NOT PEER REVIEWED}
+\vspace{3pt}
+{\LARGE\bfseries A cube obstruction to shellability in type $E_8$\par}
+\vspace{3pt}
+{\normalsize\bfseries Mingze Sun}\quad {\small 1 January 2027}\par
+{\small School of Biological Engineering, Henan University of Technology, Zhengzhou, China\par}
+{\footnotesize OpenAI Codex assisted with the proof, code, checks and writing. Review is ongoing.\par}
+\end{center}
+\noindent\ir{Theorem.}For a Coxeter element $c$ of type $E_8$, $w=c^5$ is
+quasi-Coxeter, yet the order complex $X$ of $(1,w)$ in absolute order
+is not Cohen--Macaulay over any field. Thus $[1,w]$ has no EL-labeling.
+This disproves \href{https://arxiv.org/pdf/2610.11728v1#page=2}{Conjecture 1.2 of Cainelli, Paolini and Zaccaria}.
+
+\smallskip
+\noindent The argument uses two integers. If $X$ were Cohen--Macaulay,
+a symmetry quotient of its augmented rational chain complex would have
+top homology of dimension $20$. But $19$ coordinates determine every
+top cycle. Page 3 gives the entire enumeration.
+
+\section*{Eight generating roots}
+Let $e_i$ be the standard basis of $\mathbb R^8$. Use the usual roots
+$\pm e_i\pm e_j$ for $i<j$ and $\tfrac12(\pm1,\ldots,\pm1)$ with an
+even number of minus signs. Put $s_u(v)=v-\langle v,u\rangle u$.
+Take $c$ to be the product, in order, of the reflections with roots
+\[
+ \tfrac12(1,-1,-1,-1,-1,-1,-1,1),\quad e_1+e_2,\quad
+ e_{j-1}-e_{j-2}\quad(3\le j\le8).
+\]
+Products act from right to left. Use the ordered tuple
+\begin{align*}
+(x_1,x_2,x_3,x_4)&=(e_7-e_8,\ e_4-e_5,\ e_2-e_3,\ e_2+e_3),\\
+ y_1&=e_3-e_5,\qquad y_2=e_2-e_7,\\
+2y_3&=(1,1,1,-1,1,1,1,-1),\\
+2y_4&=(1,-1,1,-1,1,-1,-1,1).
+\end{align*}
+\noindent\begin{minipage}[c]{.68\linewidth}
+Its Gram matrix is $B$, with cross block $C$ below.
+\[
+C=\begin{pmatrix}
+ 0&-1&1&-1\\
+ 1&0&-1&-1\\
+ -1&1&0&-1\\
+ 1&1&1&0
+ \end{pmatrix},
+\quad
+B=\begin{pmatrix}2I&C\\ C^t&2I\end{pmatrix}.
+\]
+As $CC^t=3I$, $\det B=1$. Joining nonorthogonal pairs gives
+the cube on the right. Opposite vertices $x_i,y_i$ are orthogonal.
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}\centering
+\setlength{\unitlength}{1pt}\begin{picture}(126,114)(-18,-13)
+\color{muted}\linethickness{.85pt}
+\put(0,0){\line(1,1){20}}\put(0,64){\line(1,1){20}}
+\put(64,0){\line(1,1){20}}\put(64,64){\line(1,1){20}}
+\put(0,0){\line(1,0){64}}\put(0,64){\line(1,0){64}}
+\put(0,0){\line(0,1){64}}\put(64,0){\line(0,1){64}}
+\put(20,20){\line(1,0){64}}\put(20,84){\line(1,0){64}}
+\put(20,20){\line(0,1){64}}\put(84,20){\line(0,1){64}}
+\color{ink}
+\put(0,0){\circle*{5}}\put(64,64){\circle*{5}}
+\put(20,84){\circle*{5}}\put(84,20){\circle*{5}}
+\put(-8,-8){\makebox(0,0){$x_1$}}\put(20,94){\makebox(0,0){$x_2$}}
+\put(54,56){\makebox(0,0){$x_3$}}\put(96,20){\makebox(0,0){$x_4$}}
+\color{oxide}
+\put(84,84){\circle*{5}}\put(64,0){\circle*{5}}
+\put(20,20){\circle*{5}}\put(0,64){\circle*{5}}
+\put(94,90){\makebox(0,0){$y_1$}}\put(64,-9){\makebox(0,0){$y_2$}}
+\put(30,28){\makebox(0,0){$y_3$}}\put(-11,64){\makebox(0,0){$y_4$}}
+\end{picture}
+\end{minipage}
+
+\medskip
+All roots have integral coordinates in this basis, since their pairings
+with the basis are integral and $B^{-1}$ is integral. For a root
+$v=\sum n_i b_i$ other than a signed basis root, each pairing with a basis
+root is $0$ or $\pm1$. As $2=\sum n_i\langle v,b_i\rangle$, reflecting
+in some $b_i$ reduces $\sum |n_i|$. Induction shows that the eight
+reflections generate the group.
+
+For instance, the first four reflections commute and their product
+fixes the orthogonal complement of the $x_i$ while negating each $x_i$.
+In this basis the products for the two colors are
+$\left(\begin{smallmatrix}-I&-C\\0&I\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}I&0\\-C^t&-I\end{smallmatrix}\right)$.
+Their product and $c^5$ both have
+matrix $\left(\begin{smallmatrix}2I&C\\-C^t&-I\end{smallmatrix}\right)$,
+by applying the reflection formula to each column. This matrix satisfies
+$w^2=w-I$, so $w$ fixes only zero. Fewer than eight reflections have a
+nonzero common fixed vector. Hence the factorization is reduced and
+$w$ is quasi-Coxeter. All Coxeter elements are conjugate.
+
+\clearpage
+\pdfbookmark[1]{A contradiction from the cube}{proof}\section*{A contradiction from the cube}
+Absolute order is prefix order on reduced reflection words. Thus $X$ is
+pure of dimension six. Its facets are factorizations into eight
+reflections, with vertices the seven proper nonempty prefixes. Suppose
+$X$ is Cohen--Macaulay over a field. Then each link, including $X$,
+has zero reduced homology below its dimension. In particular the facets
+containing any fixed face are connected by changes of one vertex, always retaining the face. Indeed,
+otherwise take a largest face containing that face and shared by facets
+from distinct components. Its link has positive dimension, since facets
+sharing a codimension-one face are adjacent. No vertex of that link can
+be shared between components by maximality, so it is disconnected, a contradiction.
+
+\medskip
+\noindent\ir{One move.}Changing the vertex of rank $i$ refactors
+the product of two consecutive reflections. Their roots $u,v$ span
+the moved plane of this product, so every alternative uses this plane.
+In this plane there are two or three root lines. For orthogonal roots only the two
+given lines occur. For inner product $\pm1$ they and the line of
+$s_vu$ occur. This follows by taking integral inner products with
+$u,v$ and imposing squared norm two in the plane. A choice of first reflection fixes the second. The move
+$(u,v)\mapsto(v,s_vu)$ cycles through all choices. It preserves both the
+product and the generated group. Connectivity therefore gives every
+facet from the initial tuple, and every tuple generates the group.
+
+\medskip
+\noindent\ir{Why a graph suffices.}Let $K$ consist of the orthogonal
+symmetries of the root system commuting with $w$. Two facets are in the
+same $K$-orbit exactly when their ordered graphs of nonorthogonality agree.
+Indeed each tuple is a basis since $w$ fixes only zero. On an induced
+cycle of length $m$ the edge signs have product $(-1)^{m+1}$.
+Otherwise we could switch root signs to make every edge negative, and
+the sum of these roots would have norm zero. Splitting cycles at chords
+gives agreement of sign products on all cycles. Match signs on a spanning
+forest to match the full Gram matrices. The basis isometry then commutes
+with $w$ and preserves the roots since both tuples generate the group.
+The converse is immediate. Modulo two, the move on the graph simply
+replaces $(u,v)$ by $(v,u+\langle u,v\rangle v)$ in the pairing matrix.
+
+\medskip
+\noindent\ir{Counting faces.}Enumerate graphs from the cube in breadth-first
+order, trying moves from left to right. For faces missing a set of
+ranks, allow just the corresponding moves. Their components are exactly
+the face orbits under $K$. Indeed each move preserves the retained face.
+Conversely, given two faces in the same orbit, translate a refinement of
+one by an element of $K$ to make the retained faces agree. Their
+refinements are now connected as shown above. In dimensions
+$6,5,\ldots,-1$ the counts are
+\[
+ (5\,670,\ 16\,065,\ 17\,037,\ 8\,370,\ 1\,950,\ 219,\ 18,\ 1).
+\]
+These are the chain dimensions after identifying each oriented face
+with all its translates. Rank order gives consistent orientations.
+Averaging over the finite group identifies this quotient over $\mathbb Q$
+with invariant chains and supplies invariant fillings of invariant
+boundaries. Lower homology vanishes over $\mathbb Q$ since integral
+boundary ranks cannot decrease on passing from any field to $\mathbb Q$.
+Hence top homology of the quotient has dimension its reduced Euler
+characteristic, $20$.
+
+\medskip
+\noindent\ir{Counting coefficients.}For each single omitted rank, the
+coefficients of a top cycle sum to zero on each move orbit. The deletion
+sign is constant there, and each facet orbit contributes once,
+regardless of stabilizer size, because we use the quotient basis. Starting from the $19$ graph indices on page 3,
+whenever just one coefficient in a sum is unknown it is determined.
+In $31$ rounds all $5\,670$ coefficients are determined. Thus the top
+cycle space has dimension at most $19$, a contradiction. The EL assertion
+follows since pure shellable complexes are Cohen--Macaulay
+\href{https://www.math.miami.edu/~wachs/papers/toolnotes.pdf#page=67}{(Wachs, \S\S3--4)}.\hfill$\square$
+\clearpage
+\pdfbookmark[1]{Complete finite check}{code}\section*{Complete finite check}
+\noindent Python 3.9 or later. Run \texttt{python cube.py} with assertions enabled.
+Numbering starts at zero. Each bit of \texttt{mask} indicates an omitted rank.
+\par\smallskip
+\begingroup
+\color{muted}\hrule height .45pt\color{black}
+\linespread{1}\fontsize{8.9pt}{9.4pt}\selectfont
+\begin{verbatim}
+# Python 3.9+, no imports or data files. Do not use -O.
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+R, I = range(8), range(7)
+cube = tuple(tuple(int(u//4 != v//4 and u%4 != v%4)
+                   for v in R) for u in R)
+
+def move(A, i):
+    j = i+1
+    B = [list(row) for row in A]
+    for k in R:
+        if k != i and k != j:
+            B[i][k] = B[k][i] = A[j][k]
+            B[j][k] = B[k][j] = A[i][k] ^ (A[i][j] & A[j][k])
+    return tuple(map(tuple, B))
+
+graphs, ids, T = [cube], {cube: 0}, []
+for A in graphs:
+    row = []
+    for i in I:
+        B = move(A, i)
+        if B not in ids:
+            ids[B] = len(graphs)
+            graphs.append(B)
+        row.append(ids[B])
+    T.append(row)
+N = len(T)
+assert N == 5670
+
+counts = [0]*8
+for mask in range(128):
+    unused = set(range(N))
+    while unused:
+        counts[bin(mask).count("1")] += 1
+        component = [unused.pop()]
+        for a in component:
+            for i in I:
+                b = T[a][i]
+                if mask >> i & 1 and b in unused:
+                    unused.remove(b)
+                    component.append(b)
+print(counts)
+assert sum((-1)**i * n for i, n in enumerate(counts)) == 20
+
+known = {13, 14, 15, 37, 75, 92, 94, 182, 209, 245, 373,
+         414, 766, 769, 908, 1125, 1442, 2250, 3048}
+assert len(known) == 19
+panels = set()
+for a in range(N):
+    for i in I:
+        b = T[a][i]
+        c = T[b][i]
+        assert c == a or T[c][i] == a
+        panels.add(frozenset((a, b, c)))
+rounds = 0
+while True:
+    new = set()
+    for p in panels:
+        if len(p - known) == 1:
+            new.update(p - known)
+    if not new:
+        break
+    known.update(new)
+    rounds += 1
+assert known == set(range(N))
+print(rounds, "rounds, 19 coordinates determine all", len(known))
+\end{verbatim}
+\color{muted}\hrule height .45pt
+\endgroup
+\end{document}
